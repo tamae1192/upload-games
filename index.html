@@ -3,82 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日々のおくりもの - HTML5</title>
-<link rel="stylesheet" href="css/game.css">
+<title>ゲーム一覧</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 16px; color: #222; background: #f7f5f0; }
+  h1 { font-size: 1.5rem; }
+  ul { list-style: none; padding: 0; }
+  li a { display: block; padding: 14px 18px; margin: 10px 0; background: #fff; border-radius: 10px; text-decoration: none; color: #2a5d9f; font-size: 1.1rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  li a:hover { background: #eef4fb; }
+  small { color: #777; margin-left: 8px; }
+</style>
 </head>
 <body>
-<div id="viewport">
-  <div id="stage">
-    <!-- タイトル -->
-    <section id="title-screen" class="screen">
-      <!-- タイトルの一枚絵（題字と PRESS START BUTTON も絵に入っている）。どこをクリックしても始まる -->
-      <button id="start-button" aria-label="ゲームスタート">
-        <img data-ui="title" alt="日々のおくりもの">
-      </button>
-      <p id="override-note" class="hidden">デバッグ画面で編集した内容を反映中</p>
-    </section>
-
-    <!-- メイン -->
-    <section id="main-screen" class="screen hidden">
-      <div id="background" class="layer"></div>
-      <img id="center-image" class="hidden" alt="">
-      <div id="chara-left" class="chara hidden"></div>
-      <div id="chara-right" class="chara hidden"></div>
-
-      <div id="balloon" class="hidden">
-        <p id="body-text"></p>
-      </div>
-
-      <div id="date-ui">day 1</div>
-
-      <div id="ability">
-        <img data-ui="abilityFrame" alt="">
-        <ul id="ability-list"></ul>
-      </div>
-
-      <div id="system-buttons">
-        <button id="save-button" class="img-button" title="セーブ"><img data-ui="save" alt=""><span>セーブ</span></button>
-        <button id="load-button" class="img-button" title="ロード"><img data-ui="load" alt=""><span>ロード</span></button>
-        <button id="reset-button" class="img-button" title="リセット"><img data-ui="reset" alt=""><span>リセット</span></button>
-      </div>
-      <button id="title-button" title="タイトルへ戻る">‹ タイトルへ</button>
-
-      <div id="select-buttons"></div>
-
-      <div id="menu-buttons" class="hidden"></div>
-
-      <button id="next-button" class="img-button hidden" aria-label="次へ">
-        <img data-ui="next" alt="次へ">
-      </button>
-
-      <div id="day-banner" aria-hidden="true"></div>
-      <div id="toast" class="hidden"></div>
-      <div id="end-overlay" class="hidden"><p>おしまい</p><button id="restart-button">タイトルへ</button></div>
-    </section>
-
-    <div id="error" class="hidden"></div>
-  </div>
-</div>
-<script>
-// データが読めないなど、js/main.js が動き出す前に止まったときも画面にエラーを出す
-addEventListener('error', (e) => {
-  const el = document.getElementById('error');
-  if (!el.classList.contains('hidden')) return;
-  el.textContent = 'エラーが発生しました\n\n' + (e.error?.stack || e.error || e.message);
-  el.classList.remove('hidden');
-});
-</script>
-<!-- boot: 起動。サーバーで開いたときは js/main.js をそのまま読む。
-     ファイルを直接開いた（file://）ときはブラウザが js/ とデータを読ませないので、
-     まとめた file-bundle.js（tools/build_file_bundle.py で作る）から起動する。単体 HTML ではこの部分を差し替える -->
-<script>
-if (location.protocol === 'file:') {
-  document.write('<script src="file-bundle.js"><\/script>'); // データと import map を入れる
-  document.write('<script type="module">import "app/js/main.js";<\/script>');
-} else {
-  document.write('<script type="module" src="js/main.js"><\/script>');
-}
-</script>
-<!-- /boot -->
+<h1>ゲーム一覧</h1>
+<ul>
+  <li><a href="game/dialog-game/">日々のおくりもの<small>dialog-game</small></a></li>
+</ul>
 </body>
 </html>

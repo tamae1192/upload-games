@@ -1,35 +1,16 @@
-# dialog-game（Web 版）
+# upload-games
 
-会社員の 1 か月を会話で進めるゲームのブラウザ版。ビルド不要の素の HTML / CSS / ES モジュール。
+公開用のゲーム置き場（GitHub Pages）。ゲームは 1 本 1 フォルダで `game/<ゲーム名>/` に置く。
 
-## 動かす
+- 一覧: `index.html`（ゲームを足したら `<li>` を 1 行足す）
+- `game/dialog-game/` … 日々のおくりもの（会話で進めるゲーム）
 
-ES モジュールと fetch を使うので、`index.html` を直接開くのではなく Web サーバー経由で開く。
+## ゲームを足す・作り直す
+
+dialog-game は godot-1 リポジトリの `games/dialog-game/` で作る（イベントで使う会話の JSON だけを入れ、デバッグ画面は外す）:
 
 ```bash
-npm start              # http://localhost:8080/
-# または
-python3 -m http.server 8080
+python3 html5/tools/make_web_package.py --used-only --no-debug --dir <upload-games のパス>/game/dialog-game
 ```
 
-- ゲーム: `index.html`（`?day=12` でその日から、`?play=hiza` でその会話だけ再生）
-
-静的ホスティング（GitHub Pages など）にそのまま置ける。
-GitHub Pages なら、リポジトリの Settings → Pages で「Deploy from a branch」・`main` ・`/ (root)` を選ぶ
-（`https://<ユーザー名>.github.io/<リポジトリ名>/` で遊べる）。
-
-## 構成
-
-| 場所 | 中身 |
-| --- | --- |
-| `index.html` / `css/game.css` | ゲーム画面 |
-| `js/main.js` | 進行と表示の配線、セーブ等のボタン |
-| `js/core/` | ゲームの進行（DOM に触らない）：`gamedata.js` 読み込み・素材 / `data.js` 会話・日程・効果 / `daily.js` 1 日の進行 / `dialogue.js` 会話 / `state.js` 能力・フラグ / `save.js` セーブ / `format.js` JSON の書き出し |
-| `js/ui/` | 表示：`view.js` 画面 / `sound.js` 音 |
-| `assets/StreamingAssets/` | データ（JSON）。形は `docs/data-format.md` |
-| `assets/Images/` | 画像（`game.json` に登録したもの） |
-| `docs/` | 仕様書 |
-| `tools/check_data.py` | データの検査（参照切れ）と整形：`npm run check` |
-
-新しい会話を足したら `assets/StreamingAssets/dialog/index.json`（会話名の一覧）にも名前を足す。
-`npm run check` で一覧の作り直しもする。
+公開 URL: `https://<ユーザー名>.github.io/upload-games/`（一覧）、`.../game/dialog-game/`（ゲーム）
