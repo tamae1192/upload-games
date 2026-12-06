@@ -1,5 +1,5 @@
 // 音声の再生。鳴らす音は game.json の assets.audio に ID で登録する（未登録の ID は何もしない）
-//   "audio": { "bgm": [{ "id": "main", "path": "Audio/bgm_main.mp3" }], "se": [{ "id": "next", "path": "Audio/se_next.mp3" }, ...] }
+//   "audio": { "bgm": [{ "id": "main", "path": "Audio/bgm_yuttari.mp3" }], "se": [{ "id": "next", "path": "Audio/se_next.mp3" }, ...] }
 // ブラウザは操作があるまで音を出せないので、最初のクリック以降に鳴る
 import { audioUrl } from '../core/gamedata.js';
 
