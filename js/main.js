@@ -15,9 +15,6 @@ ui.resolveStaticImages();
 document.title = `${GAME.title} - HTML5`;
 // デバッグ画面の編集を使っているときはタイトルに出す。単体 HTML ではデバッグ画面も単体版を開く
 if (Object.keys(getOverrides()).length) $('override-note').classList.remove('hidden');
-if (globalThis.__DEBUG_PAGE__) $('debug-link').href = globalThis.__DEBUG_PAGE__;
-// デバッグ画面へのリンクは、遊ぶ人には見せない。URL に ?debug を付けたときだけ出す（games/index.html からも開ける）
-if (new URLSearchParams(location.search).has('debug')) $('debug-link').classList.remove('hidden');
 
 // ---- ゲームの状態 ----
 const flags = new Flags();
