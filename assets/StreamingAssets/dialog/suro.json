@@ -1,0 +1,13 @@
+{
+  "title": "スロット⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "今日、僕の送別会なんですけど。来ますよね", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "ごめん、いまそれどころちゃうねん", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "仕事ですか", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "スロットが爆発しており、向かえませぬ", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "人の門出より台を選ぶんですか", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "恋と爆発は待ってくれへんねん", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "じゃあ送別会、そっちで豪勢に開催します", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 0, "text": "爆発した分でお願いします", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"}
+  ]
+}

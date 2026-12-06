@@ -1,0 +1,250 @@
+{
+  "title": "日々のおくりもの",
+  "lastDate": 15,
+  "stats": [
+    {
+      "key": "social_skill",
+      "label": "社交性"
+    },
+    {
+      "key": "development_skill",
+      "label": "開発力"
+    },
+    {
+      "key": "political_skill",
+      "label": "政治力"
+    },
+    {
+      "key": "stamina",
+      "label": "体力"
+    },
+    {
+      "key": "internal_evaluation",
+      "label": "社内評価"
+    }
+  ],
+  "flags": {
+    "gameOver": 999
+  },
+  "endings": [
+    {
+      "flag": 91,
+      "dialog": "ending2",
+      "label": "AI M田エンド"
+    },
+    {
+      "flag": 92,
+      "dialog": "ending1",
+      "label": "M田 AIになるエンド"
+    },
+    {
+      "flag": 93,
+      "dialog": "ending3",
+      "label": "M田 宇宙エンド"
+    }
+  ],
+  "gameOverDialog": "gameOver",
+  "menu": [
+    {
+      "dialog": "development",
+      "label": "開発",
+      "image": "Images/Buttons/developing.png"
+    },
+    {
+      "dialog": "meeting",
+      "label": "ミーティング",
+      "image": "Images/Buttons/meeting.png"
+    },
+    {
+      "dialog": "output",
+      "label": "アウトプット",
+      "image": "Images/Buttons/output.png"
+    },
+    {
+      "dialog": "rest",
+      "label": "休む",
+      "image": "Images/Buttons/rest.png"
+    }
+  ],
+  "characters": [
+    {
+      "id": "ata",
+      "name": "A太",
+      "image": "Images/Charas/ata.png"
+    },
+    {
+      "id": "cmi",
+      "name": "C美",
+      "image": "Images/Charas/cmi.png"
+    },
+    {
+      "id": "display_monitor",
+      "name": "",
+      "image": "Images/Charas/display_monitor.png"
+    },
+    {
+      "id": "gji",
+      "name": "G司",
+      "image": "Images/Charas/gji.png"
+    },
+    {
+      "id": "hyama",
+      "name": "H山",
+      "image": "Images/Charas/hyama.png"
+    },
+    {
+      "id": "kii",
+      "name": "K井",
+      "image": "Images/Charas/kii.png"
+    },
+    {
+      "id": "kyama",
+      "name": "K山",
+      "image": "Images/Charas/kyama.png"
+    },
+    {
+      "id": "mda",
+      "name": "M田",
+      "image": "Images/Charas/mda.png"
+    },
+    {
+      "id": "mda_ai",
+      "name": "AI・M田",
+      "image": "Images/Charas/mda_ai.png"
+    },
+    {
+      "id": "mnako",
+      "name": "M奈子",
+      "image": "Images/Charas/mnako.png"
+    },
+    {
+      "id": "mo",
+      "name": "Mお",
+      "image": "Images/Charas/mo.png"
+    },
+    {
+      "id": "oda",
+      "name": "O田",
+      "image": "Images/Charas/oda.png"
+    },
+    {
+      "id": "tshima",
+      "name": "T島",
+      "image": "Images/Charas/tshima.png"
+    }
+  ],
+  "assets": {
+    "backgrounds": [
+      {
+        "id": "back_office",
+        "path": "Images/BackGround/back_office.jpg"
+      },
+      {
+        "id": "nomiya",
+        "path": "Images/BackGround/nomiya.jpg"
+      },
+      {
+        "id": "stadium",
+        "path": "Images/BackGround/stadium.jpg"
+      }
+    ],
+    "centerImages": [
+      {
+        "id": "gameStart",
+        "path": "Images/CenterImage/gameStart.jpg"
+      },
+      {
+        "id": "game_over",
+        "path": "Images/CenterImage/game_over.jpg"
+      },
+      {
+        "id": "game_over_mitsu",
+        "path": "Images/CenterImage/game_over_mitsu.jpg"
+      },
+      {
+        "id": "mda_ai_real",
+        "path": "Images/CenterImage/mda_ai_real.jpg"
+      },
+      {
+        "id": "sample_center",
+        "path": "Images/CenterImage/sample_center.jpg"
+      }
+    ],
+    "balloons": [
+      {
+        "id": "left_b",
+        "path": "Images/Baloons/left_b.png"
+      },
+      {
+        "id": "normal_b",
+        "path": "Images/Baloons/normal_b.png"
+      },
+      {
+        "id": "right_b",
+        "path": "Images/Baloons/right_b.png"
+      }
+    ],
+    "ui": [
+      {
+        "id": "title",
+        "path": "Images/UI/title.jpg"
+      },
+      {
+        "id": "start",
+        "path": "Images/UI/start.png"
+      },
+      {
+        "id": "save",
+        "path": "Images/UI/save.png"
+      },
+      {
+        "id": "load",
+        "path": "Images/UI/load.png"
+      },
+      {
+        "id": "reset",
+        "path": "Images/UI/reset.png"
+      },
+      {
+        "id": "abilityFrame",
+        "path": "Images/UI/ability_frame.png"
+      },
+      {
+        "id": "next",
+        "path": "Images/Buttons/next.png"
+      }
+    ],
+    "audio": {
+      "bgm": [
+        {
+          "id": "main",
+          "path": "Audio/bgm_main.mp3"
+        }
+      ],
+      "se": [
+        {
+          "id": "next",
+          "path": "Audio/se_next.mp3"
+        },
+        {
+          "id": "select",
+          "path": "Audio/se_select.mp3"
+        },
+        {
+          "id": "menu",
+          "path": "Audio/se_menu.mp3"
+        }
+      ]
+    }
+  },
+  "data": {
+    "schedule": "schedule.json",
+    "effects": "effects.json",
+    "dialogDir": "dialog"
+  },
+  "save": {
+    "key": "dialog-game/save",
+    "file": "save.json",
+    "version": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "title": "来週のカレンダー⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "C美さん、来週のカレンダー真っ黒ですね", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "色濃くなって、難易度上昇したわ", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "ゲームみたいに言いますね", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "見て、もう隙間が1マスしかない", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "あ、そこ空いてるなら定例入れときますね", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "最後のセーブポイントやったのに", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "あと振り返り会の、事前打ち合わせの、日程調整も", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 9, "text": "入れるな！　もう入れるなーッ！", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"}
+  ]
+}

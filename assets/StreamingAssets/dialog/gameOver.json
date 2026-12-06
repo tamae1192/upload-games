@@ -1,0 +1,6 @@
+{
+  "lines": [
+    {"id": 1, "next": 2, "text": "Mおは草葉の陰に消えた", "balloon": "normal_b", "center": "game_over_mitsu"},
+    {"id": 2, "next": 3, "text": " ", "balloon": "normal_b", "center": "game_over"}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "BIGな男⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "本日からAI事業部です！先輩に負けないBIGな男になります！", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "いい心がけだ。で、BIG3は何キロ？", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "え……ベンチ130、スクワット150です", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "デッドリフトは？", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "腰が怖いんで、代わりに加重懸垂を", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "怪我を避けて代わりを組む。素晴らしい", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "弊社を代表するフィジカルAIとなるために精進してください", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
+    {"id": 8, "next": 9, "text": "……", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"},
+    {"id": 9, "next": 0, "text": "僕、人間です", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"}
+  ]
+}

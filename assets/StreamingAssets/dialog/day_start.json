@@ -1,0 +1,5 @@
+{
+  "lines": [
+    {"id": 1, "next": 2, "text": "今週は何をしようか", "left": "mo", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

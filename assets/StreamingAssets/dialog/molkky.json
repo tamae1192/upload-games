@@ -1,0 +1,13 @@
+{
+  "title": "モルック⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "月曜、監査ですよ。足元の積み木、持って帰ってください", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "積み木じゃないです。モルックです", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "呼び方はどうでもいいです。持って帰れます？", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "技術的には可能です", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "……奥にまだありますね", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "それはPostman君です", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "名前じゃなくて、量の話をしてます", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 9, "text": "そっちはメンダコです", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"}
+  ]
+}

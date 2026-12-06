@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日々のおくりもの - デバッグ</title>
+<link rel="stylesheet" href="debug.css">
+</head>
+<body>
+<aside id="sidebar">
+  <header>
+    <h1>会話デバッグ</h1>
+    <input id="search" type="search" placeholder="イベント名・タイトル・セリフで絞り込み">
+  </header>
+  <ul id="event-list"></ul>
+  <footer>
+    <button id="save-all">編集中をすべてファイルに保存</button>
+    <button id="clear-all" class="ghost">すべての編集を破棄</button>
+  </footer>
+</aside>
+
+<main id="editor">
+  <div id="empty" class="empty">左からイベントを選んでください</div>
+
+  <header id="toolbar" class="hidden">
+    <div class="title">
+      <h2 id="event-name"></h2>
+      <input id="event-title" class="hidden" placeholder="タイトル（一覧に出す名前）" title="会話のタイトル。JSON の title に入る（空なら書かない）">
+      <span id="event-meta"></span>
+      <span id="dirty-badge" class="badge hidden"></span>
+    </div>
+    <div class="actions">
+      <a id="play-link" class="button" target="dialog-game-play">ゲームで再生 ▶</a>
+      <button id="save-file" class="primary">ファイルに保存</button>
+      <button id="download">JSON をダウンロード</button>
+      <button id="revert" class="ghost">この会話の編集を破棄</button>
+    </div>
+  </header>
+
+  <ol id="lines"></ol>
+  <table id="effects-table" class="hidden"></table>
+  <div id="schedule" class="hidden"></div>
+  <div id="endings" class="hidden"></div>
+  <button id="add-line" class="ghost hidden">＋ 行を追加</button>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<datalist id="chara-options"></datalist>
+<script>
+// データが読めないなど、debug.js が動き出す前に止まったときも画面に出す
+addEventListener('error', (e) => {
+  const msg = document.createElement('pre');
+  msg.style.cssText = 'position:fixed;inset:auto 0 0 0;margin:0;padding:12px;background:#7a1f1f;color:#fff;white-space:pre-wrap;z-index:9999';
+  msg.textContent = 'エラーが発生しました\n\n' + (e.error?.stack || e.error || e.message);
+  document.body.append(msg);
+});
+</script>
+<!-- boot: 起動。サーバーで開いたときは debug.js をそのまま読む。
+     ファイルを直接開いた（file://）ときはブラウザが js/ とデータを読ませないので、
+     まとめた ../file-bundle.js（tools/build_file_bundle.py で作る）から起動する。単体 HTML ではこの部分を差し替える -->
+<script>
+if (location.protocol === 'file:') {
+  document.write('<script src="../file-bundle.js"><\/script>'); // データと import map を入れる
+  document.write('<script type="module">import "app/debug/debug.js";<\/script>');
+} else {
+  document.write('<script type="module" src="debug.js"><\/script>');
+}
+</script>
+<!-- /boot -->
+</body>
+</html>

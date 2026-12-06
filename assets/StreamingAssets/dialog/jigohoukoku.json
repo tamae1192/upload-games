@@ -1,0 +1,13 @@
+{
+  "title": "事後報告⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "F矢くん、午後ずっと連絡つかなかったけど", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "事後報告ですが、14時から17時まで寝てました！", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "……声は元気だな", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "報告は早いほうがいいと思って", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "寝る前にしてほしかった", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "寝る前は、寝る予定なかったので", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "……次からは事前に頼む", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 9, "text": "事前報告です、今から寝ます！", "left": "kii", "right": "tshima", "back": "back_office", "balloon": "left_b"}
+  ]
+}

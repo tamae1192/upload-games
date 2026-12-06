@@ -1,0 +1,8 @@
+{
+  "lines": [
+    {"id": 1, "next": 2, "text": "俺はミッツ。\nずっと開発がしたく技術力の高いというこの会社にやってきた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "ただ実際に入社して蓋を開けてみたら、\n毎日がサバイバルの連続だった！", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 3, "next": 4, "text": "Slerとは現代における戦場だった", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 4, "next": 5, "text": "この先おれはどうなってしまうのだろうか", "left": "mo", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "作った人⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "このスタンプ、名前ひどすぎません？誰が作ったんですかね", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "作り手気になるな。M平くんかな", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "作った人って、どこかで見れましたよね", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "スタンプの詳細に出るはずやで", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "……あの真面目なM平くんで、正解でした", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "少しでもA太さんを疑って、申し訳ありませんでした", "left": "ata", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 7, "next": 8, "text": "お前らはほんまに、人を見る目がない", "left": "ata", "right": "mo", "back": "back_office", "balloon": "left_b"}
+  ]
+}

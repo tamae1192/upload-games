@@ -1,0 +1,6 @@
+{
+  "lines": [
+    {"id": 1, "next": 2, "text": "休憩した", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "体力が増えた", "left": "mo", "back": "back_office", "balloon": "normal_b", "effect": 4}
+  ]
+}

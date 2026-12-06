@@ -1,0 +1,21 @@
+{
+  "lines": [
+    {"id": 1, "next": 2, "text": "M田さん今日ボスいないし、出社してるかな", "left": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 2, "next": 3, "text": "オハヨウゴザイマス", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 3, "next": 4, "text": "M田さん！？", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 4, "next": 5, "text": "M田さんなのか！？", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "M田さん、どうしてそんな姿に！？", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 6, "next": 7, "text": "オレはM田", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 7, "next": 8, "text": "人としてのM田はもういない", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 9, "text": "オレはAI・M田", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 9, "next": 10, "text": "この会社の日々とSlerの荒波に疲れきってしまった", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 10, "next": 11, "text": "横串のAI普及活動ができず、その横串におれの精神は貫かれたのだ", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 11, "next": 12, "text": "人間の体を捨てたんですか！？", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 12, "next": 13, "text": "もう大好きなくら寿司で豪遊することもできないですよ！", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 13, "next": 14, "text": "嫁のいない間に全裸でケーキも食べれないし！", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "left_b"},
+    {"id": 14, "next": 15, "text": "オレはAI・M田...", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 15, "next": 16, "text": "この世に絶望をもたらすもの", "left": "mo", "right": "mda_ai", "back": "back_office", "balloon": "right_b"},
+    {"id": 16, "next": 17, "text": "果たしてこの先、M田を救うものはあらわれるのだろうか...", "back": "back_office", "balloon": "normal_b"},
+    {"id": 17, "next": 18, "text": "GameOver", "balloon": "normal_b", "center": "game_over"}
+  ]
+}

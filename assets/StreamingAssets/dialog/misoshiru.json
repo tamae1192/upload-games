@@ -1,0 +1,13 @@
+{
+  "title": "味噌汁⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "聞いてや。朝、嫁に「味噌汁薄い」言われてん", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "left_b"},
+    {"id": 2, "next": 3, "text": "で、何て返したんですか", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "right_b"},
+    {"id": 3, "next": 4, "text": "「だいたい悪いのはインフラです」", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "left_b"},
+    {"id": 4, "next": 5, "text": "家庭で？", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "right_b"},
+    {"id": 5, "next": 6, "text": "「上流の水道から切り分けましょう」て", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "left_b"},
+    {"id": 6, "next": 7, "text": "奥さんは", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "right_b"},
+    {"id": 7, "next": 8, "text": "もう子どもとテレビ見とった", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "left_b"},
+    {"id": 8, "next": 9, "text": "切り分け、向こうはもう終わってますね", "left": "ata", "right": "mnako", "back": "back_office", "balloon": "right_b"}
+  ]
+}

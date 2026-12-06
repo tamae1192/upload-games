@@ -1,0 +1,12 @@
+{
+  "title": "冗長化⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "遅れてすみません。家の鍵が見つからなくて", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 2, "next": 3, "text": "先月も失くしてませんでした？", "left": "gji", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 3, "next": 4, "text": "なので再発防止に、合鍵を3本作って冗長化しました", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 4, "next": 5, "text": "じゃあ1本失くしても平気ですね", "left": "gji", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 5, "next": 6, "text": "はい。しかも3本とも、同じキーホルダーにまとめました", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 6, "next": 7, "text": "で、今日見つからなかったのは", "left": "gji", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 7, "next": 8, "text": "そのキーホルダーです", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"}
+  ]
+}

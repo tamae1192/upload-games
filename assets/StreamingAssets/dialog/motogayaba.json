@@ -1,0 +1,13 @@
+{
+  "title": "23秒かかってた処理⭐️",
+  "lines": [
+    {"id": 1, "next": 2, "text": "検索画面、今朝から急に速くなりましたね", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 2, "next": 3, "text": "23秒かかってた処理、0.14秒にしました", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "160倍以上。何したんですか", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "元のコードを読んだだけです", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "元がヤバすぎる", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "ですよね。書いたの私ですけど", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 7, "next": 8, "text": "……わざとですか", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 8, "next": 9, "text": "来月のぶんも、先んじて遅く書いてあります", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"}
+  ]
+}

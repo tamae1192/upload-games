@@ -1,0 +1,11 @@
+{
+  "name": "dialog-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "日々のおくりもの（ブラウザ版）",
+  "scripts": {
+    "start": "npx --yes http-server -c-1 -p 8080 .",
+    "check": "python3 tools/check_data.py",
+    "format": "python3 tools/check_data.py --fix"
+  }
+}

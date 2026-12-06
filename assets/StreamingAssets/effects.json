@@ -1,0 +1,9 @@
+{
+  "effects": [
+    {"id": 1, "social_skill": -10, "development_skill": 10, "political_skill": 0, "stamina": 0, "internal_evaluation": 0, "motivation": 10, "flag": 2, "flag_comment": "ending_1_flag", "comment": "開発"},
+    {"id": 2, "social_skill": 0, "development_skill": -10, "political_skill": 0, "stamina": 0, "internal_evaluation": 10, "motivation": -10, "flag": 91, "flag_comment": "ending_2_flag", "comment": "ミーティング"},
+    {"id": 3, "social_skill": 10, "development_skill": 0, "political_skill": 0, "stamina": 0, "internal_evaluation": -10, "motivation": 10, "flag": 92, "flag_comment": "ending_3_flag", "comment": "アウトプット"},
+    {"id": 4, "social_skill": 0, "development_skill": 0, "political_skill": 0, "stamina": 10, "internal_evaluation": 0, "motivation": 0, "flag": 93, "flag_comment": "ending_4_flag", "comment": "おやすみ"},
+    {"id": 999, "social_skill": 0, "development_skill": 0, "political_skill": 0, "stamina": 10, "internal_evaluation": 0, "motivation": 0, "flag": 999, "flag_comment": "gameOver_flag", "comment": ""}
+  ]
+}
