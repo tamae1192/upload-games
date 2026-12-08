@@ -10,7 +10,7 @@
     {"day": 8, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "molkky"}]},
     {"day": 9, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "miruhito"}]},
     {"day": 10, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "motogayaba"}]},
-    {"day": 11, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "bigman"}, {"dialog": "nanido"}]},
+    {"day": 11, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "nanido"}]},
     {"day": 12, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "suro"}]},
     {"day": 13, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "tamago"}]},
     {"day": 14, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "renkyuu"}]},
