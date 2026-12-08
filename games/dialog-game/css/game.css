@@ -66,12 +66,6 @@ button { font: inherit; cursor: pointer; }
 .chara.listening .nameplate { opacity: .45; }
 /* モニターは画像いっぱいに描かれているので人物と並ぶ大きさに縮める */
 .chara img[alt="display_monitor"] { height: 62%; }
-/* 腰から上だけの絵（C美・H山・K木）は、体の切れ目を吹き出しの上の縁（下から 22 + 200 = 222px、
-   .chara の bottom 180px から 42px 上）にそろえる。画像の下の余白（956px 中 125 / 126 / 150px）は
-   500/956 倍で 65 / 66 / 78px になるので、その差だけ下げる */
-.chara img[alt="cmi"]   { bottom: -23px; }
-.chara img[alt="hyama"] { bottom: -24px; }
-.chara img[alt="kii"]   { bottom: -36px; }
 .chara .placeholder {
   position: absolute; bottom: 0; left: -110px;
   width: 220px; height: 300px; border-radius: 110px 110px 18px 18px;
