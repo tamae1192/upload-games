@@ -1,7 +1,6 @@
 {
   "lines": [
     {"id": 1, "next": 2, "text": "meetingをした", "left": "mo", "back": "back_office", "balloon": "normal_b"},
-    {"id": 2, "next": 3, "text": "お客さんとの会話は楽しい", "left": "mo", "back": "back_office", "balloon": "normal_b"},
-    {"id": 3, "next": 4, "text": "政治力が増した。\n開発力が減った", "left": "mo", "back": "back_office", "balloon": "normal_b", "effect": 2}
+    {"id": 2, "next": 3, "text": "お客さんとの会話は楽しい", "left": "mo", "back": "back_office", "balloon": "normal_b", "effect": 2}
   ]
 }

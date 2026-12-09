@@ -172,22 +172,6 @@ button { font: inherit; cursor: pointer; }
 }
 
 /* 通知 */
-/* 能力の変化のダイアログ（吹き出しの上、真ん中） */
-#effect-dialog {
-  position: absolute; left: 50%; top: 170px; transform: translateX(-50%); min-width: 380px; pointer-events: none;
-  padding: 18px 36px 20px; border-radius: 16px; background: rgba(255,253,247,.97); color: #2b313c;
-  border: 4px solid #2b313c; box-shadow: 0 8px 24px rgba(0,0,0,.3); text-align: center;
-}
-#effect-dialog p { margin: 0 0 10px; font-size: 22px; font-weight: bold; color: #4a88c7; }
-#effect-dialog ul { margin: 0; padding: 0; list-style: none; font-size: 26px; line-height: 1.7; }
-#effect-dialog em { font-style: normal; font-weight: 900; font-size: 30px; }
-#effect-dialog li.up em { color: #1a73e8; }
-#effect-dialog li.down em { color: #d93025; }
-#effect-dialog li.up::after { content: ' ▲'; color: #1a73e8; }
-#effect-dialog li.down::after { content: ' ▼'; color: #d93025; }
-#effect-dialog.play { animation: effect-pop .35s ease-out; }
-@keyframes effect-pop { 0% { opacity: 0; transform: translateX(-50%) scale(.85); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
-
 #toast {
   position: absolute; left: 50%; top: 24px; transform: translateX(-50%); padding: 10px 28px;
   background: rgba(43,49,60,.92); color: #fff; border-radius: 10px; font-size: 22px;

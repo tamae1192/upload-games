@@ -2,7 +2,6 @@
   "title": "開発",
   "lines": [
     {"id": 1, "next": 2, "text": "今日は開発", "left": "mo", "back": "back_office", "balloon": "normal_b"},
-    {"id": 2, "next": 3, "text": "開発は楽しい", "left": "mo", "right": "display_monitor", "back": "back_office", "balloon": "normal_b"},
-    {"id": 3, "next": 4, "text": "開発力が増した。\n社交性が減った", "left": "mo", "right": "display_monitor", "back": "back_office", "balloon": "normal_b", "effect": 1}
+    {"id": 2, "next": 3, "text": "開発は楽しい", "left": "mo", "right": "display_monitor", "back": "back_office", "balloon": "normal_b", "effect": 1}
   ]
 }

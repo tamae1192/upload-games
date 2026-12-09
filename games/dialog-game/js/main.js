@@ -18,11 +18,7 @@ if (Object.keys(getOverrides()).length) $('override-note').classList.remove('hid
 
 // ---- ゲームの状態 ----
 const flags = new Flags();
-// 効果で変わったとき（delta あり）は、何ポイント上下したかのダイアログも出す
-const abilities = new Abilities((stats, delta) => {
-  ui.setAbilities(stats, delta);
-  if (delta) ui.showEffectDialog(delta);
-});
+const abilities = new Abilities(ui.setAbilities);
 const effects = new Effects(abilities, flags);
 // 選択肢・メニューを選んだときに効果音を鳴らす（表示の窓口をくるむ）
 const view = {

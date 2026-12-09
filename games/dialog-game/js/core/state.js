@@ -46,12 +46,20 @@ export class Effects {
   }
   // effect: 会話の行の effect（0 なら何もしない）
   apply(effect) {
-    if (!effect) return;
+    if (!effect) return null;
     const e = this.table.get(effect);
     if (!e) throw new Error(`effects.json: id=${effect} がありません`);
     const delta = {};
     for (const [k] of STAT_KEYS) delta[k] = Number.parseInt(e[k], 10) || 0;
     this.abilities.add(delta);
     if (e.flag) this.flags.add(Number(e.flag));
+    return delta;
   }
+}
+
+// 能力の増減を吹き出しに出す文（「社交性が 5 ポイント上昇した！」を 1 行ずつ）。変わっていなければ ''
+export function effectText(delta) {
+  return STAT_KEYS.filter(([k]) => delta?.[k])
+    .map(([k, label]) => `${label}が ${Math.abs(delta[k])} ポイント${delta[k] > 0 ? '上昇' : '減少'}した！`)
+    .join('\n');
 }

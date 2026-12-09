@@ -68,27 +68,6 @@ export function setAbilities(stats, delta) {
   }));
 }
 
-// 効果で能力が変わったときのダイアログ（「開発力が 10 ポイント上昇」）。次の行へ進むと消える
-export function showEffectDialog(delta) {
-  const rows = STAT_KEYS.filter(([k]) => delta?.[k]).map(([k, label]) => {
-    const d = delta[k];
-    const li = document.createElement('li');
-    li.className = d > 0 ? 'up' : 'down';
-    li.innerHTML = `<b>${label}</b>が <em>${Math.abs(d)}</em> ポイント${d > 0 ? '上昇' : '減少'}`;
-    return li;
-  });
-  const el = $('effect-dialog');
-  if (!rows.length) { hideEffectDialog(); return; }
-  el.querySelector('ul').replaceChildren(...rows);
-  el.classList.remove('hidden', 'play');
-  void el.offsetWidth;
-  el.classList.add('play');
-}
-
-export function hideEffectDialog() {
-  $('effect-dialog').classList.add('hidden');
-}
-
 // ---- 会話本文・スプライト ----
 
 // 文字送り。typing 中に advance されたら全文を出す
@@ -285,7 +264,6 @@ export function fitStage() {
 // ゲームの進行（js/core）に渡す表示の窓口
 export const view = {
   showLine(line) {
-    hideEffectDialog();
     setBodyText(line.text ?? '');
     if (line.text !== '' || line.left != null) updateSprites(line);
   },
