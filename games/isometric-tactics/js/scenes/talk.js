@@ -38,7 +38,7 @@ function skipTalk() {
 }
 function endTalk() { const tk = game.talk; game.talk = null; tk.then(); }
 
-function skipRect() { return { x: CONFIG.WIDTH - 66, y: 6, w: 58, h: 14 }; }
+function skipRect() { return { x: CONFIG.WIDTH - 80, y: 6, w: 58, h: 14 }; }
 
 // 加入の紹介のカード: 大きな体の絵・名前・職業・特性・本人の言葉
 function drawJoinCard(ctx, tk) {

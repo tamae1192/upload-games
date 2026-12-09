@@ -16,7 +16,7 @@ function stageRect(i) {
   return { x: CONFIG.WIDTH / 2 - 212 + c * 216, y: 42 + r * 40, w: 208, h: 34 };
 }
 // 上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
-function langButtonRect() { return { x: CONFIG.WIDTH - 74, y: 8, w: 66, h: 16 }; }
+function langButtonRect() { return { x: CONFIG.WIDTH - 88, y: 8, w: 66, h: 16 }; }
 function langRect(j) { return { x: CONFIG.WIDTH / 2 - 60, y: 112 + j * 24, w: 120, h: 19 }; }
 let langOpen = false;
 function openLang() { langOpen = true; menuCursor = LANGS.findIndex(([id]) => id === lang()); juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }

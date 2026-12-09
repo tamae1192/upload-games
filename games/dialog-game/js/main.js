@@ -11,6 +11,7 @@ import * as sound from './ui/sound.js';
 const $ = (id) => document.getElementById(id);
 
 ui.fitStage();
+ui.bindFullscreen();
 ui.resolveStaticImages();
 document.title = `${GAME.title} - HTML5`;
 // デバッグ画面の編集を使っているときはタイトルに出す。単体 HTML ではデバッグ画面も単体版を開く

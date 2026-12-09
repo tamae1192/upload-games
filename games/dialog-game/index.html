@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ホーム画面に追加したとき、アドレスバー無しで開く（全画面の API が無い iPhone 向け） -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>日々のおくりもの - HTML5</title>
 <link rel="stylesheet" href="css/game.css">
 </head>
@@ -55,6 +58,9 @@
       <div id="toast" class="hidden"></div>
       <div id="end-overlay" class="hidden"><p>おしまい</p><button id="restart-button">タイトルへ</button></div>
     </section>
+
+    <!-- 全画面の切り替え（タイトルでは右上、ゲーム中は「タイトルへ」の下）。全画面にできないブラウザでは出さない -->
+    <button id="fullscreen-button" class="hidden" title="全画面 (F)">⛶ 全画面</button>
 
     <div id="error" class="hidden"></div>
   </div>

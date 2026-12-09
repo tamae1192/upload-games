@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<!-- ホーム画面に追加したとき、アドレスバー無しで開く（全画面の API が無い iPhone 向け） -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Isometric Tactics</title>
 <style>
   html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; }
   canvas { image-rendering: pixelated; background: #1a1c2c; touch-action: none; user-select: none; -webkit-user-select: none; }
+  /* 全画面の切り替え（core/screen.js が canvas の右上の角に置く） */
+  #fullscreen { position: fixed; display: none; padding: 0; border: 1px solid #566c86; border-radius: 2px; background: rgba(10,10,20,0.7);
+    color: #f4f4f4; font: bold 1em sans-serif; line-height: 1; cursor: pointer; touch-action: manipulation; }
+  #fullscreen:hover { background: #333c57; }
 </style>
 </head>
 <body>
 <canvas id="game"></canvas>
+<button id="fullscreen" title="全画面 (F)" aria-label="全画面">⛶</button>
 <!-- ゲームサイト（CrazyGames）の SDK。読めなくても動く（core/platform.js が仮の中身で動く） -->
 <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
 <!-- 読む順が大事: 下のファイルは上のファイルの物を使う。最後の main.js がゲームを動かし始める -->

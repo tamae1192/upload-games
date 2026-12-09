@@ -261,6 +261,30 @@ export function fitStage() {
   resize();
 }
 
+// 全画面（ブラウザのアドレスバーやタブを消す）。ボタンと F キーで切り替える。
+// 押した瞬間（ブラウザのイベントの中）でないと全画面にできないので、ここで直接受ける。
+// 全画面にできないとき（iPhone の Safari・全画面を許していない iframe）はボタンを出さない
+export function bindFullscreen() {
+  const d = document, el = d.documentElement, button = $('fullscreen-button');
+  const can = () => !!(d.fullscreenEnabled || d.webkitFullscreenEnabled);
+  const on = () => !!(d.fullscreenElement || d.webkitFullscreenElement);
+  const toggle = () => {
+    if (!can()) return;
+    if (on()) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (el.requestFullscreen || el.webkitRequestFullscreen).call(el)?.catch?.(() => {});
+  };
+  const refresh = () => {
+    button.classList.toggle('hidden', !can());
+    button.textContent = on() ? '✕ 全画面をやめる' : '⛶ 全画面';
+    button.title = on() ? '全画面をやめる (F)' : '全画面 (F)';
+  };
+  button.addEventListener('click', (e) => { e.stopPropagation(); toggle(); button.blur(); });
+  window.addEventListener('keydown', (e) => { if (e.code === 'KeyF' && !e.repeat) toggle(); });
+  d.addEventListener('fullscreenchange', refresh);
+  d.addEventListener('webkitfullscreenchange', refresh);
+  refresh();
+}
+
 // ゲームの進行（js/core）に渡す表示の窓口
 export const view = {
   showLine(line) {
