@@ -17,7 +17,6 @@
     {"id": 110, "social_skill": 0, "development_skill": 10, "political_skill": 0, "stamina": 0, "internal_evaluation": 5, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「23秒かかってた処理」"},
     {"id": 111, "social_skill": 0, "development_skill": 0, "political_skill": 5, "stamina": -10, "internal_evaluation": 0, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「来週のカレンダー」"},
     {"id": 112, "social_skill": 10, "development_skill": 0, "political_skill": 0, "stamina": 0, "internal_evaluation": -5, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「スロット」"},
-    {"id": 113, "social_skill": 0, "development_skill": -5, "political_skill": 0, "stamina": 5, "internal_evaluation": 0, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「卵の殻」"},
-    {"id": 114, "social_skill": 10, "development_skill": 0, "political_skill": 0, "stamina": 0, "internal_evaluation": -5, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「人柄を一言」"}
+    {"id": 113, "social_skill": 0, "development_skill": -5, "political_skill": 0, "stamina": 5, "internal_evaluation": 0, "motivation": 0, "flag": 0, "flag_comment": "", "comment": "イベント「卵の殻」"}
   ]
 }

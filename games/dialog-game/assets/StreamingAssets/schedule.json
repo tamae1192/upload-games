@@ -13,7 +13,7 @@
     {"day": 11, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "nanido"}]},
     {"day": 12, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "suro"}]},
     {"day": 13, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "tamago"}]},
-    {"day": 14, "morning": [{"dialog": "day_start"}], "afternoon": [{"dialog": "hitokoto"}]},
+    {"day": 14, "morning": [{"dialog": "day_start"}], "afternoon": []},
     {"day": 15, "morning": [{"dialog": "day_start"}], "afternoon": []},
     {"day": 16, "morning": [{"dialog": "day_start"}], "afternoon": []},
     {"day": 17, "morning": [{"dialog": "day_start"}], "afternoon": []},
