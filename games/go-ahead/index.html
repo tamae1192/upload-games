@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>go-ahead</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { image-rendering: pixelated; background: #1a1c2c; touch-action: none; user-select: none; -webkit-user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<!-- ゲームサイト（CrazyGames）の SDK。読めなくても動く（core/platform.js が仮の中身で動く） -->
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<!-- 読む順が大事: 下のファイルは上のファイルの物を使う。最後の main.js がゲームを動かし始める -->
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/music.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/screen.js"></script>
+<script src="js/core/input.js"></script>
+<script src="js/core/juice.js"></script>
+<script src="js/core/lang.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/core/platform.js"></script>
+<script src="js/core/bgm.js"></script>
+<script src="js/state.js"></script>
+<script src="js/world/projection.js"></script>
+<script src="js/world/stage.js"></script>
+<script src="js/world/stage_view.js"></script>
+<script src="js/player/player.js"></script>
+<script src="js/enemies/enemy.js"></script>
+<script src="js/enemies/spawner.js"></script>
+<script src="js/enemies/enemy_shot.js"></script>
+<script src="js/hazards/hazard.js"></script>
+<script src="js/weapons/weapons.js"></script>
+<script src="js/weapons/slots.js"></script>
+<script src="js/effects/effects.js"></script>
+<script src="js/boss/boss.js"></script>
+<script src="js/progression/progression.js"></script>
+<script src="js/progression/exp_gem.js"></script>
+<script src="js/progression/score.js"></script>
+<script src="js/ui/layout.js"></script>
+<script src="js/ui/widgets.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/slots_view.js"></script>
+<script src="js/scenes/play.js"></script>
+<script src="js/scenes/title.js"></script>
+<script src="js/scenes/select.js"></script>
+<script src="js/scenes/levelup.js"></script>
+<script src="js/scenes/replace.js"></script>
+<script src="js/scenes/pause.js"></script>
+<script src="js/scenes/result.js"></script>
+<script src="js/scenes/unlock.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
