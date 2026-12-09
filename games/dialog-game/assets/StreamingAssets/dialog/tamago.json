@@ -2,12 +2,12 @@
   "title": "卵の殻⭐️",
   "lines": [
     {"id": 1, "next": 2, "text": "給湯室で料理してるの、珍しいですね", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
-    {"id": 2, "next": 3, "text": "気分転換です。AIのこと考えすぎて、ダメになってる気がして", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
-    {"id": 3, "next": 4, "text": "気のせいですよ。……え、いま何捨てました？", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
-    {"id": 4, "next": 5, "text": "卵の、要らないほう", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
+    {"id": 2, "next": 3, "text": "気分転換です。\n最近AIで頭がいっぱいで\n人としてダメになってる気がして", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "気のせいですよ。\n……え、いま何捨てました？", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "卵の要らないほうです", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
     {"id": 5, "next": 6, "text": "中身ですよ、それ", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
-    {"id": 6, "next": 7, "text": "割るところまでは合ってます", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
+    {"id": 6, "next": 7, "text": "！", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "で、殻を鍋に入れてる", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
-    {"id": 8, "next": 9, "text": "……ダメになってるの、すぐ証明できた", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b", "effect": 113}
+    {"id": 8, "next": 9, "text": "OMG", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b", "effect": 113}
   ]
 }
