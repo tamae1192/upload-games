@@ -1,0 +1,12 @@
+{
+  "title": "エンディング：BIGな男 2号",
+  "lines": [
+    {"id": 1, "next": 2, "text": "入社して半月。気づけば、毎朝ジムに寄ってから出社していた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "Mお、BIG3は何キロになった", "left": "kii", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "合計500です", "left": "kii", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "素晴らしい。フィジカルAIへの道が見えてきたな", "left": "kii", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "私も人間なのですが...", "left": "kii", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "仕事はまだよく分からない。\nでも、どんな炎上でも倒れない体は手に入れた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 7, "next": 0, "text": "体力エンド「BIGな男 2号」", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

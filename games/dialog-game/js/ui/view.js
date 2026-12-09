@@ -1,6 +1,6 @@
 // 画面表示（DOM）まわり：DialogSpriteHandler / SellectButtonHandler / MenuButtonHandler /
 // AbilityHandler・DateUI の表示部分。ゲームの進行（js/core）はここを直接呼ばず、末尾の `view` を通して使う
-import { assetUrl, uiImage, characterImage, characterName, backgroundImage, centerImage } from '../core/gamedata.js';
+import { GAME, assetUrl, uiImage, characterImage, characterName, backgroundImage, centerImage } from '../core/gamedata.js';
 import { STAT_KEYS } from '../core/state.js';
 
 const $ = (id) => document.getElementById(id);
@@ -33,8 +33,23 @@ export function toast(msg) {
   toastTimer = setTimeout(() => el.classList.add('hidden'), 1600);
 }
 
+// エンディングの日（lastDate）までの残りの日数。lastDate の日は「最終日」、過ぎたら出さない
+export function remainingDaysText(day) {
+  const left = GAME.lastDate - day;
+  if (left > 0) return `あと ${left} 日`;
+  if (left === 0) return '最終日';
+  return '';
+}
+
 export function setDate(day) {
-  $('date-ui').textContent = 'day ' + day;
+  const el = $('date-ui');
+  const rest = remainingDaysText(day);
+  el.replaceChildren('day ' + day);
+  if (rest) {
+    const small = document.createElement('small');
+    small.textContent = rest;
+    el.append(small);
+  }
 }
 
 export function setAbilities(stats, delta) {
@@ -51,6 +66,27 @@ export function setAbilities(stats, delta) {
     }
     return li;
   }));
+}
+
+// 効果で能力が変わったときのダイアログ（「開発力が 10 ポイント上昇」）。次の行へ進むと消える
+export function showEffectDialog(delta) {
+  const rows = STAT_KEYS.filter(([k]) => delta?.[k]).map(([k, label]) => {
+    const d = delta[k];
+    const li = document.createElement('li');
+    li.className = d > 0 ? 'up' : 'down';
+    li.innerHTML = `<b>${label}</b>が <em>${Math.abs(d)}</em> ポイント${d > 0 ? '上昇' : '減少'}`;
+    return li;
+  });
+  const el = $('effect-dialog');
+  if (!rows.length) { hideEffectDialog(); return; }
+  el.querySelector('ul').replaceChildren(...rows);
+  el.classList.remove('hidden', 'play');
+  void el.offsetWidth;
+  el.classList.add('play');
+}
+
+export function hideEffectDialog() {
+  $('effect-dialog').classList.add('hidden');
 }
 
 // ---- 会話本文・スプライト ----
@@ -95,7 +131,13 @@ export function completeTyping() {
 // 日付切り替えの演出（操作は止めない）
 export function dayBanner(day) {
   const el = $('day-banner');
-  el.textContent = 'day ' + day;
+  el.replaceChildren('day ' + day);
+  const rest = remainingDaysText(day);
+  if (rest) {
+    const small = document.createElement('small');
+    small.textContent = rest;
+    el.append(small);
+  }
   el.classList.remove('play');
   void el.offsetWidth;
   el.classList.add('play');
@@ -243,6 +285,7 @@ export function fitStage() {
 // ゲームの進行（js/core）に渡す表示の窓口
 export const view = {
   showLine(line) {
+    hideEffectDialog();
     setBodyText(line.text ?? '');
     if (line.text !== '' || line.left != null) updateSprites(line);
   },

@@ -8,6 +8,6 @@
     {"id": 5, "next": 6, "text": "障害、いつ直るんですか", "left": "ata", "right": "kii", "back": "back_office", "balloon": "right_b"},
     {"id": 6, "next": 7, "text": "ええ質問ですね。まず「直る」の定義から揃えましょか", "left": "ata", "right": "kii", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "じゃあ、定義が揃うのはいつですか", "left": "ata", "right": "kii", "back": "back_office", "balloon": "right_b"},
-    {"id": 8, "next": 9, "text": "……来週には直します", "left": "ata", "right": "kii", "back": "back_office", "balloon": "left_b"}
+    {"id": 8, "next": 9, "text": "……来週には直します", "left": "ata", "right": "kii", "back": "back_office", "balloon": "left_b", "effect": 106}
   ]
 }

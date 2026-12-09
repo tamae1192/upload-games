@@ -23,7 +23,7 @@ python3 tools/check_data.py --fix
 | `lastDate` | この日になったらエンディング（その日の日程は使われない） |
 | `stats` | 能力 `[{ key, label }]`。`key` は effects.json の項目名、`label` が表示名。並びが表示順 |
 | `flags.gameOver` | ゲームオーバーのフラグ番号（999） |
-| `endings` | `[{ flag, dialog, label }]`。最終日に上から順に見て、`flag` が立っている最初の `dialog` を流す |
+| `endings` | `[{ stat または flag, dialog, label }]`。最終日に上から順に見て、当てはまる最初の `dialog` を流す。`stat` は能力の key で、その能力が一番高いとき（並んだら上）。`flag` はそのフラグが立っているとき（HTML5 版のみ。Unity 版は読まない） |
 | `gameOverDialog` | ゲームオーバーで流す会話 |
 | `menu` | 行動メニュー `[{ dialog, label, image }]`。並びがボタンの順 |
 | `characters` | `[{ id, name, image }]`。`id` を会話の `left` / `right` に書く。`name` は名札（空なら出さない） |

@@ -5,6 +5,6 @@
     {"id": 2, "next": 3, "text": "承認しました。お大事に", "left": "ata", "right": "hyama", "back": "back_office", "balloon": "right_b"},
     {"id": 3, "next": 4, "text": "……ちなみに今月、矢での休みは11件目です", "left": "ata", "right": "hyama", "back": "back_office", "balloon": "right_b"},
     {"id": 4, "next": 5, "text": "物騒な会社やな", "left": "ata", "right": "hyama", "back": "back_office", "balloon": "left_b"},
-    {"id": 5, "next": 6, "text": "11件とも、A太さんです", "left": "ata", "right": "hyama", "back": "back_office", "balloon": "right_b"}
+    {"id": 5, "next": 6, "text": "11件とも、A太さんです", "left": "ata", "right": "hyama", "back": "back_office", "balloon": "right_b", "effect": 103}
   ]
 }

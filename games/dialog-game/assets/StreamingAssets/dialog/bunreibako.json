@@ -8,6 +8,6 @@
     {"id": 5, "next": 6, "text": "最初は？", "left": "kii", "right": "mnako", "back": "back_office", "balloon": "left_b"},
     {"id": 6, "next": 7, "text": "1個消したら、誰かが同じのを2つ作りました", "left": "kii", "right": "mnako", "back": "back_office", "balloon": "right_b"},
     {"id": 7, "next": 8, "text": "……あと何個ですか", "left": "kii", "right": "mnako", "back": "back_office", "balloon": "left_b"},
-    {"id": 8, "next": 9, "text": "あと300", "left": "kii", "right": "mnako", "back": "back_office", "balloon": "right_b"}
+    {"id": 8, "next": 9, "text": "あと300", "left": "kii", "right": "mnako", "back": "back_office", "balloon": "right_b", "effect": 101}
   ]
 }

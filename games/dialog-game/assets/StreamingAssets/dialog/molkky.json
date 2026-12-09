@@ -8,6 +8,6 @@
     {"id": 5, "next": 6, "text": "……奥にまだありますね", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
     {"id": 6, "next": 7, "text": "それはPostman君です", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "名前じゃなくて、量の話をしてます", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "right_b"},
-    {"id": 8, "next": 9, "text": "そっちはメンダコです", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b"}
+    {"id": 8, "next": 9, "text": "そっちはメンダコです", "left": "hyama", "right": "mo", "back": "back_office", "balloon": "left_b", "effect": 108}
   ]
 }

@@ -28,19 +28,29 @@
   },
   "endings": [
     {
-      "flag": 91,
-      "dialog": "ending2",
-      "label": "AI M田エンド"
+      "stat": "internal_evaluation",
+      "dialog": "ending_evaluation",
+      "label": "社内評価エンド「期待の新人」"
     },
     {
-      "flag": 92,
-      "dialog": "ending1",
-      "label": "M田 AIになるエンド"
+      "stat": "political_skill",
+      "dialog": "ending_political",
+      "label": "政治力エンド「根回しの鬼」"
     },
     {
-      "flag": 93,
-      "dialog": "ending3",
-      "label": "M田 宇宙エンド"
+      "stat": "development_skill",
+      "dialog": "ending_development",
+      "label": "開発力エンド「コードで語る男」"
+    },
+    {
+      "stat": "social_skill",
+      "dialog": "ending_social",
+      "label": "社交性エンド「社内の顔」"
+    },
+    {
+      "stat": "stamina",
+      "dialog": "ending_stamina",
+      "label": "体力エンド「BIGな男 2号」"
     }
   ],
   "gameOverDialog": "gameOver",

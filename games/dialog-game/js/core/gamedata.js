@@ -143,7 +143,7 @@ export async function listDialogs() {
  * @property {number} lastDate  この日になったらエンディング（その日の schedule は使われない）
  * @property {{key: string, label: string}[]} stats  能力。key は effects.json の項目名
  * @property {{gameOver: number}} flags
- * @property {{flag: number, dialog: string, label: string}[]} endings  上から順に判定
+ * @property {{stat?: string, flag?: number, dialog: string, label: string}[]} endings  上から順に判定。stat はその能力が一番高いとき、flag はそのフラグが立っているとき
  * @property {string} gameOverDialog
  * @property {{dialog: string, label: string, image: string}[]} menu  メニューの並び順
  * @property {{id: string, name: string, image: string}[]} characters  id は会話の left / right。name が空なら名札なし

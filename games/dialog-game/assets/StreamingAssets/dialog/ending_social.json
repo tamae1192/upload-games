@@ -1,0 +1,11 @@
+{
+  "title": "エンディング：社内の顔",
+  "lines": [
+    {"id": 1, "next": 2, "text": "入社して半月。気づけば、社内の誰とでも話せるようになっていた", "left": "mo", "back": "nomiya", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "Mお、今夜の飲み会、幹事頼めるか", "left": "ata", "right": "mo", "back": "nomiya", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "今夜はもう3件、幹事やってます", "left": "ata", "right": "mo", "back": "nomiya", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "ほな4件目や", "left": "ata", "right": "mo", "back": "nomiya", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "開発はまだ1行も書いていない。\nでも、この会社のことは誰よりも詳しくなった", "left": "mo", "back": "nomiya", "balloon": "normal_b"},
+    {"id": 6, "next": 0, "text": "社交性エンド「社内の顔」", "back": "nomiya", "balloon": "normal_b"}
+  ]
+}

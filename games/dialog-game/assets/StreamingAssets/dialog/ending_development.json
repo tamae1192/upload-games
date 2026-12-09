@@ -1,0 +1,11 @@
+{
+  "title": "エンディング：コードで語る男",
+  "lines": [
+    {"id": 1, "next": 2, "text": "入社して半月。気づけば、誰より早く来て、誰より遅く帰っていた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "Mおさん、今日の定例、出ないんですか", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "プルリクで返事しておきました", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "プルリクで出欠を取る人、初めて見ました", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "開発がしたくて、この会社に来た。\nその願いだけは、ちゃんと叶った", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 6, "next": 0, "text": "開発力エンド「コードで語る男」", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

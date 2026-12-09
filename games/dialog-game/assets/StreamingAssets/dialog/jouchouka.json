@@ -7,6 +7,6 @@
     {"id": 4, "next": 5, "text": "じゃあ1本失くしても平気ですね", "left": "gji", "right": "mo", "back": "back_office", "balloon": "right_b"},
     {"id": 5, "next": 6, "text": "はい。しかも3本とも、同じキーホルダーにまとめました", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"},
     {"id": 6, "next": 7, "text": "で、今日見つからなかったのは", "left": "gji", "right": "mo", "back": "back_office", "balloon": "right_b"},
-    {"id": 7, "next": 8, "text": "そのキーホルダーです", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b"}
+    {"id": 7, "next": 8, "text": "そのキーホルダーです", "left": "gji", "right": "mo", "back": "back_office", "balloon": "left_b", "effect": 104}
   ]
 }

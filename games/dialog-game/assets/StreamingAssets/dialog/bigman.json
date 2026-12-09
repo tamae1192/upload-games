@@ -9,6 +9,6 @@
     {"id": 6, "next": 7, "text": "怪我を避けて代わりを組む。素晴らしい", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "弊社を代表するフィジカルAIとなるために精進してください", "left": "mda", "right": "kii", "back": "back_office", "balloon": "left_b"},
     {"id": 8, "next": 9, "text": "……", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"},
-    {"id": 9, "next": 0, "text": "僕、人間です", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b"}
+    {"id": 9, "next": 0, "text": "私は人間なのですが...", "left": "mda", "right": "kii", "back": "back_office", "balloon": "right_b", "effect": 102}
   ]
 }

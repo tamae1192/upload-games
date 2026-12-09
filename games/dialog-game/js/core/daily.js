@@ -8,13 +8,23 @@ import { GAME } from './gamedata.js';
 import { loadSchedule } from './data.js';
 
 const DIALOG = 'dialog';
+
+// エンディングを選ぶ。endings を上から順に見て、最初に当てはまる 1 つ。
+//   stat: その能力が一番高い（同じ値で並んだら、上にあるほう）
+//   flag: そのフラグが立っている
+export function chooseEnding(endings, stats, flags) {
+  const values = Object.values(stats ?? {}).map(Number);
+  const max = values.length ? Math.max(...values) : 0;
+  return endings.find((e) => (e.stat ? Number(stats?.[e.stat]) === max : !!e.flag && flags.isOn(Number(e.flag))));
+}
 const SHOW_MENU = 'menu';
 
 export class DailyEventHandler {
-  constructor({ view, dialogue, flags, onError, onGameEnd }) {
+  constructor({ view, dialogue, flags, abilities, onError, onGameEnd }) {
     this.view = view;
     this.dialogue = dialogue;
     this.flags = flags;
+    this.abilities = abilities;
     this.onError = onError;
     this.onGameEnd = onGameEnd;
     this.date = 1;
@@ -102,7 +112,7 @@ export class DailyEventHandler {
 
   beginEndingDay() {
     this.queue = [];
-    const ending = GAME.endings.find((e) => this.flags.isOn(e.flag))?.dialog;
+    const ending = chooseEnding(GAME.endings, this.abilities.stats, this.flags)?.dialog;
     if (ending) this.queue.push({ kind: DIALOG, dialog: ending, condition: 0 });
     this.runNextStep();
   }

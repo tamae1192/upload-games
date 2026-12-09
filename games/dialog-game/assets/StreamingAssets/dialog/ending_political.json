@@ -1,0 +1,12 @@
+{
+  "title": "エンディング：根回しの鬼",
+  "lines": [
+    {"id": 1, "next": 2, "text": "入社して半月。気づけば、会議の結論は会議の前に決まるようになっていた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "次の体制、Mおくんの案で通ったよ", "left": "tshima", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "存じてます。昨日のうちに、皆さんと握っておいたので", "left": "tshima", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "……会議、要らなかったね", "left": "tshima", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "会議は、決まったことを確かめる場所ですから", "left": "tshima", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "コードは書いていない。\nでも、誰が書くかを決める側になった", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 7, "next": 0, "text": "政治力エンド「根回しの鬼」", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

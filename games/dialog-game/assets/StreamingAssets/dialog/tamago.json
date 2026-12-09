@@ -8,6 +8,6 @@
     {"id": 5, "next": 6, "text": "中身ですよ、それ", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
     {"id": 6, "next": 7, "text": "割るところまでは合ってます", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "で、殻を鍋に入れてる", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "right_b"},
-    {"id": 8, "next": 9, "text": "……ダメになってるの、すぐ証明できた", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b"}
+    {"id": 8, "next": 9, "text": "……ダメになってるの、すぐ証明できた", "left": "hyama", "right": "cmi", "back": "back_office", "balloon": "left_b", "effect": 113}
   ]
 }

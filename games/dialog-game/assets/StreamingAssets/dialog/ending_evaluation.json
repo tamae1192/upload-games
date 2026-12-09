@@ -1,0 +1,12 @@
+{
+  "title": "エンディング：期待の新人",
+  "lines": [
+    {"id": 1, "next": 2, "text": "入社して半月。気づけば、社内報の表紙に載っていた", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 2, "next": 3, "text": "Mおくん、来月からリーダーお願いできる？", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 3, "next": 4, "text": "え、まだ入って半月ですよ", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 4, "next": 5, "text": "評価が高すぎて、ほかに置き場所がないのよ", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "left_b"},
+    {"id": 5, "next": 6, "text": "……評価って、置き場所に困るものなんですか", "left": "cmi", "right": "mo", "back": "back_office", "balloon": "right_b"},
+    {"id": 6, "next": 7, "text": "期待は重い。\nでも、悪い気はしない", "left": "mo", "back": "back_office", "balloon": "normal_b"},
+    {"id": 7, "next": 0, "text": "社内評価エンド「期待の新人」", "back": "back_office", "balloon": "normal_b"}
+  ]
+}

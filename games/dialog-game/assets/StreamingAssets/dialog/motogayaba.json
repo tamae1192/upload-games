@@ -8,6 +8,6 @@
     {"id": 5, "next": 6, "text": "元がヤバすぎる", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
     {"id": 6, "next": 7, "text": "ですよね。書いたの私ですけど", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"},
     {"id": 7, "next": 8, "text": "……わざとですか", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "right_b"},
-    {"id": 8, "next": 9, "text": "来月のぶんも、先んじて遅く書いてあります", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b"}
+    {"id": 8, "next": 9, "text": "来月のぶんも、先んじて遅く書いてあります", "left": "mnako", "right": "mo", "back": "back_office", "balloon": "left_b", "effect": 110}
   ]
 }
