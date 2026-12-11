@@ -111,7 +111,7 @@ const CONFIG = {
   HITSTOP_SEC: 0.04, SHAKE_POWER: 2, SHAKE_DECAY: 20, PARTICLE_COUNT: 10,
   POPUP_SEC: 0.8, POPUP_RISE: 22, FLASH_SEC: 0.25, SFX_MIN_GAP: 0.05,
   HURT_BLINK_SEC: 0.15,          // 当たったときに白く光る長さ
-  ASSET_VERSION: 2,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
+  ASSET_VERSION: 4,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
   // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え
   ANIM_WALK_SEC: 0.14,           // 歩きの 1 コマの長さ（立ち → 左足 → 立ち → 右足 と回す）
   ANIM_WINDUP_SEC: 0.3,          // 攻撃の何秒前から構えるか（射程に相手がいるとき）
@@ -138,7 +138,7 @@ const CONFIG = {
   BGM_REVERB_SEC: 3.2,           // 残響の長さ（礼拝堂の広さ）
   BGM_REVERB_WET: 0.55,          // 残響の混ぜる量
   // 広告（docs/detail/ads.md）。FREE_STAGES 面までは広告なし。そのあとは広告 1 回で AD_UNLOCK_STAGES 面ずつ開く。AD_MOCK_WAIT_SEC は SDK が無いときの仮の広告の長さ
-  FREE_STAGES: 5, AD_UNLOCK_STAGES: 2, AD_MOCK_WAIT_SEC: 0.6,
+  FREE_STAGES: 10, AD_UNLOCK_STAGES: 4, AD_MOCK_WAIT_SEC: 0.6,
   REVIVE_INVINCIBLE_SEC: 3,      // 広告で全員復活したあと、味方が攻撃を受けない秒数（その間は体がちらつく）
   CLEAR_WAIT_SEC: 1.2,           // 勝ち負けが決まってから、会話・結果に移るまでの間
 };

@@ -10,10 +10,10 @@ function goSelect() {
   juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
 }
 // 2 列に並べる（左の列が 1〜5、右の列が 6〜10）
-const SELECT_ROWS = 5;
+const SELECT_ROWS = 10;   // 2 列 × 10 行（全 20 面）
 function stageRect(i) {
   const c = Math.floor(i / SELECT_ROWS), r = i % SELECT_ROWS;
-  return { x: CONFIG.WIDTH / 2 - 212 + c * 216, y: 42 + r * 40, w: 208, h: 34 };
+  return { x: CONFIG.WIDTH / 2 - 222 + c * 226, y: 38 + r * 21, w: 218, h: 19 };
 }
 // 上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
 function langButtonRect() { return { x: CONFIG.WIDTH - 88, y: 8, w: 66, h: 16 }; }
@@ -107,23 +107,25 @@ const selectScene = {
   draw(ctx) {
     drawBattleBase(ctx, false);
     ctx.fillStyle = "rgba(10,10,20,0.6)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
-    text(ctx, "ステージ選択", CONFIG.WIDTH / 2, 30, { size: 14, bold: true, align: "center", color: "2", outline: 3 });
+    text(ctx, "ステージ選択", CONFIG.WIDTH / 2, 26, { size: 12, bold: true, align: "center", color: "2", outline: 3 });
     STAGES.forEach((st, i) => {
       const r = stageRect(i), open = stageUnlocked(i);
       const hover = !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
       const ad = stageReached(i) && stageNeedsAd(i), g = ad ? adGroup(i) : null;
       if (hover) menuCursor = i;
       drawPanel(ctx, r, menuCursor === i, open ? "9" : "f");
-      // 仲間が加わるステージは、そのキャラの顔
-      const fx = st.join && open ? 30 : 8;
-      if (st.join && open) drawFace(ctx, st.join, r.x + 6, r.y + 6, 22);
-      text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, r.x + fx, r.y + 14, { size: 9, bold: true, color: open ? "1" : "e" });
-      const sub = ad ? (g.first === g.last ? L("📺 広告を見て {0} 面を開く", g.first + 1) : L("📺 広告を見て {0}・{1} 面を開く", g.first + 1, g.last + 1)) : open ? st.text : "前のステージをクリアすると開く";
-      text(ctx, sub, r.x + fx, r.y + 27, { size: 7, color: ad ? "3" : open ? "d" : "e" });
-      if (st.join && open) text(ctx, (ROSTER[st.join].hero ? "" : "＋") + L(ROSTER[st.join].name), r.x + r.w - 6, r.y + 27, { size: 6, align: "right", color: "c" });
-      if (i < save.cleared) text(ctx, "クリア済み", r.x + r.w - 6, r.y + 14, { size: 6, align: "right", color: "5" });
+      // 1 行: 番号と名前・右に（仲間が加わるなら顔と名前・クリア済み・広告）。中身のひとことは選んでいる行だけ下に出す
+      const fx = 22;
+      if (st.join && open) drawFace(ctx, st.join, r.x + 4, r.y + 2, 15);
+      text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, r.x + fx, r.y + 13, { size: 8, bold: true, color: open ? "1" : "e" });
+      const right = ad ? (g.first === g.last ? L("📺 広告で {0} 面を開く", g.first + 1) : L("📺 広告で {0}〜{1} 面を開く", g.first + 1, g.last + 1))
+        : i < save.cleared ? "クリア済み" : st.join && open ? (ROSTER[st.join].hero ? "" : "＋") + L(ROSTER[st.join].name) : "";
+      if (right) text(ctx, right, r.x + r.w - 5, r.y + 12, { size: 6, align: "right", color: ad ? "3" : i < save.cleared ? "5" : "c" });
     });
-    text(ctx, "クリック / 矢印キーと Enter で選ぶ ・ Esc でタイトルへ", CONFIG.WIDTH / 2, 258, { size: 7, align: "center", color: "d", outline: 2 });
+    // 選んでいる面のひとこと（開いていれば中身、開いていなければ開き方）
+    const cur = STAGES[menuCursor];
+    if (cur && !adWin && !langOpen) text(ctx, stageUnlocked(menuCursor) ? cur.text : stageReached(menuCursor) ? "広告を見ると開く" : "前のステージをクリアすると開く", CONFIG.WIDTH / 2, 251, { size: 7, align: "center", color: "2", outline: 2 });
+    text(ctx, "クリック / 矢印キーと Enter で選ぶ ・ Esc でタイトルへ", CONFIG.WIDTH / 2, 263, { size: 6, align: "center", color: "d", outline: 2 });
     // 右上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
     const lr = langButtonRect();
     drawPanel(ctx, lr, input.mouse.inside && inRect(input.mouse.x, input.mouse.y, lr), "f");

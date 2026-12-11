@@ -6,7 +6,7 @@
 // 各キーの意味は docs/detail/save.md
 
 const SAVE_KEY = "quarter-battle-save";
-const SAVE_VERSION = 5;
+const SAVE_VERSION = 6;
 function defaultSave() {
   return {
     version: SAVE_VERSION,
@@ -17,10 +17,21 @@ function defaultSave() {
   };
 }
 // 古い形・壊れた値から、今の形にする（知らない値は初めの値）
+const OLD_STAGE_TO_NEW = [0, 2, 4, 6, 9, 10, 12, 14, 17, 19];   // version 5 までの 1〜10 面が、今の何面目（0 から）か
 function migrateSave(d) {
   const s = defaultSave();
   if (!d || typeof d !== "object") return s;
   if (Number.isInteger(d.cleared) && d.cleared >= 0) s.cleared = d.cleared;
+  // version 5 までは全 10 面。20 面にしたとき、前の面は OLD_STAGE_TO_NEW の番号に移った。クリアした所と広告で開いた所を、新しい番号に直す
+  if (!(d.version >= 6)) {
+    const to = i => OLD_STAGE_TO_NEW[Math.min(i, OLD_STAGE_TO_NEW.length - 1)];
+    s.cleared = s.cleared > 0 ? to(s.cleared - 1) + 1 : 0;
+    const oldAd = Number.isInteger(d.adOpened) ? d.adOpened : 0;
+    // 前は FREE_STAGES が 5 だった。広告 1 回で開くまとまり（AD_UNLOCK_STAGES）の切れ目まで開く
+    const n = CONFIG.AD_UNLOCK_STAGES;
+    if (oldAd > 0) d = { ...d, adOpened: Math.ceil(Math.max(0, to(5 + oldAd - 1) + 1 - CONFIG.FREE_STAGES) / n) * n };
+    else d = { ...d, adOpened: 0 };
+  }
   // version 1: { cleared } だけ（レベルが無い）。version 2: lang が無い（選んでいない）。version 3: adOpened が無い（0）
   // version 4 までは lang の初めの値が "ja" で、選んだのか区別できないので、"ja" は選んでいない（null）として読む
   if (Number.isInteger(d.adOpened) && d.adOpened > 0) s.adOpened = d.adOpened;

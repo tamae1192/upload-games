@@ -8,10 +8,12 @@
 // 職業の値（CONFIG.KINDS）にキャラの倍率（ROSTER）を掛けて、このユニットの値にする
 function spawnUnit(id, team, x, y, opts = {}) {
   const r = ROSTER[id], k = CONFIG.KINDS[r.kind], foe = team === "enemy";
-  const lv = foe ? 1 : levelData(id).lv, lm = levelMul(lv);   // 味方とゲストはレベルで強くなる（progression/level.js）
+  const lvId = r.mob ? Object.keys(ROSTER).find(i => ROSTER[i].hero) || id : id;   // 名無しの仲間はレベルを持たず、主人公と同じレベル
+  const lv = foe ? 1 : levelData(lvId).lv, lm = levelMul(lv);   // 味方とゲストはレベルで強くなる（progression/level.js）
   const u = {
     id, team, name: r.name, kind: r.kind, face: r.face, colors: r.colors, art: r.art || null,
     skill: r.skill || k.skill || null,   // プレイヤーが使わせる技（caltrops: マキビシ・spin: 回転剣）。キャラ（ROSTER）が決めていればそれ、なければ職業（KINDS）
+    mob: !!r.mob,   // 名無しの仲間（主人公たちが率いる同じ職業の者）。顔の列と結果の画面に出さない
     hero: !!r.hero, boss: !!r.boss, tag: opts.tag || null, scale: r.scale || 1, float: !!r.float,
     x, y, tx: x, ty: y, dest: { x, y }, step: null, path: [],
     maxHp: Math.round(k.hp * (r.hpMul || 1) * (foe ? CONFIG.ENEMY_HP_MUL : lm.hp)),

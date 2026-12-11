@@ -22,7 +22,7 @@ function addExp(lv, exp, gain) {
 function awardExp() {
   const rows = [];
   for (const u of game.units) {
-    if (u.team === "enemy") continue;
+    if (u.team === "enemy" || u.mob) continue;   // モブ（名無しの仲間）は経験値を持たない
     const before = levelData(u.id);
     const gain = u.kills * CONFIG.EXP_KILL + u.bossKills * (CONFIG.EXP_BOSS - CONFIG.EXP_KILL) + u.heals * CONFIG.EXP_HEAL + CONFIG.EXP_CLEAR;
     const after = addExp(before.lv, before.exp, gain);

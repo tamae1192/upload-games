@@ -9,7 +9,7 @@ const MODE_LABEL = { move: ["移動", "b"], attack: ["攻撃", "3"], idle: ["待
 
 const hud = {
   // 顔アイコンの並び（味方 → ゲスト）
-  faceUnits() { return game.units.filter(u => u.team === "ally" || u.team === "guest"); },
+  faceUnits() { return game.units.filter(u => (u.team === "ally" || u.team === "guest") && !u.mob); },   // モブ（同じ職業の名無し）は出さない
   faceRect(i) {
     const S = CONFIG.FACE_SIZE;
     return { x: CONFIG.FACE_X, y: CONFIG.FACE_Y + i * (S + CONFIG.FACE_GAP + 4), w: S, h: S + 4 };
