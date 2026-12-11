@@ -70,6 +70,29 @@ function cancelOrder() {
   if (game.aim) { game.aim = null; juice.sfx({ type: "square", freq: 440, dur: 0.05, vol: 0.06 }); return; }
   if (game.selection.length) { game.selection = []; juice.sfx({ type: "square", freq: 330, dur: 0.04, vol: 0.06 }); }
 }
+// 「ステージ選択に戻りますか？」の窓（game.quitAsk の間は戦いが止まる）。はいで戻る（このステージの経験値は入らない）
+function openQuit() {
+  if (game.result) return;
+  game.quitAsk = true; menuCursor = 1;
+  juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
+}
+function chooseQuit(j) {
+  game.quitAsk = false;
+  if (j === 0) goSelect();
+  else juice.sfx({ type: "square", freq: 440, dur: 0.05, vol: 0.06 });
+}
+function drawQuitWindow(ctx) {
+  ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
+  const box = { x: CONFIG.WIDTH / 2 - 110, y: 96, w: 220, h: 84 };
+  drawPanel(ctx, box, true, "9");
+  text(ctx, "ステージ選択に戻りますか？", CONFIG.WIDTH / 2, box.y + 22, { size: 10, bold: true, align: "center", color: "2", outline: 2 });
+  text(ctx, "このステージの経験値は入りません", CONFIG.WIDTH / 2, box.y + 38, { size: 7, align: "center", color: "d" });
+  ["はい", "いいえ"].forEach((label, j) => {
+    const r = hud.quitRect(j);
+    if (input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r)) menuCursor = j;
+    drawButton(ctx, r, label, { on: menuCursor === j });
+  });
+}
 function togglePause() {
   game.paused = !game.paused;
   juice.sfx({ type: "square", freq: game.paused ? 440 : 660, dur: 0.06, vol: 0.06 });
@@ -178,6 +201,12 @@ function drawHealAim(ctx) {
 
 const battleScene = {
   update(dt, realDt) {
+    if (game.quitAsk) {   // 窓の間は、窓のボタンだけ
+      if (input.justPressed("left") || input.justPressed("right")) menuCursor = 1 - menuCursor;
+      if (input.justPressed("action")) chooseQuit(menuCursor);
+      else if (input.justPressed("cancel") || input.justPressed("menu")) chooseQuit(1);
+      return;
+    }
     hud.updateTouch(realDt);
     updateCamera(realDt, (x, y) => hud.blocked(x, y));
     if (input.justPressed("menu") && !game.result) togglePause();
@@ -199,6 +228,7 @@ const battleScene = {
   draw(ctx) {
     drawBattleBase(ctx);
     hud.draw(ctx);
+    if (game.quitAsk) drawQuitWindow(ctx);
     if (game.result) {
       text(ctx, game.result === "clear" ? "勝利！" : "主人公が倒れた……", CONFIG.WIDTH / 2, CONFIG.HEIGHT / 2,
         { size: 20, bold: true, align: "center", outline: 4, color: game.result === "clear" ? "2" : "3" });
@@ -206,11 +236,12 @@ const battleScene = {
   },
   // ドラッグで四角を描いたら、その中の味方を選ぶ（HUD の上から始めたドラッグは無視）
   drag(d) {
-    if (game.result || hud.blocked(d.x0, d.y0)) return;
+    if (game.result || game.quitAsk || hud.blocked(d.x0, d.y0)) return;
     selectInRect(d);
   },
   tap(x, y) {
     if (game.result) return;
+    if (game.quitAsk) { for (const j of [0, 1]) if (inRect(x, y, hud.quitRect(j))) chooseQuit(j); return; }
     if (hud.tap(x, y)) return;
     const sel = game.selection.filter(u => !u.dead);
     // 魔法の落とす場所を選んでいる間は、押したマスに魔法を落とす

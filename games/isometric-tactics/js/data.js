@@ -1638,6 +1638,11 @@ const DATA = {
    "盾の壁だな。正面からぶつかれば、こちらが持たん": "A wall of shields. If we hit them head-on, we won't last.",
    "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！": "U-um! If they're bunched up, my magic can burn them all at once! Shields can't stop it!",
    "鎧の兵は足が遅いわ。近づかれる前に、何発か落とせるはず": "Armored soldiers are slow. You should be able to drop a few before they reach us.",
-   "谷に固まった鎧の兵を倒す": "Defeat the armored soldiers massed in the valley"
+   "谷に固まった鎧の兵を倒す": "Defeat the armored soldiers massed in the valley",
+   "◀ ステージ選択": "◀ Stages",
+   "ステージ選択に戻りますか？": "Return to stage select?",
+   "このステージの経験値は入りません": "You won't get EXP from this stage",
+   "はい": "Yes",
+   "いいえ": "No"
   },
 };

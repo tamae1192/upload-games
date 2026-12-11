@@ -13,7 +13,7 @@ function wantedMusic() {
 }
 
 function update(realDt) {
-  platform.setPlaying(scene === "battle" && !game.paused && !game.result);
+  platform.setPlaying(scene === "battle" && !game.paused && !game.quitAsk && !game.result);
   if (platform.busy) { input.taps.length = 0; input.drags.length = 0; return; }   // 広告の間はゲームを止める（音は platform が止める）
   bgm.update(wantedMusic(), (scene === "battle" && game.paused) || scene === "talk");
   if (juice.hitstopLeft > 0) { juice.hitstopLeft -= realDt; return; }  // ヒットストップ中はゲームを止める

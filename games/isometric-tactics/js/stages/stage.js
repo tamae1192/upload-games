@@ -9,7 +9,7 @@ function resetStage(i) {
   const st = STAGES[i];
   Object.assign(game, {
     stageIndex: i, stage: st, map: buildMap(st.map), units: [], shots: [], blasts: [], traps: [], spins: [],
-    selection: [], paused: false, t: 0, kills: 0, firedEvents: new Set(), talk: null, result: null, resultT: 0,
+    selection: [], paused: false, quitAsk: false, t: 0, kills: 0, firedEvents: new Set(), talk: null, result: null, resultT: 0,
     marker: null, aim: null, music: st.music, report: null, revived: false, reviveMsg: "",
   });
   for (const row of st.units) if (!(row[4] && row[4].late)) placeUnit(row);   // late の者は、きっかけ（join）で現れる

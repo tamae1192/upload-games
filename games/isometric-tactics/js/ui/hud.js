@@ -15,6 +15,9 @@ const hud = {
     return { x: CONFIG.FACE_X, y: CONFIG.FACE_Y + i * (S + CONFIG.FACE_GAP + 4), w: S, h: S + 4 };
   },
   pauseRect() { return { x: CONFIG.WIDTH - 66, y: 3, w: 48, h: 13 }; },
+  exitRect() { return { x: CONFIG.WIDTH - 66 - CONFIG.EXIT_BTN_GAP - 62, y: 3, w: 62, h: 13 }; },   // 停止のボタンの左に、少し間を空けて
+  // 「ステージ選択に戻りますか？」の窓のボタン（0: はい・1: いいえ）
+  quitRect(j) { return { x: CONFIG.WIDTH / 2 - 62 + j * 66, y: 150, w: 58, h: 19 }; },
   // 技のボタン（左下）。その職業（キャラ）を選んでいるときだけ出る: マキビシ（シーフ）・回転剣（リオ）・魔法（メイジ）・回復（ヒーラー）
   skillButtons() {
     const list = [];
@@ -67,7 +70,8 @@ const hud = {
   },
   // その位置が HUD の上か（カメラを端で動かさない・マップを押したことにしない）
   blocked(x, y) {
-    if (y < CONFIG.TOPBAR_H) return inRect(x, y, this.pauseRect());
+    if (game.quitAsk) return true;
+    if (y < CONFIG.TOPBAR_H) return inRect(x, y, this.pauseRect()) || inRect(x, y, this.exitRect());
     if (this.skillButtons().some(b => inRect(x, y, b.r))) return true;
     if (this.touchButtons().some(b => inRect(x, y, b.r))) return true;
     if (this.faceUnits().some((u, i) => inRect(x, y, this.faceRect(i)))) return true;
@@ -77,6 +81,7 @@ const hud = {
   // 押した所が HUD なら処理して true
   tap(x, y) {
     if (inRect(x, y, this.pauseRect())) { togglePause(); return true; }
+    if (inRect(x, y, this.exitRect())) { openQuit(); return true; }
     for (const b of this.skillButtons()) if (inRect(x, y, b.r)) { b.fn(); return true; }
     for (const b of this.touchButtons()) if (inRect(x, y, b.r)) { if (b.fn) b.fn(); return true; }
     const list = this.faceUnits();
@@ -113,6 +118,7 @@ const hud = {
     ctx.font = "bold 8px sans-serif";   // 勝ちの条件は、ステージの名前のすぐ右（言葉で名前の長さが変わる）
     text(ctx, L("勝利: {0}", L(st.winText)), Math.max(62, 6 + ctx.measureText(L(st.name)).width + 10), 12, { size: 7, color: "1" });
     drawButton(ctx, this.pauseRect(), game.paused ? "▶ 再開" : "Ⅱ 停止", { size: 7, on: game.paused });
+    drawButton(ctx, this.exitRect(), "◀ ステージ選択", { size: 7 });
     // 顔アイコン
     this.faceUnits().forEach((u, i) => {
       const r = this.faceRect(i), S = CONFIG.FACE_SIZE;
