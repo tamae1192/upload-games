@@ -24,7 +24,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
     spell: null,   // プレイヤーが指した魔法の落とす場所 { x, y }（届く所まで歩いてから詠唱する）
     healFor: null, // プレイヤーが指した、ヒーラーが治す味方（寄っていって優先して治す。ついて行く）   // skillCd: 技（マキビシ）を次に使えるまでの秒数
     mode: "idle",   // プレイヤーの味方のモード: move（指したマスへ歩く）・attack（狙う敵を追って攻撃）・idle（待機）
-    facing: opts.facing || (foe ? { x: 0, y: 1 } : { x: 0, y: -1 }),
+    facing: opts.facing || (foe ? { x: 0, y: 1 } : { x: 0, y: -1 }), fixedFacing: !!opts.facing,   // 面の初めは、いちばん近い相手のほうを向き直す（stages/stage.js の faceNearestFoe）
     flip: false, back: !foe, attackAnim: 0, hurtT: 0, invT: 0, dead: false, deadT: 0,
     swingT: 0, hurtPoseT: 0, walkT: 0, windup: false, spinT: 0,   // 絵のコマ（units/unit_view.js の unitPose）
     auto: team !== "ally", aggro: team !== "enemy" || !!opts.aggro || !!opts.hunt || !!r.hunt, hold: !!opts.hold,

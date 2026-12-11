@@ -92,7 +92,7 @@ const DATA = {
   },
   stages: [
     {
-      "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "battle", "join": "rio",
+      "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "stage01", "join": "rio",
       "map": {
         "w": 72, "h": 72, "seed": 3, "trees": 60, "rocks": 14,
         "hills": [{ "x": 54, "y": 22, "r": 14, "h": 2 }],
@@ -134,7 +134,7 @@ const DATA = {
       ]
     },
     {
-      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "battle", "join": "gado",
+      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "stage02", "join": "gado",
       "map": {
         "w": 80, "h": 80, "seed": 5, "trees": 90, "rocks": 18,
         "hills": [{ "x": 58, "y": 24, "r": 12, "h": 2 }],
@@ -179,7 +179,7 @@ const DATA = {
       ]
     },
     {
-      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "battle",
+      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03",
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -191,18 +191,18 @@ const DATA = {
         ["rio", "ally", 16, 80],
         ["gado", "ally", 20, 76],
         ["soldier", "enemy", 44, 54],
-        ["recruit", "enemy", 50, 50],
-        ["recruit", "enemy", 54, 56],
+        ["archer", "enemy", 50, 50],
+        ["archer", "enemy", 54, 56],
         ["soldier", "enemy", 70, 22, { "aggro": true }],
-        ["recruit", "enemy", 74, 26, { "aggro": true }]
+        ["archer", "enemy", 74, 26, { "aggro": true }]
       ],
       "intro": [
         { "who": "gado", "text": "あれが俺の関所だ。……旗が、黒鉄のものに変わっている" },
         { "who": "rio", "text": "取り返すぞ。正面は任せた" },
-        { "who": "gado", "text": "おう。お前は横から回り込め。剣の兵なら、俺の盾で止めてやる" }
+        { "who": "gado", "text": "おう。弓兵が多いな。矢は俺の盾で止める。お前は後ろについて来い" }
       ],
       "events": [
-        { "when": { "kills": 3 }, "spawn": [["soldier", "enemy", 88, 70, { "aggro": true }], ["soldier", "enemy", 90, 76, { "aggro": true }]], "talk": [
+        { "when": { "kills": 3 }, "spawn": [["soldier", "enemy", 88, 70, { "aggro": true }], ["archer", "enemy", 90, 76, { "aggro": true }]], "talk": [
           { "who": "gado", "text": "東から増援だ。俺の後ろに回れ、リオ！" }
         ] }
       ],
@@ -215,7 +215,7 @@ const DATA = {
       ]
     },
     {
-      "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "battle",
+      "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "stage04",
       "map": {
         "w": 96, "h": 96, "seed": 13, "trees": 80, "rocks": 20,
         "hills": [{ "x": 70, "y": 70, "r": 14, "h": 2 }],
@@ -229,11 +229,13 @@ const DATA = {
         ["guardsman", "ally", 16, 15],
         ["soldier", "enemy", 48, 58],
         ["soldier", "enemy", 52, 62],
-        ["recruit", "enemy", 44, 64],
-        ["recruit", "enemy", 50, 66],
+        ["archer", "enemy", 44, 64],
+        ["archer", "enemy", 50, 66],
         ["archer", "enemy", 70, 70],
         ["guard", "enemy", 76, 30],
-        ["soldier", "enemy", 80, 26]
+        ["soldier", "enemy", 80, 26],
+        ["archer", "enemy", 66, 74],
+        ["archer", "enemy", 74, 66]
       ],
       "intro": [
         { "who": "guardsman", "text": "隊長！ ……逃げて、すみませんでした！", "name": "関所の衛兵" },
@@ -242,9 +244,9 @@ const DATA = {
         { "who": "gado", "text": "……ああ。自慢のな" }
       ],
       "events": [
-        { "when": { "kills": 4 }, "spawn": [["soldier", "enemy", 47, 90, { "aggro": true }], ["soldier", "enemy", 51, 90, { "aggro": true }]], "talk": [
+        { "when": { "kills": 4 }, "spawn": [["soldier", "enemy", 47, 90, { "aggro": true }], ["archer", "enemy", 51, 90, { "aggro": true }]], "talk": [
           { "who": "guardsman", "text": "南の渡し場から増援！", "name": "関所の衛兵" },
-          { "who": "gado", "text": "盾を並べろ。俺の後ろから出るな！" }
+          { "who": "gado", "text": "盾を並べろ。矢は正面で受けるんだ！" }
         ] }
       ],
       "win": "allEnemies", "winText": "敵をすべて倒す", "lose": "hero",
@@ -256,7 +258,7 @@ const DATA = {
       ]
     },
     {
-      "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "battle", "join": "mina",
+      "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "stage05", "join": "mina",
       "map": {
         "w": 112, "h": 112, "seed": 17, "trees": 110, "rocks": 30,
         "hills": [{ "x": 70, "y": 40, "r": 26, "h": 4 }, { "x": 24, "y": 40, "r": 14, "h": 2 }, { "x": 30, "y": 84, "r": 12, "h": 3 }],
@@ -305,7 +307,7 @@ const DATA = {
       ]
     },
     {
-      "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "battle",
+      "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06",
       "map": {
         "w": 112, "h": 112, "seed": 19, "trees": 260, "rocks": 30,
         "hills": [{ "x": 80, "y": 36, "r": 16, "h": 3 }],
@@ -348,7 +350,7 @@ const DATA = {
       ]
     },
     {
-      "name": "霧の谷", "text": "谷に集まった黒鉄の部隊を倒す", "music": "battle", "join": "sera",
+      "name": "霧の谷", "text": "谷に集まった黒鉄の部隊を倒す", "music": "stage07", "join": "sera",
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
@@ -397,7 +399,7 @@ const DATA = {
       ]
     },
     {
-      "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "battle",
+      "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "stage08",
       "map": {
         "w": 120, "h": 120, "seed": 29, "trees": 120, "rocks": 50,
         "hills": [{ "x": 30, "y": 30, "r": 22, "h": 4 }, { "x": 98, "y": 92, "r": 18, "h": 4 }, { "x": 84, "y": 30, "r": 16, "h": 3 }],
@@ -445,7 +447,7 @@ const DATA = {
       ]
     },
     {
-      "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "battle", "join": "luu",
+      "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu",
       "map": {
         "w": 156, "h": 156, "seed": 37, "trees": 304, "rocks": 101,
         "hills": [{ "x": 120, "y": 39, "r": 26, "h": 3 }, { "x": 39, "y": 52, "r": 21, "h": 2 }],
@@ -499,7 +501,7 @@ const DATA = {
       ]
     },
     {
-      "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "battle",
+      "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10",
       "map": {
         "w": 128, "h": 128, "seed": 31, "trees": 150, "rocks": 40,
         "hills": [{ "x": 28, "y": 40, "r": 18, "h": 3 }, { "x": 108, "y": 100, "r": 16, "h": 2 }],
@@ -558,7 +560,7 @@ const DATA = {
       ]
     },
     {
-      "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "battle", "join": "noel",
+      "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "stage11", "join": "noel",
       "map": {
         "w": 128, "h": 128, "seed": 41, "trees": 520, "rocks": 50,
         "hills": [{ "x": 64, "y": 64, "r": 14, "h": 2 }, { "x": 104, "y": 24, "r": 14, "h": 3 }],
@@ -621,7 +623,7 @@ const DATA = {
       ]
     },
     {
-      "name": "森の礼拝堂", "text": "礼拝堂を囲む黒鉄兵を追い払う", "music": "battle",
+      "name": "森の礼拝堂", "text": "礼拝堂を囲む黒鉄兵を追い払う", "music": "stage12",
       "map": {
         "w": 128, "h": 128, "seed": 43, "trees": 300, "rocks": 40,
         "plateaus": [{ "x0": 56, "y0": 32, "x1": 72, "y1": 48, "h": 0, "mat": "floor" }],
@@ -675,7 +677,7 @@ const DATA = {
       ]
     },
     {
-      "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "battle", "join": "bald",
+      "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "stage13", "join": "bald",
       "map": {
         "w": 160, "h": 160, "seed": 7, "trees": 180, "rocks": 50,
         "hills": [{ "x": 82, "y": 50, "r": 32, "h": 4 }, { "x": 126, "y": 102, "r": 24, "h": 3 }, { "x": 38, "y": 74, "r": 20, "h": 2 }, { "x": 118, "y": 22, "r": 20, "h": 2 }],
@@ -743,7 +745,7 @@ const DATA = {
       ]
     },
     {
-      "name": "国境の関", "text": "国境の関を取り返す", "music": "battle",
+      "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14",
       "map": {
         "w": 160, "h": 160, "seed": 61, "trees": 180, "rocks": 50,
         "hills": [{ "x": 40, "y": 60, "r": 22, "h": 3 }, { "x": 126, "y": 112, "r": 22, "h": 3 }],
@@ -801,7 +803,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "battle",
+      "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15",
       "map": {
         "w": 176, "h": 176, "seed": 53, "trees": 220, "rocks": 60,
         "hills": [{ "x": 40, "y": 50, "r": 22, "h": 3 }, { "x": 140, "y": 130, "r": 24, "h": 3 }, { "x": 120, "y": 40, "r": 20, "h": 4 }],
@@ -871,7 +873,7 @@ const DATA = {
       ]
     },
     {
-      "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "battle",
+      "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16",
       "map": {
         "w": 229, "h": 229, "seed": 67, "trees": 338, "rocks": 101,
         "hills": [{ "x": 78, "y": 52, "r": 31, "h": 3 }, { "x": 174, "y": 169, "r": 29, "h": 2 }],
@@ -931,7 +933,7 @@ const DATA = {
       ]
     },
     {
-      "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "battle",
+      "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "stage17",
       "map": {
         "w": 240, "h": 240, "seed": 71, "trees": 344, "rocks": 109,
         "hills": [{ "x": 150, "y": 75, "r": 35, "h": 5 }, { "x": 75, "y": 105, "r": 25, "h": 3 }],
@@ -989,7 +991,7 @@ const DATA = {
       ]
     },
     {
-      "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "battle",
+      "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18",
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1066,7 +1068,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "battle",
+      "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "stage19",
       "map": {
         "w": 240, "h": 240, "seed": 83, "trees": 109, "rocks": 188,
         "hills": [{ "x": 50, "y": 75, "r": 25, "h": 2 }, { "x": 188, "y": 188, "r": 25, "h": 2 }],
@@ -1128,7 +1130,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "battle",
+      "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20",
       "map": {
         "w": 192, "h": 192, "seed": 77, "trees": 160, "rocks": 90,
         "hills": [{ "x": 40, "y": 100, "r": 24, "h": 3 }, { "x": 150, "y": 160, "r": 22, "h": 3 }],
@@ -1519,7 +1521,6 @@ const DATA = {
    "いい部下じゃないか": "Good men you've got.",
    "……ああ。自慢のな": "...Yeah. I'm proud of them.",
    "南の渡し場から増援！": "Reinforcements from the south ferry!",
-   "盾を並べろ。俺の後ろから出るな！": "Line up your shields. Stay behind me!",
    "隊長、この渡し場は俺たちが守ります！": "Captain, we'll guard this ferry!",
    "頼んだ。……リオ、次は丘の上の見張りだ": "I'm counting on you. ...Rio, next are the lookouts on the hill.",
    "飯はまだ？": "Still no meal?",
@@ -1632,9 +1633,10 @@ const DATA = {
    "関所を取り返してからだ！": "After we take back the checkpoint!",
    "あれが俺の関所だ。……旗が、黒鉄のものに変わっている": "That's my checkpoint. ...The flag's been swapped for Black Iron's.",
    "取り返すぞ。正面は任せた": "Let's take it back. I'll leave the front to you.",
-   "おう。お前は横から回り込め。剣の兵なら、俺の盾で止めてやる": "Right. You go around the side. If they're swordsmen, my shield will stop them.",
    "関所は取り返した。……だが、部下たちがまだ戻らん": "The checkpoint is ours again. ...But my men still haven't come back.",
    "逃げた衛兵か。渡し場のほうにいるかもな": "The guards who ran? Maybe they're over by the ferry.",
-   "……飯、遠くなってない？": "...Isn't that meal getting further away?"
+   "……飯、遠くなってない？": "...Isn't that meal getting further away?",
+   "おう。弓兵が多いな。矢は俺の盾で止める。お前は後ろについて来い": "Right. Lots of archers. I'll stop the arrows with my shield. You stay behind me.",
+   "盾を並べろ。矢は正面で受けるんだ！": "Line up your shields. Take the arrows head-on!"
   },
 };

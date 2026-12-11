@@ -13,6 +13,7 @@ function resetStage(i) {
     marker: null, aim: null, music: st.music, report: null, revived: false, reviveMsg: "",
   });
   for (const row of st.units) if (!(row[4] && row[4].late)) placeUnit(row);   // late の者は、きっかけ（join）で現れる
+  for (const u of game.units) faceNearestFoe(u);   // 全員を置いてから、いちばん近い相手のほうを向く
   terrain.build(game.map);
   minimap.build(game.map);
   juice.clear();
@@ -21,11 +22,24 @@ function resetStage(i) {
   lookAt(hero.x, hero.y, 0);
 }
 
-// 置く所が木や岩なら、どけてから置く
+// 置く所が木や岩なら、どけてから置く。途中で現れる者（増援・仲間）は、いちばん近い相手のほうを向く
 function placeUnit([id, team, x, y, opts]) {
   const t = tileAt(game.map, x, y);
   if (t.block) { t.block = false; t.deco = null; game.map.decos = game.map.decos.filter(d => d !== t); }
-  return spawnUnit(id, team, x, y, opts);
+  const u = spawnUnit(id, team, x, y, opts);
+  faceNearestFoe(u);
+  return u;
+}
+// いちばん近い相手（味方なら敵、敵なら味方）のほうを向く。向きを決めてある者（opts.facing）と、相手がいないときはそのまま
+function faceNearestFoe(u) {
+  if (u.fixedFacing) return;
+  let best = null, bd = Infinity;
+  for (const o of game.units) {
+    if (o.dead || (o.team === "enemy") === (u.team === "enemy")) continue;
+    const d = Math.hypot(o.x - u.x, o.y - u.y);
+    if (d < bd) { bd = d; best = o; }
+  }
+  if (best) faceToward(u, best.x, best.y);
 }
 
 function startStage(i) {
