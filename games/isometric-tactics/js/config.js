@@ -111,6 +111,7 @@ const CONFIG = {
   HITSTOP_SEC: 0.04, SHAKE_POWER: 2, SHAKE_DECAY: 20, PARTICLE_COUNT: 10,
   POPUP_SEC: 0.8, POPUP_RISE: 22, FLASH_SEC: 0.25, SFX_MIN_GAP: 0.05,
   HURT_BLINK_SEC: 0.15,          // 当たったときに白く光る長さ
+  ASSET_VERSION: 2,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
   // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え
   ANIM_WALK_SEC: 0.14,           // 歩きの 1 コマの長さ（立ち → 左足 → 立ち → 右足 と回す）
   ANIM_WINDUP_SEC: 0.3,          // 攻撃の何秒前から構えるか（射程に相手がいるとき）

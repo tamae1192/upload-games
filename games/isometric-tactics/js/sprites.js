@@ -856,6 +856,9 @@ function drawSprite(ctx, name, x, y, colors = null, flip = false, shadeOn = fals
   if (!flip) { ctx.drawImage(c, x, y); return; }
   ctx.save(); ctx.translate(x + c.width, y); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0); ctx.restore();
 }
+// 絵のファイルの URL。絵を描き直したら CONFIG.ASSET_VERSION を上げる（ブラウザに残った古い絵を読まないように）
+function assetUrl(path) { return `${path}?v=${CONFIG.ASSET_VERSION}`; }
+
 // 顔の絵（Gemini で描き、tools/cut_portraits.py で 64×64 のドット絵にした html5/assets/faces/<名前>.png）。Godot では assets/faces/
 // はじめて使うときに読む。読めるまで・無いときは null（顔のドット絵 face_* で描く）
 const portraits = {};
@@ -864,7 +867,7 @@ function portraitImage(name) {
   if (!p) {
     p = portraits[name] = { img: new Image(), ok: false };
     p.img.onload = () => { p.ok = true; };
-    p.img.src = `assets/faces/${name}.png`;
+    p.img.src = assetUrl(`assets/faces/${name}.png`);
   }
   return p.ok ? p.img : null;
 }
@@ -882,7 +885,7 @@ function unitSheet(name) {
       g.drawImage(p.img, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
       p.white = c; p.ok = true;
     };
-    p.img.src = `assets/units/${name}.png`;
+    p.img.src = assetUrl(`assets/units/${name}.png`);
   }
   return p.ok ? p : null;
 }
@@ -900,7 +903,7 @@ function drawUnitFrame(ctx, sheet, frame, x, y, flip = false, white = false) {
 // 読めるまでは null（SPRITES の tree・rock で描く）
 let propImg = null, propOk = false;
 function propSheet() {
-  if (!propImg) { propImg = new Image(); propImg.onload = () => { propOk = true; }; propImg.src = "assets/props.png"; }
+  if (!propImg) { propImg = new Image(); propImg.onload = () => { propOk = true; }; propImg.src = assetUrl("assets/props.png"); }
   return propOk ? propImg : null;
 }
 // 木・岩を 1 つ描く。(x, y) は根もと。マス (tx, ty) から、使うコマ（CONFIG.PROP_VARIANTS）と左右の向きを決める
