@@ -53,12 +53,13 @@ const CONFIG = {
   // ユニットの種類（職業とモンスター）
   //   attack: melee（殴る）・shot（矢を撃つ）・magic（詠唱して範囲に落とす）・heal（味方を回復する）
   //   hp: 体力・atk: 攻撃力（heal は回復量）・range: 射程（マス）・cd: 攻撃の間隔（秒）・speed: 歩く速さ（マス/秒）
-  //   guard: 正面から受けるダメージの倍率（盾）・backMul: 背面から当てたときの倍率（BACK_BONUS の代わり）
+  //   guard: 正面から受けるダメージの倍率（盾。魔法は盾で防げない）・guardShot: 正面から受ける矢の倍率（盾は矢をほとんど防ぐ）
+  //   turnOnHit: 側面・背面から近くで斬られたら、すぐ振り向く（背後の一撃は最初の 1 回だけ）・backMul: 背面から当てたときの倍率（BACK_BONUS の代わり）
   //   shotSpeed: 矢の速さ・cast: 詠唱の秒数・radius: 魔法の広さ（マス）・skill: プレイヤーが使わせる技（caltrops: マキビシ。味方のときだけ）
   KINDS: {
     // 職業
-    fighter: { name: "剣士",       attack: "melee", hp: 120, atk: 22, range: 2.5, cd: 1.0, speed: 9.6 },
-    knight:  { name: "ナイト",     attack: "melee", hp: 180, atk: 18, range: 3,   cd: 1.4, speed: 6.8, guard: 0.55 },
+    fighter: { name: "剣士",       attack: "melee", hp: 120, atk: 22, range: 2.5, cd: 1.0, speed: 9.6, turnOnHit: true },
+    knight:  { name: "ナイト",     attack: "melee", hp: 180, atk: 18, range: 3,   cd: 1.4, speed: 6.8, guard: 0.55, guardShot: 0.2 },
     thief:   { name: "シーフ",     attack: "melee", hp: 80,  atk: 13, range: 2,   cd: 0.55, speed: 13.5, backMul: 2.4, skill: "caltrops" },
     archer:  { name: "アーチャー", attack: "shot",  hp: 80,  atk: 15, range: 24,  cd: 1.5, speed: 8.8, shotSpeed: 48 },
     mage:    { name: "メイジ",     attack: "magic", hp: 70,  atk: 36, range: 18,  cd: 2.6, speed: 7.6, cast: 1.6, radius: 11.7 },

@@ -86,9 +86,13 @@ function strike(u, target, from, mul = 1, sure = false) {
   }
   const dh = clamp(heightAt(game.map, from.x, from.y) - tileH(target), -CONFIG.HEIGHT_MAX_DIFF, CONFIG.HEIGHT_MAX_DIFF);
   const ka = kindOf(u), kt = kindOf(target);
-  // 背面は BACK_BONUS（シーフなどは backMul）。正面は、盾を持つ者（guard）なら減る
-  const bonus = side === "back" ? (ka.backMul || CONFIG.BACK_BONUS) : side === "side" ? CONFIG.SIDE_BONUS : (kt.guard || 1);
-  if (side === "front" && kt.guard) juice.popup(head.x + 8, head.y + 6, "盾", "d", 6);
+  // 背面は BACK_BONUS（シーフなどは backMul）。正面は、盾を持つ者（guard）なら減る。矢は盾でほとんど防ぎ（guardShot）、魔法は盾で防げない
+  const shield = side === "front" && kt.guard && ka.attack !== "magic";
+  const guard = !shield ? 1 : ka.attack === "shot" ? (kt.guardShot || kt.guard) : kt.guard;
+  const bonus = side === "back" ? (ka.backMul || CONFIG.BACK_BONUS) : side === "side" ? CONFIG.SIDE_BONUS : guard;
+  if (shield) juice.popup(head.x + 8, head.y + 6, "盾", "d", 6);
+  // 剣士（turnOnHit）は、側面・背面から近くで斬られたら振り向く。背後を取ったシーフも、2 回目からは正面になる
+  if (kt.turnOnHit && side !== "front" && ka.attack === "melee") faceToward(target, from.x, from.y);
   const amount = u.atk * mul * bonus * Math.max(0.3, 1 + dh * CONFIG.HEIGHT_POWER) * (1 + (Math.random() * 2 - 1) * CONFIG.DAMAGE_RAND);
   damage(target, Math.max(1, Math.round(amount)), u, side);
 }

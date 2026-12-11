@@ -134,7 +134,7 @@ const DATA = {
       ]
     },
     {
-      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "battle",
+      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "battle", "join": "gado",
       "map": {
         "w": 80, "h": 80, "seed": 5, "trees": 90, "rocks": 18,
         "hills": [{ "x": 58, "y": 24, "r": 12, "h": 2 }],
@@ -143,6 +143,7 @@ const DATA = {
       },
       "units": [
         ["rio", "ally", 14, 64],
+        ["gado", "ally", 40, 63, { "late": true }],
         ["recruit", "enemy", 38, 48],
         ["recruit", "enemy", 42, 52],
         ["recruit", "enemy", 44, 46],
@@ -155,6 +156,14 @@ const DATA = {
         { "who": "rio", "text": "いや、弱気は無しだ。パン二個分は働かないとな" }
       ],
       "events": [
+        { "when": { "at": [30, 63], "r": 7, "time": 20 }, "join": "gado", "talk": [
+          { "who": "gado", "text": "来るなら来い！ この道の先には、関所から逃げてきた村の者がいる！" },
+          { "who": "soldier", "text": "たった一人で殿（しんがり）か。仲間の衛兵はとっくに逃げたぞ", "name": "黒鉄兵" },
+          { "who": "gado", "text": "逃げた奴らの分まで、俺が立つ。それだけだ" },
+          { "who": "rio", "text": "いいね、その意地。俺も乗るよ。……あ、報酬は出ないよな？" },
+          { "who": "gado", "text": "出ん。だが、関所を取り返したら飯くらいはおごってやる" },
+          { "who": "rio", "text": "決まりだ！" }
+        ] },
         { "when": { "kills": 3 }, "spawn": [["recruit", "enemy", 76, 42, { "aggro": true }], ["recruit", "enemy", 76, 46, { "aggro": true }]], "talk": [
           { "who": "recruit", "text": "東から回り込め！ 挟み撃ちだ！", "name": "黒鉄の新兵" },
           { "who": "rio", "text": "挟まれる前に、一人ずつ片付ける！" }
@@ -162,12 +171,15 @@ const DATA = {
       ],
       "win": "allEnemies", "winText": "敵をすべて倒す", "lose": "hero",
       "outro": [
-        { "who": "rio", "text": "森は抜けた。……腹減ったな" },
-        { "who": "rio", "text": "この先が川沿いの関所だ。あそこが落ちてたら、村まで一直線だ" }
+        { "who": "gado", "text": "関所の衛兵隊長、ガドだ。関所は落とされた。……今は、元隊長だがな" },
+        { "who": "rio", "text": "なら取り返そう。関所は川沿いだったな" },
+        { "who": "gado", "text": "ああ。森を抜けた先だ" },
+        { "who": "rio", "text": "……で、飯は？" },
+        { "who": "gado", "text": "関所を取り返してからだ！" }
       ]
     },
     {
-      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "battle", "join": "gado",
+      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "battle",
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -177,7 +189,7 @@ const DATA = {
       },
       "units": [
         ["rio", "ally", 16, 80],
-        ["gado", "ally", 40, 79, { "late": true }],
+        ["gado", "ally", 20, 76],
         ["soldier", "enemy", 44, 54],
         ["recruit", "enemy", 50, 50],
         ["recruit", "enemy", 54, 56],
@@ -185,30 +197,21 @@ const DATA = {
         ["recruit", "enemy", 74, 26, { "aggro": true }]
       ],
       "intro": [
-        { "who": "rio", "text": "関所はこの先か。……妙に静かだな" },
-        { "who": "rio", "text": "腹、減ったな……。パン、半分残しとけばよかった" },
-        { "who": "rio", "text": "……人の声？ 誰か戦ってる！" }
+        { "who": "gado", "text": "あれが俺の関所だ。……旗が、黒鉄のものに変わっている" },
+        { "who": "rio", "text": "取り返すぞ。正面は任せた" },
+        { "who": "gado", "text": "おう。お前は横から回り込め。剣の兵なら、俺の盾で止めてやる" }
       ],
       "events": [
-        { "when": { "at": [30, 79], "r": 7, "time": 20 }, "join": "gado", "talk": [
-          { "who": "gado", "text": "来るなら来い！ この門の後ろには、逃げてきた村の者がいる！" },
-          { "who": "soldier", "text": "たった一人で関所を守る気か。仲間の衛兵はとっくに逃げたぞ" },
-          { "who": "gado", "text": "逃げた奴らの分まで、俺が立つ。それだけだ" },
-          { "who": "rio", "text": "いいね、その意地。俺も乗るよ。……あ、報酬は出ないよな？" },
-          { "who": "gado", "text": "出ん。だが、礼に飯くらいはおごってやる" },
-          { "who": "rio", "text": "決まりだ！" }
-        ] },
         { "when": { "kills": 3 }, "spawn": [["soldier", "enemy", 88, 70, { "aggro": true }], ["soldier", "enemy", 90, 76, { "aggro": true }]], "talk": [
           { "who": "gado", "text": "東から増援だ。俺の後ろに回れ、リオ！" }
         ] }
       ],
       "win": "allEnemies", "winText": "敵をすべて倒す", "lose": "hero",
       "outro": [
-        { "who": "gado", "text": "関所の衛兵隊長、ガドだ。……元、だがな" },
-        { "who": "rio", "text": "部下は逃げたのに、なんで残ったんだ？" },
-        { "who": "gado", "text": "守ると決めた門だ。人が逃げても、門は逃げん" },
-        { "who": "rio", "text": "……かっこいいな。で、飯は？" },
-        { "who": "gado", "text": "はっはっは！ 渡し場を取り返して、丘の見張りも片付けたら、腹いっぱい食わせてやる" }
+        { "who": "gado", "text": "関所は取り返した。……だが、部下たちがまだ戻らん" },
+        { "who": "rio", "text": "逃げた衛兵か。渡し場のほうにいるかもな" },
+        { "who": "gado", "text": "はっはっは！ 渡し場を取り返して、丘の見張りも片付けたら、腹いっぱい食わせてやる" },
+        { "who": "rio", "text": "……飯、遠くなってない？" }
       ]
     },
     {
@@ -1381,19 +1384,9 @@ const DATA = {
    "……二個にならない？ いや、なんでもない": "...Could it be two? No, never mind.",
    "あいつら、国境の向こうの黒鉄軍だ。本隊が来る前に、俺が追い返す": "They're the Black Iron army from across the border. I'll drive them back before the main force gets here.",
    "お一人で!? 王さまの軍だって、まだ来ていないのに……": "By yourself!? Even the king's army hasn't come yet...",
-   "関所はこの先か。……妙に静かだな": "The checkpoint's up ahead. ...It's strangely quiet.",
-   "腹、減ったな……。パン、半分残しとけばよかった": "I'm hungry... I should've saved half that bread.",
-   "……人の声？ 誰か戦ってる！": "...Voices? Someone's fighting!",
-   "来るなら来い！ この門の後ろには、逃げてきた村の者がいる！": "Come at me, then! There are villagers who fled behind this gate!",
-   "たった一人で関所を守る気か。仲間の衛兵はとっくに逃げたぞ": "You plan to hold the checkpoint alone? Your fellow guards ran off long ago.",
-   "逃げた奴らの分まで、俺が立つ。それだけだ": "Then I'll stand for the ones who ran. That's all.",
+   "逃げた奴らの分まで、俺が立つ。それだけだ": "I'll stand for the ones who ran. That's all.",
    "いいね、その意地。俺も乗るよ。……あ、報酬は出ないよな？": "I like that grit. Count me in. ...Ah, there's no reward, is there?",
-   "出ん。だが、礼に飯くらいはおごってやる": "No. But I'll buy you a meal as thanks.",
    "決まりだ！": "Deal!",
-   "関所の衛兵隊長、ガドだ。……元、だがな": "I'm Gado, captain of the checkpoint guard. ...Former captain, anyway.",
-   "部下は逃げたのに、なんで残ったんだ？": "Your men ran. Why did you stay?",
-   "守ると決めた門だ。人が逃げても、門は逃げん": "I swore to guard that gate. Men may run, but a gate doesn't.",
-   "……かっこいいな。で、飯は？": "...That's cool. So, about that meal?",
    "丘の上に弓兵がいる。高い所の弓は遠くまで届く。うかつに近づくと蜂の巣だ": "Archers on the hill. Bows on high ground reach far. Get careless and we'll be pincushions.",
    "でも、あそこを放っておいたら、街道を誰も通れない": "But if we leave them, nobody can use the road.",
    "……お前、怖くないのか": "...Aren't you scared?",
@@ -1520,7 +1513,6 @@ const DATA = {
    "がっはっは！ まずは国境の関を取り返す。わしの部下も待っておる": "Gahahaha! First, we take back the border gate. My men are waiting there.",
    "残りは灰色の砦に逃げ込んだ。荷車で食べ物を運び込んでおる": "The rest fled into the Gray Fort. They're hauling food in by cart.",
    "なら、まずは砦への荷車を止めよう": "Then first, let's stop the carts to the fort.",
-   "この先が川沿いの関所だ。あそこが落ちてたら、村まで一直線だ": "The checkpoint by the river is up ahead. If it's fallen, it's a straight shot to the village.",
    "森を抜ける道の黒鉄兵を追い払う": "Drive the Black Iron soldiers off the forest road",
    "隊長！ ……逃げて、すみませんでした！": "Captain! ...We're sorry we ran!",
    "戻ってきたなら、それでいい。渡し場を取り返すぞ": "You came back. That's enough. Let's take back the ferry.",
@@ -1626,10 +1618,23 @@ const DATA = {
    "俺たちは村に残って守ります！ リオさん、気をつけて！": "We'll stay and guard the village! Take care, Rio!",
    "森の抜け道か。……一人だと、さすがに心細いな": "The forest path, huh. ...Alone, it's a little nerve-racking.",
    "いや、弱気は無しだ。パン二個分は働かないとな": "No, no doubts. I've got to earn that second loaf.",
-   "森は抜けた。……腹減ったな": "Through the forest. ...I'm starving.",
    "東から回り込め！ 挟み撃ちだ！": "Go around from the east! Pin him in!",
    "挟まれる前に、一人ずつ片付ける！": "I'll take them one at a time before they close in!",
    "1 面で村を守る若者。剣で斬るが、まだ弱い": "A young villager defending stage 1. Fights with a sword, but still weak",
-   "刺客と狼！ 近づかれる前に射抜くわ！": "Assassins and wolves! I'll shoot them before they get close!"
+   "刺客と狼！ 近づかれる前に射抜くわ！": "Assassins and wolves! I'll shoot them before they get close!",
+   "来るなら来い！ この道の先には、関所から逃げてきた村の者がいる！": "Come at me! Down this road are villagers who fled the checkpoint!",
+   "たった一人で殿（しんがり）か。仲間の衛兵はとっくに逃げたぞ": "Holding the rear all alone? Your fellow guards ran off long ago.",
+   "出ん。だが、関所を取り返したら飯くらいはおごってやる": "None. But once we take back the checkpoint, I'll at least buy you a meal.",
+   "関所の衛兵隊長、ガドだ。関所は落とされた。……今は、元隊長だがな": "Gado, captain of the checkpoint guard. The checkpoint fell. ...So, former captain now.",
+   "なら取り返そう。関所は川沿いだったな": "Then let's take it back. The checkpoint's by the river, right?",
+   "ああ。森を抜けた先だ": "Yes. Just past the forest.",
+   "……で、飯は？": "...So, about that meal?",
+   "関所を取り返してからだ！": "After we take back the checkpoint!",
+   "あれが俺の関所だ。……旗が、黒鉄のものに変わっている": "That's my checkpoint. ...The flag's been swapped for Black Iron's.",
+   "取り返すぞ。正面は任せた": "Let's take it back. I'll leave the front to you.",
+   "おう。お前は横から回り込め。剣の兵なら、俺の盾で止めてやる": "Right. You go around the side. If they're swordsmen, my shield will stop them.",
+   "関所は取り返した。……だが、部下たちがまだ戻らん": "The checkpoint is ours again. ...But my men still haven't come back.",
+   "逃げた衛兵か。渡し場のほうにいるかもな": "The guards who ran? Maybe they're over by the ferry.",
+   "……飯、遠くなってない？": "...Isn't that meal getting further away?"
   },
 };
