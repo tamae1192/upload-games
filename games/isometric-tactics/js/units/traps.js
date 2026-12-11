@@ -5,7 +5,7 @@
 //           ・kindOf（units/unit.js）・juice・col と hash（core/util.js）・diamondPath（units/unit_view.js、実行時だけ）
 // まけるのは CONFIG.KINDS の skill が "caltrops" の職業（シーフ）。1 人 1 ステージ TRAP_STOCK 個まで。敵が踏むと TRAP_STEPPED_SEC 秒で消える。数値は TRAP_*
 
-function canPlaceTrap(u) { return !u.dead && u.team === "ally" && kindOf(u).skill === "caltrops"; }
+function canPlaceTrap(u) { return !u.dead && u.team === "ally" && u.skill === "caltrops"; }
 // まいたばかりか、もう残っていない（TRAP_STOCK）ならまけない
 function trapReady(u) { return u.skillCd <= 0 && u.traps > 0; }
 

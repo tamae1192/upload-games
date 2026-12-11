@@ -11,6 +11,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
   const lv = foe ? 1 : levelData(id).lv, lm = levelMul(lv);   // 味方とゲストはレベルで強くなる（progression/level.js）
   const u = {
     id, team, name: r.name, kind: r.kind, face: r.face, colors: r.colors, art: r.art || null,
+    skill: r.skill || k.skill || null,   // プレイヤーが使わせる技（caltrops: マキビシ・spin: 回転剣）。キャラ（ROSTER）が決めていればそれ、なければ職業（KINDS）
     hero: !!r.hero, boss: !!r.boss, tag: opts.tag || null, scale: r.scale || 1, float: !!r.float,
     x, y, tx: x, ty: y, dest: { x, y }, step: null, path: [],
     maxHp: Math.round(k.hp * (r.hpMul || 1) * (foe ? CONFIG.ENEMY_HP_MUL : lm.hp)),
@@ -23,7 +24,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
     mode: "idle",   // プレイヤーの味方のモード: move（指したマスへ歩く）・attack（狙う敵を追って攻撃）・idle（待機）
     facing: opts.facing || (foe ? { x: 0, y: 1 } : { x: 0, y: -1 }),
     flip: false, back: !foe, attackAnim: 0, hurtT: 0, invT: 0, dead: false, deadT: 0,
-    swingT: 0, hurtPoseT: 0, walkT: 0, windup: false,   // 絵のコマ（units/unit_view.js の unitPose）
+    swingT: 0, hurtPoseT: 0, walkT: 0, windup: false, spinT: 0,   // 絵のコマ（units/unit_view.js の unitPose）
     auto: team !== "ally", aggro: team !== "enemy" || !!opts.aggro || !!opts.hunt || !!r.hunt, hold: !!opts.hold,
     hunt: !!opts.hunt || !!r.hunt,   // 索敵の外からでも、最初から向かってくる
     thinkT: Math.random() * CONFIG.AI_THINK_SEC, aiTarget: null,
@@ -102,6 +103,7 @@ function updateUnit(u, dt) {
   u.hurtPoseT = Math.max(0, u.hurtPoseT - dt);
   u.cd -= dt;
   u.skillCd = Math.max(0, u.skillCd - dt);
+  u.spinT = Math.max(0, u.spinT - dt);
   u.orderT = Math.max(0, (u.orderT || 0) - dt);   // 指してからの残り（0 になると索敵範囲の敵へ向かう）
   u.thinkT -= dt;
   if (u.thinkT <= 0) { u.thinkT = CONFIG.AI_THINK_SEC; if (u.auto) think(u); else chase(u); }

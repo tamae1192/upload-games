@@ -2,7 +2,7 @@
 
 // ===== マップとユニットを描く。マスの指し方（画面の位置 → マス）。Godot では TileMapLayer（y_sort）と local_to_map =====
 // 使うもの: CONFIG・game と cam（state.js）・isoX と isoY と screenToWorld と isoToTile（world/iso.js）・tileAt（world/map.js）
-//           ・drawSprite と spriteSize と propSheet と drawProp（sprites.js）・drawUnit と drawCastZones と drawShots と diamondPath（units/unit_view.js）
+//           ・drawSprite と spriteSize と propSheet と drawProp（sprites.js）・drawUnit と drawCastZones と drawShots と diamondPath（units/unit_view.js）・drawSpinsGround と drawSpinsAir（units/spin.js）
 //           ・unitHeightPx（units/unit.js）・juice・col（core/util.js）
 // マスは細かいので、地形（マスの上面と側面）はステージの始めにまとまりごとの絵にしておき、毎フレームはそれを貼るだけにする。
 // 木・岩・ユニットは奥から順に描く。高い段の陰にいるユニットの上には、手前の高いマスだけを描き直す
@@ -74,6 +74,7 @@ function drawWorld(ctx, marks = new Map()) {
   }
   ctx.globalAlpha = 1;
   drawTraps(ctx);
+  drawSpinsGround(ctx);
   drawCastZones(ctx);
   // 木・岩・ユニットを奥から順に
   const tl = screenToWorld(0, 0), br = screenToWorld(CONFIG.WIDTH, CONFIG.HEIGHT), m = 24;
@@ -103,6 +104,7 @@ function drawWorld(ctx, marks = new Map()) {
     }
   }
   drawShots(ctx);
+  drawSpinsAir(ctx);
   juice.draw(ctx);
 }
 

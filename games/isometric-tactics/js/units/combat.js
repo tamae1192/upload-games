@@ -74,13 +74,13 @@ function sideOf(from, target) {
   return d > 0.5 ? "front" : d < -0.5 ? "back" : "side";
 }
 
-// 1 回の攻撃を当てる（from は撃ったときの位置）。mul は魔法などの倍率
-function strike(u, target, from, mul = 1) {
+// 1 回の攻撃を当てる（from は撃ったときの位置）。mul は魔法などの倍率。sure なら外れない（回転剣）
+function strike(u, target, from, mul = 1, sure = false) {
   if (target.dead) return;
   const side = sideOf(from, target);
   const hit = { front: CONFIG.HIT_FRONT, side: CONFIG.HIT_SIDE, back: CONFIG.HIT_BACK }[side];
   const head = headPos(target);
-  if (Math.random() > hit) {
+  if (!sure && Math.random() > hit) {
     juice.popup(head.x, head.y, "ミス", "d", 7);
     return;
   }

@@ -15,7 +15,7 @@ const hud = {
     return { x: CONFIG.FACE_X, y: CONFIG.FACE_Y + i * (S + CONFIG.FACE_GAP + 4), w: S, h: S + 4 };
   },
   pauseRect() { return { x: CONFIG.WIDTH - 66, y: 3, w: 48, h: 13 }; },
-  // 技のボタン（左下）。その職業を選んでいるときだけ出る: マキビシ（シーフ）・魔法（メイジ）・回復（ヒーラー）
+  // 技のボタン（左下）。その職業（キャラ）を選んでいるときだけ出る: マキビシ（シーフ）・回転剣（リオ）・魔法（メイジ）・回復（ヒーラー）
   skillButtons() {
     const list = [];
     const thieves = game.selection.filter(canPlaceTrap);
@@ -24,6 +24,11 @@ const hud = {
       const wait = ready.length ? Math.min(...ready.map(u => u.skillCd)) : 0;
       // 残りの数を出す。待ち時間の間は秒数。無くなったら押せない
       list.push({ icon: "skill_caltrops", label: !left ? "マキビシ 0" : wait > 0 ? L("マキビシ {0} ({1})", left, Math.ceil(wait)) : L("マキビシ {0} [Q]", left), wait: !left ? 1 : wait / CONFIG.TRAP_CD, fn: useSkill });
+    }
+    const spinners = game.selection.filter(canSpin);
+    if (spinners.length) {
+      const wait = Math.min(...spinners.map(u => u.skillCd));
+      list.push({ icon: "skill_spin", label: wait > 0 ? L("回転剣 ({0})", Math.ceil(wait)) : "回転剣 [Q]", wait: wait / CONFIG.SPIN_CD, fn: useSkill });
     }
     if (magicUnits().length) list.push({ icon: "skill_magic", label: game.aim === "magic" ? "魔法: 場所を選ぶ" : "魔法 [E]", on: game.aim === "magic", fn: () => toggleAim("magic") });
     if (healerUnits().length) list.push({ icon: "skill_heal", label: game.aim === "heal" ? "回復: 味方を選ぶ" : "回復 [R]", on: game.aim === "heal", fn: () => toggleAim("heal") });

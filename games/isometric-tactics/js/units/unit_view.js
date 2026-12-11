@@ -50,7 +50,8 @@ function drawUnit(ctx, u) {
   const dot = sheet ? CONFIG.UNIT_ART_DOT : D;
   ctx.scale(u.scale * dot, u.scale * dot);
   if (u.invT > 0 && Math.floor(u.invT * 10) % 2 === 0) ctx.globalAlpha *= 0.35;   // 無敵の間はちらつく
-  if (sheet) drawUnitFrame(ctx, sheet, unitFrame(u), 0, 2, u.flip, u.hurtT > 0);
+  const spin = spinPose(u);   // 回転剣で回っている間は、向きをくるくる変える
+  if (sheet) drawUnitFrame(ctx, sheet, spin ? spin.frame : unitFrame(u), 0, 2, spin ? spin.flip : u.flip, u.hurtT > 0);
   else drawSprite(ctx, name, -w / 2, -hDots + 2, u.hurtT > 0 ? WHITE_SLOTS : u.colors, u.flip, true);
   ctx.restore();
   // 敵は頭の上に攻撃の仕方の印（剣・盾・弓・魔法・短剣・牙）

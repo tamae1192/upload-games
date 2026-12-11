@@ -60,9 +60,10 @@ function healFor(list, ally) {
   juice.sfx({ type: "triangle", freq: 660, freqEnd: 1320, dur: 0.15, vol: 0.06 });
 }
 
-// 技: 選んでいる中のシーフがマキビシをまく（一時停止中もまける）
+// 技（Q）: 選んでいる中のシーフがマキビシをまき、リオが回転剣で回る（一時停止中も使える）
 function useSkill() {
-  if (!placeTraps(game.selection)) juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 });
+  const a = placeTraps(game.selection), b = doSpins(game.selection);
+  if (!a && !b) juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 });
 }
 // やめる（Esc）: 魔法・回復の狙いを選んでいればそれをやめ、なければ選んでいる味方を外す
 function cancelOrder() {
@@ -191,6 +192,7 @@ const battleScene = {
     for (const u of game.units) updateUnit(u, dt);
     updateShots(dt);
     updateTraps(dt);
+    updateSpins(dt);
     juice.update(dt);
     updateStage(dt);
   },

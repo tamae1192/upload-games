@@ -8,11 +8,11 @@
 function resetStage(i) {
   const st = STAGES[i];
   Object.assign(game, {
-    stageIndex: i, stage: st, map: buildMap(st.map), units: [], shots: [], blasts: [], traps: [],
+    stageIndex: i, stage: st, map: buildMap(st.map), units: [], shots: [], blasts: [], traps: [], spins: [],
     selection: [], paused: false, t: 0, kills: 0, firedEvents: new Set(), talk: null, result: null, resultT: 0,
     marker: null, aim: null, music: st.music, report: null, revived: false, reviveMsg: "",
   });
-  for (const row of st.units) placeUnit(row);
+  for (const row of st.units) if (!(row[4] && row[4].late)) placeUnit(row);   // late の者は、きっかけ（join）で現れる
   terrain.build(game.map);
   minimap.build(game.map);
   juice.clear();
@@ -30,9 +30,8 @@ function placeUnit([id, team, x, y, opts]) {
 
 function startStage(i) {
   resetStage(i);
-  const intro = () => startTalk(game.stage.intro, () => { scene = "battle"; });
-  // 仲間が加わるステージは、最初にそのキャラの紹介
-  if (game.stage.join) startJoin(game.stage.join, intro); else intro();
+  // 最初の会話のあと、すぐ戦場へ。仲間はきっかけ（events の join）で現れ、そのとき紹介を出す
+  startTalk(game.stage.intro, () => { scene = "battle"; });
 }
 
 // 戦闘中、毎フレーム呼ぶ（止めている間・会話の間は呼ばない）
@@ -52,24 +51,37 @@ function updateStage(dt) {
     }
     if (ev.aggro) for (const u of game.units) if (u.tag === ev.aggro) { u.aggro = true; u.hold = false; }
     if (ev.music) game.music = ev.music;
-    if (ev.talk) startTalk(ev.talk, () => { scene = "battle"; });
+    // 仲間が現れる: late の者を置き、会話のあとに紹介のカード（主人公なら置かずに紹介だけ）
+    if (ev.join) {
+      for (const row of st.units) if (row[0] === ev.join && row[4] && row[4].late) {
+        const u = placeUnit(row);
+        juice.burst(isoX(u.x, u.y), isoY(u.x, u.y, tileAt(game.map, u.tx, u.ty).h), "2", 16);
+      }
+      juice.sfx({ type: "triangle", freq: 523, freqEnd: 1047, dur: 0.25, vol: 0.08 });
+    }
+    const back = () => { scene = "battle"; };
+    const after = ev.join ? () => startJoin(ev.join, back) : back;
+    if (ev.talk) startTalk(ev.talk, after); else after();
   });
   // 勝ち負け
   const hero = game.units.find(u => u.hero);
   if (st.lose === "hero" && hero.dead) { game.result = "gameover"; return; }
   const won = st.win === "boss"
     ? game.units.some(u => u.tag === "boss" && u.dead)
-    : game.units.every(u => u.team !== "enemy" || u.dead) && st.events.every((ev, idx) => !ev.spawn || game.firedEvents.has(idx));
+    : game.units.every(u => u.team !== "enemy" || u.dead) && st.events.every((ev, idx) => !(ev.spawn || ev.join) || game.firedEvents.has(idx));   // 増援と仲間が出るまでは終わらない
   if (won) { game.result = "clear"; game.music = null; }
 }
 
+// きっかけ。書いた条件のどれか 1 つを満たせば起きる
 function eventReady(w) {
-  if (w.kills != null) return game.kills >= w.kills;
-  if (w.time != null) return game.t >= w.time;
+  const mine = u => !u.dead && u.team !== "enemy";
+  if (w.kills != null && game.kills >= w.kills) return true;
+  if (w.time != null && game.t >= w.time) return true;
   if (w.near) {
     const target = game.units.find(u => u.tag === w.near && !u.dead);
-    return !!target && game.units.some(u => !u.dead && u.team !== "enemy" && dist(u.x, u.y, target.x, target.y) <= w.r);
+    if (target && game.units.some(u => mine(u) && dist(u.x, u.y, target.x, target.y) <= w.r)) return true;
   }
+  if (w.at && game.units.some(u => mine(u) && dist(u.x, u.y, w.at[0], w.at[1]) <= w.r)) return true;   // その場所まで歩いた
   return false;
 }
 

@@ -7,7 +7,7 @@ const KEYMAP = {
   KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right",
   KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down",
   Enter: "action",                     // 決定・会話を進める
-  KeyQ: "skill",                       // 技（シーフのマキビシ）
+  KeyQ: "skill",                       // 技（シーフのマキビシ・リオの回転剣）
   KeyE: "magic",                       // 魔法（メイジが指した場所に落とす）
   KeyR: "heal",                        // 回復（ヒーラーが指した味方に寄って治す）
   Space: "menu",                       // 一時停止・再開（戦闘）。ほかの場面では「もどる・閉じる」

@@ -9,7 +9,7 @@ let menuCursor = 0;
 
 const game = {
   stageIndex: 0, stage: null, map: null,
-  units: [], shots: [], blasts: [], traps: [],   // traps: まいたマキビシ（units/traps.js）
+  units: [], shots: [], blasts: [], traps: [], spins: [],   // traps: まいたマキビシ（units/traps.js）・spins: 回転剣の輪（units/spin.js）
   selection: [],        // 選んでいる味方（矩形選択で何人でも）
   paused: false,
   t: 0,                 // 戦闘が始まってからの秒数（止めている間は進まない）
