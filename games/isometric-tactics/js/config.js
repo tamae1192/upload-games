@@ -61,7 +61,7 @@ const CONFIG = {
     knight:  { name: "ナイト",     attack: "melee", hp: 180, atk: 18, range: 3,   cd: 1.4, speed: 6.8, guard: 0.55 },
     thief:   { name: "シーフ",     attack: "melee", hp: 80,  atk: 13, range: 2,   cd: 0.55, speed: 13.5, backMul: 2.4, skill: "caltrops" },
     archer:  { name: "アーチャー", attack: "shot",  hp: 80,  atk: 15, range: 24,  cd: 1.5, speed: 8.8, shotSpeed: 48 },
-    mage:    { name: "メイジ",     attack: "magic", hp: 70,  atk: 36, range: 18,  cd: 2.6, speed: 7.6, cast: 1.6, radius: 6.5 },
+    mage:    { name: "メイジ",     attack: "magic", hp: 70,  atk: 36, range: 18,  cd: 2.6, speed: 7.6, cast: 1.6, radius: 11.7 },
     healer:  { name: "ヒーラー",   attack: "heal",  hp: 75,  atk: 22, range: 16,  cd: 2.0, speed: 8.2 },
     // モンスター（敵だけ。1 種類）
     wolf:     { name: "狼",         attack: "melee", hp: 65,  atk: 12, range: 2,   cd: 0.7, speed: 14, backMul: 2 },
