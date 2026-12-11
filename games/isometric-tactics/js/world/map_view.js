@@ -2,7 +2,7 @@
 
 // ===== マップとユニットを描く。マスの指し方（画面の位置 → マス）。Godot では TileMapLayer（y_sort）と local_to_map =====
 // 使うもの: CONFIG・game と cam（state.js）・isoX と isoY と screenToWorld と isoToTile（world/iso.js）・tileAt（world/map.js）
-//           ・drawSprite と spriteSize（sprites.js）・drawUnit と drawCastZones と drawShots と diamondPath（units/unit_view.js）
+//           ・drawSprite と spriteSize と propSheet と drawProp（sprites.js）・drawUnit と drawCastZones と drawShots と diamondPath（units/unit_view.js）
 //           ・unitHeightPx（units/unit.js）・juice・col（core/util.js）
 // マスは細かいので、地形（マスの上面と側面）はステージの始めにまとまりごとの絵にしておき、毎フレームはそれを貼るだけにする。
 // 木・岩・ユニットは奥から順に描く。高い段の陰にいるユニットの上には、手前の高いマスだけを描き直す
@@ -91,8 +91,12 @@ function drawWorld(ctx, marks = new Map()) {
   list.sort((a, b) => a.d - b.d);
   for (const it of list) {
     if (it.deco) {
-      const { w, h } = spriteSize(it.deco.deco);
-      drawSprite(ctx, it.deco.deco, it.px - w / 2, it.py - h + (it.deco.deco === "rock" ? 2 : 1));
+      const img = propSheet();
+      if (img) drawProp(ctx, img, it.deco.deco, it.deco.x, it.deco.y, it.px, it.py + 1);
+      else {
+        const { w, h } = spriteSize(it.deco.deco);
+        drawSprite(ctx, it.deco.deco, it.px - w / 2, it.py - h + (it.deco.deco === "rock" ? 2 : 1));
+      }
     } else {
       drawUnit(ctx, it.unit);
       drawOccluders(ctx, it.unit);

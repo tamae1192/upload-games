@@ -109,7 +109,10 @@ const CONFIG = {
   ANIM_FOLLOW_SEC: 0.2,          // 攻撃の余韻のコマの長さ
   ANIM_HURT_SEC: 0.25,           // ダメージのコマの長さ
   UNIT_ART_DOT: 0.5,             // Gemini の絵の 1 ドットを何 px で描くか（絵は縦 36 ドットと粗め。0.5 で前のドット絵と同じ大きさ）
-  UNIT_FRAME: { w: 96, h: 80, foot: 4 },   // 1 コマの大きさと、足もとの下の端からの高さ（ドット。tools/cut_units.py の FW・FH・FOOT と同じ）
+  UNIT_FRAME: { w: 96, h: 80, foot: 4 },
+  PROP_FRAME: { w: 64, h: 72, foot: 3 },   // マップに置く物（木・岩）の 1 コマ（tools/cut_props.py の FW・FH・FOOT と同じ）。UNIT_ART_DOT 倍で描く
+  // 木・岩のマスに、html5/assets/props.png のどのコマを使うか（マスの位置から 1 つ選ぶ。同じ番号を並べると出やすくなる）
+  PROP_VARIANTS: { tree: [0, 1, 2, 3, 4, 5, 6, 7, 0, 4, 12, 13, 14], rock: [8, 9, 10, 11, 15] },   // 1 コマの大きさと、足もとの下の端からの高さ（ドット。tools/cut_units.py の FW・FH・FOOT と同じ）
   DEATH_FADE_SEC: 0.7,
   MAGIC_BLAST_SEC: 0.8,          // 魔法の爆発の演出の長さ
   MAGIC_SHAKE: 5, MAGIC_HITSTOP: 0.08,   // 魔法が落ちたときの画面の揺れ・止まる長さ
