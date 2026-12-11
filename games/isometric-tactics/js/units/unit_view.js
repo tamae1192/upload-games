@@ -1,7 +1,7 @@
 "use strict";
 
 // ===== ユニット・矢・魔法の見た目。Godot では unit.tscn の Sprite2D と体力のバー、shot.tscn・blast.tscn =====
-// 使うもの: CONFIG・game（state.js）・drawSprite と spriteSize（sprites.js）・isoX と isoY（world/iso.js）
+// 使うもの: CONFIG・game（state.js）・drawSprite と spriteSize と unitSheet と drawUnitFrame（sprites.js）・isoX と isoY（world/iso.js）
 //           ・tileAt（world/map.js）・unitHeightPx と kindOf（units/unit.js）・col と shade と hash（core/util.js）
 
 const TEAM_COLOR = { ally: "6", guest: "5", enemy: "4" };
@@ -44,11 +44,14 @@ function drawUnit(ctx, u) {
   const lunge = u.attackAnim > 0 ? Math.sin(u.attackAnim / 0.15 * Math.PI) * 2 : 0;
   const sink = u.dead ? u.deadT * 10 : 0;
   const bob = u.float ? -4 + Math.sin(performance.now() / 300 + u.x) * 1.5 : 0;   // 宙に浮く者は揺れる
+  const sheet = u.art && unitSheet(u.art);   // Gemini の絵があれば、動きに合わせてコマを切り替える
   ctx.save();
-  ctx.translate(px + (u.flip ? -lunge : lunge), ground + sink + bob + (u.back ? -lunge * 0.5 : lunge * 0.5));
-  ctx.scale(u.scale * D, u.scale * D);
+  ctx.translate(px + (u.flip ? -lunge : lunge), ground + (sheet ? 0 : sink) + bob + (u.back ? -lunge * 0.5 : lunge * 0.5));
+  const dot = sheet ? CONFIG.UNIT_ART_DOT : D;
+  ctx.scale(u.scale * dot, u.scale * dot);
   if (u.invT > 0 && Math.floor(u.invT * 10) % 2 === 0) ctx.globalAlpha *= 0.35;   // 無敵の間はちらつく
-  drawSprite(ctx, name, -w / 2, -hDots + 2, u.hurtT > 0 ? WHITE_SLOTS : u.colors, u.flip, true);
+  if (sheet) drawUnitFrame(ctx, sheet, unitFrame(u), 0, 2, u.flip, u.hurtT > 0);
+  else drawSprite(ctx, name, -w / 2, -hDots + 2, u.hurtT > 0 ? WHITE_SLOTS : u.colors, u.flip, true);
   ctx.restore();
   // 敵は頭の上に攻撃の仕方の印（剣・盾・弓・魔法・短剣・牙）
   if (!u.dead && u.team === "enemy" && CONFIG.ICON_ENEMY) {
@@ -67,6 +70,21 @@ function drawUnit(ctx, u) {
     }
   }
   ctx.globalAlpha = 1;
+}
+
+// Gemini の絵のコマ（tools/cut_units.py の並び）。上の 8 コマ = 右斜め下向き、下の 8 コマ = 右斜め上向き（背中）
+//   0 立ち・1 歩き（左足）・2 歩き（右足）・3 構え・4 攻撃・5 攻撃の余韻・6 ダメージ・7 倒れる（背中側は勝ちポーズ）
+const POSE = { stand: 0, walkL: 1, walkR: 2, windup: 3, strike: 4, follow: 5, hurt: 6, down: 7 };
+const WALK_CYCLE = [POSE.walkL, POSE.stand, POSE.walkR, POSE.stand];
+function unitFrame(u) {
+  if (u.dead) return POSE.down;                                              // 倒れる姿は手前向きだけ
+  if (game.result === "clear" && u.team !== "enemy") return 8 + POSE.down;   // 勝ちポーズ（こちらを向く）
+  const base = u.back ? 8 : 0;
+  if (u.hurtPoseT > 0) return base + POSE.hurt;
+  if (u.swingT > 0) return base + (u.swingT > CONFIG.ANIM_FOLLOW_SEC ? POSE.strike : POSE.follow);
+  if (u.cast || u.windup) return base + POSE.windup;
+  if (u.step) return base + WALK_CYCLE[Math.floor(u.walkT / CONFIG.ANIM_WALK_SEC) % 4];
+  return base + POSE.stand;
 }
 
 // 詠唱中の魔法が落ちる所（地面に重ねる。マスの描画のあと、ユニットの前に描く）

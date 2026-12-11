@@ -5,7 +5,7 @@
 const DATA = {
   roster: {
     "rio": {
-      "name": "リオ", "kind": "fighter", "face": "face_short", "colors": { "T": "a", "H": "3", "C": "4" }, "hero": true, "hpMul": 1.6,
+      "name": "リオ", "kind": "fighter", "art": "rio", "face": "face_short", "colors": { "T": "a", "H": "3", "C": "4" }, "hero": true, "hpMul": 1.6,
       "role": "剣で斬る。倒れたら負け",
       "joinLines": [
         "俺はリオ。剣で前に出て戦う。",

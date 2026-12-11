@@ -91,7 +91,7 @@ function finishStage() {
 function onUnitDied(u, by) {
   if (u.team === "enemy") game.kills++;
   // 倒した者に数える（経験値になる。progression/level.js）
-  if (u.team === "enemy" && by && by.team !== "enemy") { by.kills++; if (u.boss) by.bossKills++; by.slain.push({ kind: u.kind, colors: u.colors, boss: !!u.boss }); }
+  if (u.team === "enemy" && by && by.team !== "enemy") { by.kills++; if (u.boss) by.bossKills++; by.slain.push({ kind: u.kind, colors: u.colors, art: u.art, boss: !!u.boss }); }
   game.selection = game.selection.filter(o => o !== u);
   for (const o of game.units) { if (o.order === u) o.order = null; if (o.aiTarget === u) o.aiTarget = null; if (o.revenge === u) o.revenge = null; }
 }

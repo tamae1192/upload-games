@@ -1,7 +1,7 @@
 "use strict";
 
 // ===== 場面: 会話（戦場の上に重ねる。会話の間、戦闘は止まる）と、仲間の加入の紹介。Godot では talk.tscn（CanvasLayer） =====
-// 使うもの: CONFIG・game と scene（state.js）・input・juice・lookAt（world/iso.js）・tileAt（world/map.js）・ROSTER
+// 使うもの: CONFIG・game と scene（state.js）・input・juice・lookAt（world/iso.js）・tileAt（world/map.js）・ROSTER・unitSheet と drawUnitFrame（sprites.js）
 //           ・drawBattleBase（scenes/battle.js）・drawPanel と drawButton と drawFace と wrapText（ui/widgets.js）・drawSprite と spriteSize（sprites.js）・text（core/util.js）
 
 // lines を順に出し、終わったら then() を呼ぶ。join にロスターの id を渡すと、そのキャラの紹介のカードで出す
@@ -52,8 +52,10 @@ function drawJoinCard(ctx, tk) {
   const name = r.kind + (back ? "_back" : ""), { w, h } = spriteSize(name);
   const cx = box.x + 56, footY = box.y + box.h - 24;
   ctx.fillStyle = "rgba(0,0,0,0.3)"; ctx.beginPath(); ctx.ellipse(cx, footY, 30, 8, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.save(); ctx.translate(cx, footY); ctx.scale(S, S);
-  drawSprite(ctx, name, -w / 2, -h + 2, r.colors, false, true);
+  const sheet = r.art && unitSheet(r.art);   // Gemini の絵があればその立ち姿（背中側も）
+  ctx.save(); ctx.translate(cx, footY);
+  if (sheet) { const s = S * CONFIG.UNIT_ART_DOT / CONFIG.SPRITE_DOT; ctx.scale(s, s); drawUnitFrame(ctx, sheet, back ? 8 : 0, 0, 2 / s * S); }
+  else { ctx.scale(S, S); drawSprite(ctx, name, -w / 2, -h + 2, r.colors, false, true); }
   ctx.restore();
   // 右: 名前・職業・特性
   const tx = box.x + 112, fs = 48;

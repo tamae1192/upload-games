@@ -841,7 +841,7 @@ function drawSprite(ctx, name, x, y, colors = null, flip = false, shadeOn = fals
   if (!flip) { ctx.drawImage(c, x, y); return; }
   ctx.save(); ctx.translate(x + c.width, y); ctx.scale(-1, 1); ctx.drawImage(c, 0, 0); ctx.restore();
 }
-// 顔の絵（Gemini で描き、tools/cut_portraits.py で 96×96 のドット絵にした html5/assets/faces/<名前>.png）。Godot では assets/faces/
+// 顔の絵（Gemini で描き、tools/cut_portraits.py で 64×64 のドット絵にした html5/assets/faces/<名前>.png）。Godot では assets/faces/
 // はじめて使うときに読む。読めるまで・無いときは null（顔のドット絵 face_* で描く）
 const portraits = {};
 function portraitImage(name) {
@@ -852,6 +852,33 @@ function portraitImage(name) {
     p.img.src = `assets/faces/${name}.png`;
   }
   return p.ok ? p.img : null;
+}
+
+// マップ上のキャラの絵（Gemini で描き、tools/cut_units.py で 16 コマにした html5/assets/units/<名前>.png）。Godot では assets/units/
+// はじめて使うときに読む。読めるまで・無いときは null（SPRITES のドット絵で描く）。white は当たったときに光らせる白い影
+const unitSheets = {};
+function unitSheet(name) {
+  let p = unitSheets[name];
+  if (!p) {
+    p = unitSheets[name] = { img: new Image(), ok: false, white: null };
+    p.img.onload = () => {
+      const c = document.createElement("canvas"); c.width = p.img.width; c.height = p.img.height;
+      const g = c.getContext("2d");
+      g.drawImage(p.img, 0, 0); g.globalCompositeOperation = "source-in"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+      p.white = c; p.ok = true;
+    };
+    p.img.src = `assets/units/${name}.png`;
+  }
+  return p.ok ? p : null;
+}
+// 1 コマを描く。frame: 0〜15（横 4 × 縦 4 の左上から）。(x, y) は足もと。1 ドットは今の座標の 1（縮めるときは ctx.scale）
+function drawUnitFrame(ctx, sheet, frame, x, y, flip = false, white = false) {
+  const F = CONFIG.UNIT_FRAME, sx = (frame % 4) * F.w, sy = Math.floor(frame / 4) * F.h;
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(white ? sheet.white : sheet.img, sx, sy, F.w, F.h, -F.w / 2, -(F.h - F.foot), F.w, F.h);
+  ctx.restore();
 }
 
 function spriteSize(name) { return { w: SPRITES[name][0].length, h: SPRITES[name].length }; }

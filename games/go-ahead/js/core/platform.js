@@ -47,9 +47,10 @@ const platform = {
     this.playing = on;
     if (this.sdk) on ? this.sdk.game.gameplayStart() : this.sdk.game.gameplayStop();
   },
-  // 遊ぶ人の言語（"en-US" など）。CrazyGames の上では SDK の systemInfo.locale（取れなければ ""）、それ以外ではブラウザの言語
+  // 遊ぶ人の言語（"en-US" など）。CrazyGames の上では SDK の systemInfo.locale（取れなければ ""）、
+  // それ以外（手元・GitHub Pages。SDK の local も）では日本語（"ja"）として扱う（初めは日本語で遊ぶ）
   locale() {
-    if (!this.sdk) return navigator.language || "";
+    if (!this.sdk || this.sdk.environment !== "crazygames") return "ja";
     try { return this.sdk.user.systemInfo.locale || ""; } catch (e) { return ""; }
   },
   // 音を今の状態に合わせる: 広告の間とミュートの間は止め、それ以外は鳴らす（音の解禁・広告の前後・ミュートの切り替えで呼ぶ）

@@ -33,6 +33,7 @@ function attack(u, target) {
   const k = kindOf(u);
   faceToward(u, target.x, target.y);
   u.attackAnim = 0.15;
+  u.swingT = CONFIG.ANIM_STRIKE_SEC + CONFIG.ANIM_FOLLOW_SEC;
   if (k.attack === "heal") {
     u.cd = u.cdMax;
     const amount = Math.round(u.atk * (1 + (Math.random() * 2 - 1) * CONFIG.DAMAGE_RAND));
@@ -61,6 +62,7 @@ function startCast(u, x, y) {
   const k = kindOf(u);
   faceToward(u, x, y);
   u.attackAnim = 0.15;
+  u.swingT = CONFIG.ANIM_STRIKE_SEC + CONFIG.ANIM_FOLLOW_SEC;
   u.cast = { t: k.cast, max: k.cast, x, y };
   juice.sfx({ type: "triangle", freq: 300, freqEnd: 700, dur: 0.3, vol: 0.06, key: "cast" });
 }
@@ -97,6 +99,7 @@ function damage(target, amount, by, side = "front") {
   if (target.invT > 0) return;   // 無敵の間（広告で復活したあと）は何も受けない
   target.hp -= amount;
   target.hurtT = CONFIG.HURT_BLINK_SEC;
+  target.hurtPoseT = CONFIG.ANIM_HURT_SEC;
   if (target.auto) target.aggro = true;   // 殴られたら動き出す
   if (by && !by.dead) {
     target.revenge = by;   // 攻撃してきた相手を覚える（射程に入れば優先して狙う）

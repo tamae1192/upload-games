@@ -1,7 +1,7 @@
 "use strict";
 
 // ===== 場面: 結果（ステージクリア・ゲームオーバー）。戦場の上に重ねる。Godot では result.tscn =====
-// 使うもの: CONFIG・STAGES・game と scene（state.js）・input・juice・drawBattleBase（scenes/battle.js）
+// 使うもの: CONFIG・STAGES・game と scene（state.js）・input・juice・drawBattleBase（scenes/battle.js）・unitSheet と drawUnitFrame（sprites.js）
 //           ・drawPanel と drawButton と drawFace（ui/widgets.js）・startStage（stages/stage.js）・goSelect（scenes/select.js）・platform（core/platform.js）
 //           ・addExp と expToNext（progression/level.js）・drawSprite と spriteSize（sprites.js）
 // クリアのときは、味方ごとに倒した数（ヒーラーは治した回数）と経験値を並べ、経験値の帯を伸ばしていく。
@@ -103,8 +103,10 @@ function drawReport(ctx) {
     for (let i = 0; i < shown; i++) {
       const f = slain[i], D = CONFIG.REPORT_FOE_DOT * (f.boss ? 1.3 : 1), { w, h } = spriteSize(f.kind);
       const pop = Math.max(0, 1 - (game.reportT - i / slain.length * CONFIG.REPORT_FILL_SEC) * 8);   // 出た瞬間に少し跳ねる
-      ctx.save(); ctx.translate(bx + 4 + i * gap, r.y + 15 - pop * 3); ctx.scale(D, D);
-      drawSprite(ctx, f.kind, -w / 2, -h, f.colors, true, true);
+      const sheet = f.art && unitSheet(f.art);   // Gemini の絵があればその立ち姿
+      ctx.save(); ctx.translate(bx + 4 + i * gap, r.y + 15 - pop * 3);
+      if (sheet) { const s = D * CONFIG.UNIT_ART_DOT / CONFIG.SPRITE_DOT; ctx.scale(s, s); drawUnitFrame(ctx, sheet, 0, 0, 0, true); }
+      else { ctx.scale(D, D); drawSprite(ctx, f.kind, -w / 2, -h, f.colors, true, true); }
       ctx.restore();
     }
     // 経験値の帯

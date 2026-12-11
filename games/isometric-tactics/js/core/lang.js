@@ -9,7 +9,7 @@
 const LANGS = [["ja", "日本語"], ["en", "English"]];
 // 今の言葉: 選んだ言葉（save.lang）。まだ選んでいなければ autoLang()
 function lang() { return save.lang || autoLang(); }
-// 選ぶ前の言葉: 遊ぶ人の言語（CrazyGames の locale）が日本語なら日本語、それ以外・取れないときは英語（CrazyGames の決まり）
+// 選ぶ前の言葉: 遊ぶ人の言語（CrazyGames の locale）が日本語なら日本語、それ以外・取れないときは英語（CrazyGames の決まり）。CrazyGames の外では日本語（platform.locale() が "ja"）
 function autoLang() { return /^ja\b/i.test(platform.locale()) ? "ja" : "en"; }
 function L(str, ...args) {
   str = String(str);

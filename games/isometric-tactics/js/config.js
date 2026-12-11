@@ -102,6 +102,14 @@ const CONFIG = {
   HITSTOP_SEC: 0.04, SHAKE_POWER: 2, SHAKE_DECAY: 20, PARTICLE_COUNT: 10,
   POPUP_SEC: 0.8, POPUP_RISE: 22, FLASH_SEC: 0.25, SFX_MIN_GAP: 0.05,
   HURT_BLINK_SEC: 0.15,          // 当たったときに白く光る長さ
+  // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え
+  ANIM_WALK_SEC: 0.14,           // 歩きの 1 コマの長さ（立ち → 左足 → 立ち → 右足 と回す）
+  ANIM_WINDUP_SEC: 0.3,          // 攻撃の何秒前から構えるか（射程に相手がいるとき）
+  ANIM_STRIKE_SEC: 0.12,         // 攻撃のコマの長さ
+  ANIM_FOLLOW_SEC: 0.2,          // 攻撃の余韻のコマの長さ
+  ANIM_HURT_SEC: 0.25,           // ダメージのコマの長さ
+  UNIT_ART_DOT: 0.5,             // Gemini の絵の 1 ドットを何 px で描くか（絵は縦 36 ドットと粗め。0.5 で前のドット絵と同じ大きさ）
+  UNIT_FRAME: { w: 96, h: 80, foot: 4 },   // 1 コマの大きさと、足もとの下の端からの高さ（ドット。tools/cut_units.py の FW・FH・FOOT と同じ）
   DEATH_FADE_SEC: 0.7,
   MAGIC_BLAST_SEC: 0.8,          // 魔法の爆発の演出の長さ
   MAGIC_SHAKE: 5, MAGIC_HITSTOP: 0.08,   // 魔法が落ちたときの画面の揺れ・止まる長さ

@@ -25,6 +25,6 @@ function nextLang() {
   writeSave();
   applyLang();
 }
-// 選ぶ前のことば: 遊ぶ人の言語（CrazyGames の locale、手元ではブラウザの言語）が日本語なら日本語、それ以外・取れないときは英語（CrazyGames の決まり）
+// 選ぶ前のことば: CrazyGames の外（手元・GitHub Pages）では日本語。CrazyGames の上では遊ぶ人の言語（locale）が日本語なら日本語、それ以外・取れないときは英語（CrazyGames の決まり）
 function autoLang() { return /^ja\b/i.test(platform.locale()) ? "ja" : "en"; }
 function applyLang() { document.documentElement.lang = lang(); }   // 始めるとき（main.js）と切り替えたとき

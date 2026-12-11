@@ -10,7 +10,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
   const r = ROSTER[id], k = CONFIG.KINDS[r.kind], foe = team === "enemy";
   const lv = foe ? 1 : levelData(id).lv, lm = levelMul(lv);   // 味方とゲストはレベルで強くなる（progression/level.js）
   const u = {
-    id, team, name: r.name, kind: r.kind, face: r.face, colors: r.colors,
+    id, team, name: r.name, kind: r.kind, face: r.face, colors: r.colors, art: r.art || null,
     hero: !!r.hero, boss: !!r.boss, tag: opts.tag || null, scale: r.scale || 1, float: !!r.float,
     x, y, tx: x, ty: y, dest: { x, y }, step: null, path: [],
     maxHp: Math.round(k.hp * (r.hpMul || 1) * (foe ? CONFIG.ENEMY_HP_MUL : lm.hp)),
@@ -23,6 +23,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
     mode: "idle",   // プレイヤーの味方のモード: move（指したマスへ歩く）・attack（狙う敵を追って攻撃）・idle（待機）
     facing: opts.facing || (foe ? { x: 0, y: 1 } : { x: 0, y: -1 }),
     flip: false, back: !foe, attackAnim: 0, hurtT: 0, invT: 0, dead: false, deadT: 0,
+    swingT: 0, hurtPoseT: 0, walkT: 0, windup: false,   // 絵のコマ（units/unit_view.js の unitPose）
     auto: team !== "ally", aggro: team !== "enemy" || !!opts.aggro || !!opts.hunt || !!r.hunt, hold: !!opts.hold,
     hunt: !!opts.hunt || !!r.hunt,   // 索敵の外からでも、最初から向かってくる
     thinkT: Math.random() * CONFIG.AI_THINK_SEC, aiTarget: null,
@@ -97,6 +98,8 @@ function updateUnit(u, dt) {
   u.hurtT = Math.max(0, u.hurtT - dt);
   u.invT = Math.max(0, u.invT - dt);   // 無敵の残り（広告で復活したあと）
   u.attackAnim = Math.max(0, u.attackAnim - dt);
+  u.swingT = Math.max(0, u.swingT - dt);
+  u.hurtPoseT = Math.max(0, u.hurtPoseT - dt);
   u.cd -= dt;
   u.skillCd = Math.max(0, u.skillCd - dt);
   u.orderT = Math.max(0, (u.orderT || 0) - dt);   // 指してからの残り（0 になると索敵範囲の敵へ向かう）
@@ -116,6 +119,7 @@ function updateUnit(u, dt) {
       if (u.cd <= 0) { startCast(u, u.spell.x, u.spell.y); u.spell = null; u.mode = "idle"; }
     }
   } else if (target && u.cd <= 0) attack(u, target);
+  u.windup = !!target && !u.cast && u.cd > 0 && u.cd < CONFIG.ANIM_WINDUP_SEC;   // もうすぐ攻撃する（構えのコマ）
   // 歩く。戦っている間（射程に相手がいる・詠唱中）は COMBAT_MOVE_MUL まで遅くなる
   const fighting = !!target || !!u.cast;
   if (!u.step && u.path.length) {
@@ -129,6 +133,7 @@ function updateUnit(u, dt) {
   }
   if (u.step) {
     const s = u.step;
+    u.walkT += dt;
     s.t = Math.min(s.dur, s.t + dt * (fighting ? CONFIG.COMBAT_MOVE_MUL : 1) * trapSlowMul(u));   // 敵のマキビシの上は遅い
     u.x = lerp(s.fx, s.nx, s.t / s.dur); u.y = lerp(s.fy, s.ny, s.t / s.dur);
     if (s.t >= s.dur) { u.tx = s.nx; u.ty = s.ny; u.x = u.tx; u.y = u.ty; u.step = null; }
