@@ -350,7 +350,7 @@ const DATA = {
       ]
     },
     {
-      "name": "霧の谷", "text": "谷に集まった黒鉄の部隊を倒す", "music": "stage07", "join": "sera",
+      "name": "霧の谷", "text": "谷に固まった鎧の兵を倒す", "music": "stage07", "join": "sera",
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
@@ -361,30 +361,31 @@ const DATA = {
         ["rio", "ally", 16, 96],
         ["gado", "ally", 20, 92],
         ["mina", "ally", 12, 100],
-        ["sera", "ally", 32, 80, { "late": true }],
+        ["sera", "ally", 8, 90, { "late": true }],
         ["guardsman", "ally", 20, 101],
         ["guardsman", "ally", 18, 103],
         ["hunter", "ally", 14, 103],
         ["hunter", "ally", 10, 99],
-        ["guard", "enemy", 54, 54],
-        ["soldier", "enemy", 57, 54],
-        ["soldier", "enemy", 54, 57],
-        ["guard", "enemy", 58, 58],
-        ["recruit", "enemy", 56, 60],
-        ["darkmage", "enemy", 74, 30],
-        ["darkmage", "enemy", 80, 34],
-        ["archer", "enemy", 76, 22]
+        ["guard", "enemy", 53, 53],
+        ["guard", "enemy", 57, 53],
+        ["guard", "enemy", 53, 57],
+        ["guard", "enemy", 57, 57],
+        ["guard", "enemy", 61, 55],
+        ["guard", "enemy", 55, 61],
+        ["guard", "enemy", 74, 28],
+        ["guard", "enemy", 78, 32],
+        ["guard", "enemy", 80, 26]
       ],
       "intro": [
-        { "who": "mina", "text": "谷の真ん中に兵が固まってる。数が多すぎるわ" },
-        { "who": "gado", "text": "正面からぶつかれば、こちらが持たん" },
+        { "who": "mina", "text": "谷の真ん中に鎧の兵が固まってる。……私の矢、盾に止められるわ" },
+        { "who": "gado", "text": "盾の壁だな。正面からぶつかれば、こちらが持たん" },
         { "who": "rio", "text": "まとめて吹き飛ばせる何かがあればな……" }
       ],
       "events": [
-        { "when": { "at": [26, 86], "r": 8, "time": 20 }, "join": "sera", "talk": [
-          { "who": "sera", "text": "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！" },
+        { "when": { "at": [32, 82], "r": 6, "time": 10 }, "join": "sera", "talk": [
+          { "who": "sera", "text": "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！" },
           { "who": "sera", "text": "師匠が、黒鉄の人たちに連れていかれて……。取り返したくて、ずっと練習してたんです" },
-          { "who": "mina", "text": "奥の高台に魔導士が二人。地面が赤く光ったら、すぐ逃げて" },
+          { "who": "mina", "text": "鎧の兵は足が遅いわ。近づかれる前に、何発か落とせるはず" },
           { "who": "sera", "text": "はい！ ……あの、もし外したら、ごめんなさい！" },
           { "who": "rio", "text": "外したら、俺が斬る。思いっきりやってくれ" }
         ] }
@@ -1280,7 +1281,6 @@ const DATA = {
    "見張りの丘": "Lookout Hill",
    "丘の上の弓兵を倒す": "Defeat the archers on the hill",
    "霧の谷": "Misty Valley",
-   "谷に集まった黒鉄の部隊を倒す": "Defeat the troops gathered in the valley",
    "山賊の砦跡": "Old Bandit Fort",
    "砦跡の奥の山賊の頭を倒す": "Defeat the bandit chief deep in the fort",
    "山賊の頭ゴズを倒す": "Defeat Bandit Chief Goz",
@@ -1402,14 +1402,10 @@ const DATA = {
    "泣いてる？": "Are you crying?",
    "泣いてない！ 目にゴミが入っただけ！": "I'm not crying! I just got something in my eye!",
    "魔導士か。黒鉄の連中、何を企んでいる": "Mages, huh. What is Black Iron up to?",
-   "谷の真ん中に兵が固まってる。数が多すぎるわ": "Soldiers are packed in the middle of the valley. There are too many.",
-   "正面からぶつかれば、こちらが持たん": "If we hit them head-on, we won't last.",
-   "まとめて吹き飛ばせる何かがあればな……": "If only we had something to blow them all away at once...",
-   "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！": "U-Um! If they're bunched together, my magic can burn them all at once!",
-   "師匠が、黒鉄の人たちに連れていかれて……。取り返したくて、ずっと練習してたんです": "My master was taken away by Black Iron... I've been practicing all this time to get them back.",
-   "奥の高台に魔導士が二人。地面が赤く光ったら、すぐ逃げて": "Two mages on the high ground in the back. If the ground glows red, get out fast.",
-   "はい！ ……あの、もし外したら、ごめんなさい！": "Yes! ...Um, sorry in advance if I miss!",
-   "外したら、俺が斬る。思いっきりやってくれ": "If you miss, I'll cut them down. Go all out.",
+   "まとめて吹き飛ばせる何かがあればな……": "If only we had something to blow them all away...",
+   "師匠が、黒鉄の人たちに連れていかれて……。取り返したくて、ずっと練習してたんです": "My master was taken by Black Iron... I've been practicing all this time to get them back.",
+   "はい！ ……あの、もし外したら、ごめんなさい！": "Yes! ...Um, I'm sorry if I miss!",
+   "外したら、俺が斬る。思いっきりやってくれ": "If you miss, I'll cut them down. Give it everything you've got.",
    "できた……。私の魔法、ちゃんと届いた……！": "I did it... My magic really reached them...!",
    "すごかったわよ。……ちょっと、焦げたけど": "That was amazing. ...I got a little singed, though.",
    "す、すみません！": "I-I'm so sorry!",
@@ -1637,6 +1633,11 @@ const DATA = {
    "逃げた衛兵か。渡し場のほうにいるかもな": "The guards who ran? Maybe they're over by the ferry.",
    "……飯、遠くなってない？": "...Isn't that meal getting further away?",
    "おう。弓兵が多いな。矢は俺の盾で止める。お前は後ろについて来い": "Right. Lots of archers. I'll stop the arrows with my shield. You stay behind me.",
-   "盾を並べろ。矢は正面で受けるんだ！": "Line up your shields. Take the arrows head-on!"
+   "盾を並べろ。矢は正面で受けるんだ！": "Line up your shields. Take the arrows head-on!",
+   "谷の真ん中に鎧の兵が固まってる。……私の矢、盾に止められるわ": "Armored soldiers are bunched up in the middle of the valley. ...My arrows will just bounce off their shields.",
+   "盾の壁だな。正面からぶつかれば、こちらが持たん": "A wall of shields. If we hit them head-on, we won't last.",
+   "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！": "U-um! If they're bunched up, my magic can burn them all at once! Shields can't stop it!",
+   "鎧の兵は足が遅いわ。近づかれる前に、何発か落とせるはず": "Armored soldiers are slow. You should be able to drop a few before they reach us.",
+   "谷に固まった鎧の兵を倒す": "Defeat the armored soldiers massed in the valley"
   },
 };
