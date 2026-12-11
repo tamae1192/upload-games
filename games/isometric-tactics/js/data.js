@@ -14,7 +14,7 @@ const DATA = {
       ]
     },
     "gado": {
-      "name": "ガド", "kind": "knight", "face": "face_helm", "colors": { "T": "8", "H": "g", "W": "d", "C": "8", "L": "2" }, "hpMul": 1.1, "atkMul": 1.1,
+      "name": "ガド", "art": "gado", "kind": "knight", "face": "face_helm", "colors": { "T": "8", "H": "g", "W": "d", "C": "8", "L": "2" }, "hpMul": 1.1, "atkMul": 1.1,
       "role": "大盾で正面の攻撃を減らす。足は遅い",
       "joinLines": [
         "ガドだ。この大盾で仲間を守る。",
@@ -23,7 +23,7 @@ const DATA = {
       ]
     },
     "mina": {
-      "name": "ミナ", "kind": "archer", "face": "face_long", "colors": { "T": "5", "H": "g", "C": "5" }, "rangeMul": 1.1,
+      "name": "ミナ", "art": "mina", "kind": "archer", "face": "face_long", "colors": { "T": "5", "H": "g", "C": "5" }, "rangeMul": 1.1,
       "role": "遠くから矢を撃つ。高い所だとさらに遠くへ",
       "joinLines": [
         "ミナよ。弓なら任せて。",
@@ -32,7 +32,7 @@ const DATA = {
       ]
     },
     "sera": {
-      "name": "セラ", "kind": "mage", "face": "face_long", "colors": { "T": "9", "H": "d", "C": "6", "G": "2", "L": "6" },
+      "name": "セラ", "art": "sera", "kind": "mage", "face": "face_long", "colors": { "T": "9", "H": "d", "C": "6", "G": "2", "L": "6" },
       "role": "詠唱して範囲に魔法を落とす。固まった敵に強い",
       "joinLines": [
         "セラです。魔法を使います。",
@@ -41,7 +41,7 @@ const DATA = {
       ]
     },
     "luu": {
-      "name": "ルゥ", "kind": "thief", "face": "face_bandana", "colors": { "T": "4", "H": "n", "C": "f", "L": "2" }, "speedMul": 1.05,
+      "name": "ルゥ", "art": "luu", "kind": "thief", "face": "face_bandana", "colors": { "T": "4", "H": "n", "C": "f", "L": "2" }, "speedMul": 1.05,
       "role": "足が速く、背後の一撃が重い。マキビシをまける",
       "joinLines": [
         "ルゥだよ。足の速さなら誰にも負けない。正面から殴り合うのは苦手だけどね。",
@@ -50,7 +50,7 @@ const DATA = {
       ]
     },
     "noel": {
-      "name": "ノエル", "kind": "healer", "face": "face_long", "colors": { "T": "1", "H": "2", "C": "1", "L": "4", "G": "b" },
+      "name": "ノエル", "art": "noel", "kind": "healer", "face": "face_long", "colors": { "T": "1", "H": "2", "C": "1", "L": "4", "G": "b" },
       "role": "いちばん減っている仲間を自動で治す",
       "joinLines": [
         "ノエルと申します。癒やしの術を使います。",
@@ -59,7 +59,7 @@ const DATA = {
       ]
     },
     "bald": {
-      "name": "バルド", "kind": "knight", "face": "face_helm", "colors": { "T": "e", "H": "d", "W": "2", "C": "e", "L": "4" }, "hpMul": 1.2, "atkMul": 1.3, "speedMul": 0.9,
+      "name": "バルド", "art": "bald", "kind": "knight", "face": "face_helm", "colors": { "T": "e", "H": "d", "W": "2", "C": "e", "L": "4" }, "hpMul": 1.2, "atkMul": 1.3, "speedMul": 0.9,
       "role": "ゲスト。自分で考えて戦う",
       "joinLines": [
         "わしは見回りの騎士バルド。しばらく同行しよう。",
@@ -68,18 +68,18 @@ const DATA = {
       ]
     },
   
-    "recruit": { "name": "黒鉄の新兵", "portrait": "soldier", "kind": "fighter", "face": "face_helm", "colors": { "T": "f", "H": "0", "W": "e", "C": "4", "P": "0" }, "hpMul": 0.5, "atkMul": 0.6, "speedMul": 0.85, "role": "剣。弱い" },
-    "soldier": { "name": "黒鉄兵", "kind": "fighter", "face": "face_helm", "colors": { "T": "f", "H": "0", "W": "d", "C": "4", "P": "0" }, "atkMul": 0.85, "speedMul": 0.9, "role": "剣で斬りかかる" },
-    "guard": { "name": "重装兵", "portrait": "soldier", "kind": "knight", "face": "face_helm", "colors": { "T": "4", "H": "0", "W": "l", "C": "4", "L": "f", "P": "0" }, "hpMul": 0.9, "role": "大盾で正面が固い。背後から" },
-    "archer": { "name": "黒鉄の弓兵", "portrait": "soldier", "kind": "archer", "face": "face_helm", "colors": { "T": "j", "H": "0", "C": "f", "L": "m", "P": "0" }, "hpMul": 0.9, "atkMul": 0.8, "rangeMul": 0.9, "role": "遠くから矢。高い所だとさらに遠く" },
-    "crossbow": { "name": "黒鉄の弩兵", "portrait": "soldier", "kind": "archer", "face": "face_helm", "colors": { "T": "m", "H": "0", "C": "4", "L": "f", "P": "0" }, "atkMul": 1.2, "cdMul": 1.3, "rangeMul": 1.1, "role": "壁の上から動かず、重い矢を撃つ" },
-    "darkmage": { "name": "黒の魔導士", "kind": "mage", "face": "face_hood", "colors": { "T": "7", "E": "4", "G": "4", "L": "4", "C": "0" }, "role": "詠唱して範囲に落とす。赤い所から逃げる" },
-    "assassin": { "name": "刺客", "kind": "thief", "face": "face_hood", "colors": { "T": "0", "H": "0", "C": "0", "L": "7", "W": "1", "P": "0" }, "hunt": true, "role": "遠くから回り込んでくる。背後の一撃が重い" },
-    "wolf": { "name": "狼", "kind": "wolf", "face": "face_hood", "colors": { "T": "e", "K": "f", "E": "3" }, "hunt": true, "role": "足が速く、遠くからでも走ってくる" },
+    "recruit": { "name": "黒鉄の新兵", "art": "recruit", "portrait": "soldier", "kind": "fighter", "face": "face_helm", "colors": { "T": "f", "H": "0", "W": "e", "C": "4", "P": "0" }, "hpMul": 0.5, "atkMul": 0.6, "speedMul": 0.85, "role": "剣。弱い" },
+    "soldier": { "name": "黒鉄兵", "art": "soldier", "kind": "fighter", "face": "face_helm", "colors": { "T": "f", "H": "0", "W": "d", "C": "4", "P": "0" }, "atkMul": 0.85, "speedMul": 0.9, "role": "剣で斬りかかる" },
+    "guard": { "name": "重装兵", "art": "guard", "portrait": "soldier", "kind": "knight", "face": "face_helm", "colors": { "T": "4", "H": "0", "W": "l", "C": "4", "L": "f", "P": "0" }, "hpMul": 0.9, "role": "大盾で正面が固い。背後から" },
+    "archer": { "name": "黒鉄の弓兵", "art": "archer", "portrait": "soldier", "kind": "archer", "face": "face_helm", "colors": { "T": "j", "H": "0", "C": "f", "L": "m", "P": "0" }, "hpMul": 0.9, "atkMul": 0.8, "rangeMul": 0.9, "role": "遠くから矢。高い所だとさらに遠く" },
+    "crossbow": { "name": "黒鉄の弩兵", "art": "crossbow", "portrait": "soldier", "kind": "archer", "face": "face_helm", "colors": { "T": "m", "H": "0", "C": "4", "L": "f", "P": "0" }, "atkMul": 1.2, "cdMul": 1.3, "rangeMul": 1.1, "role": "壁の上から動かず、重い矢を撃つ" },
+    "darkmage": { "name": "黒の魔導士", "art": "darkmage", "kind": "mage", "face": "face_hood", "colors": { "T": "7", "E": "4", "G": "4", "L": "4", "C": "0" }, "role": "詠唱して範囲に落とす。赤い所から逃げる" },
+    "assassin": { "name": "刺客", "art": "assassin", "kind": "thief", "face": "face_hood", "colors": { "T": "0", "H": "0", "C": "0", "L": "7", "W": "1", "P": "0" }, "hunt": true, "role": "遠くから回り込んでくる。背後の一撃が重い" },
+    "wolf": { "name": "狼", "art": "wolf", "kind": "wolf", "face": "face_hood", "colors": { "T": "e", "K": "f", "E": "3" }, "hunt": true, "role": "足が速く、遠くからでも走ってくる" },
   
-    "goz": { "name": "山賊の頭ゴズ", "kind": "fighter", "face": "face_short", "colors": { "T": "4", "H": "n", "C": "m", "W": "d" }, "hpMul": 3.2, "atkMul": 1.4, "speedMul": 0.9, "boss": true, "scale": 1.35, "role": "ボス。重い剣" },
-    "varg": { "name": "黒騎士ヴァルグ", "kind": "knight", "face": "face_helm", "colors": { "T": "7", "H": "0", "W": "f", "C": "7", "E": "4", "L": "4" }, "hpMul": 4, "atkMul": 1.6, "speedMul": 1.2, "cdMul": 0.8, "boss": true, "scale": 1.4, "role": "ボス。大盾で正面が固い" },
-    "zarc": { "name": "黒鉄王ザルク", "kind": "mage", "face": "face_hood", "colors": { "T": "0", "E": "3", "G": "4", "C": "4" }, "hpMul": 9, "atkMul": 1.3, "cdMul": 0.8, "radiusMul": 1.6, "boss": true, "scale": 1.5, "role": "ボス。広い範囲に魔法を落とす" }
+    "goz": { "name": "山賊の頭ゴズ", "art": "goz", "kind": "fighter", "face": "face_short", "colors": { "T": "4", "H": "n", "C": "m", "W": "d" }, "hpMul": 3.2, "atkMul": 1.4, "speedMul": 0.9, "boss": true, "scale": 1.35, "role": "ボス。重い剣" },
+    "varg": { "name": "黒騎士ヴァルグ", "art": "varg", "kind": "knight", "face": "face_helm", "colors": { "T": "7", "H": "0", "W": "f", "C": "7", "E": "4", "L": "4" }, "hpMul": 4, "atkMul": 1.6, "speedMul": 1.2, "cdMul": 0.8, "boss": true, "scale": 1.4, "role": "ボス。大盾で正面が固い" },
+    "zarc": { "name": "黒鉄王ザルク", "art": "zarc", "kind": "mage", "face": "face_hood", "colors": { "T": "0", "E": "3", "G": "4", "C": "4" }, "hpMul": 9, "atkMul": 1.3, "cdMul": 0.8, "radiusMul": 1.6, "boss": true, "scale": 1.5, "role": "ボス。広い範囲に魔法を落とす" }
   },
   stages: [
     {
