@@ -3,11 +3,11 @@
 // ===== 場面の切り替えとループ（Godot ではメインのシーンと SceneTree） =====
 // 使うもの: すべて（最後に読む）
 
-const SCENES = { title: titleScene, select: selectScene, battle: battleScene, talk: talkScene, result: resultScene };
+const SCENES = { title: titleScene, select: selectScene, equip: equipScene, battle: battleScene, talk: talkScene, result: resultScene };
 
 // 場面ごとに鳴らす曲（null は止める）
 function wantedMusic() {
-  if (scene === "title" || scene === "select") return "title";
+  if (scene === "title" || scene === "select" || scene === "equip") return "title";
   if (scene === "result") return null;
   return stageMusic();
 }

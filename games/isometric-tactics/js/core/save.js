@@ -1,12 +1,12 @@
 "use strict";
 
 // ===== 保存（どのステージまでクリアしたか・味方のレベル・言葉）。保存できない環境では開いている間だけ。Godot では SaveData =====
-// 使うもの: CONFIG・STAGES（stages/stages.js、実行時だけ）
+// 使うもの: CONFIG・DATA（js/data.js。古い形を読むとき）・STAGES（stages/stages.js、実行時だけ）
 // 保存する中身は defaultSave() に書いたものがすべて。形を変えたら SAVE_VERSION を上げ、migrateSave() で古い形から読めるようにする
 // 各キーの意味は docs/detail/save.md
 
 const SAVE_KEY = "quarter-battle-save";
-const SAVE_VERSION = 6;
+const SAVE_VERSION = 7;
 function defaultSave() {
   return {
     version: SAVE_VERSION,
@@ -14,6 +14,9 @@ function defaultSave() {
     levels: {},     // 味方（ゲストも）のレベル { ロスターの id: { lv, exp } }。無い者は Lv1・経験値 0
     lang: null,     // 選んだ画面の言葉（"ja" か "en"）。まだ選んでいなければ null で、遊ぶ人の言語で決める（core/lang.js）
     adOpened: 0,    // 広告を見て開いたステージの数（FREE_STAGES の次から数える。docs/detail/ads.md）
+    items: {},      // 持っている装備 { 物の id: 数 }（docs/detail/items.md）
+    equip: {},      // 付けている装備 { ロスターの id: { weapon, armor, accessory: 物の id } }
+    chests: [],     // 開けた宝箱（"面の番号-何個目"）。開けた宝箱はもう置かない
   };
 }
 // 古い形・壊れた値から、今の形にする（知らない値は初めの値）
@@ -36,6 +39,26 @@ function migrateSave(d) {
   // version 4 までは lang の初めの値が "ja" で、選んだのか区別できないので、"ja" は選んでいない（null）として読む
   if (Number.isInteger(d.adOpened) && d.adOpened > 0) s.adOpened = d.adOpened;
   if (d.lang === "en" || (d.lang === "ja" && d.version >= 5)) s.lang = d.lang;
+  // version 6 まで: 装備が無い。クリアしてある面の報酬（stages の reward）を渡す（ここは STAGES の前に読むので DATA.stages を見る）
+  const ITEM = DATA.items;
+  if (!(d.version >= 7)) {
+    d = { ...d, items: {}, equip: {}, chests: [] };
+    for (let i = 0; i < Math.min(s.cleared, DATA.stages.length); i++) { const r = DATA.stages[i].reward; if (ITEM[r]) d.items[r] = (d.items[r] || 0) + 1; }
+  }
+  if (d.items && typeof d.items === "object") for (const [id, n] of Object.entries(d.items)) if (ITEM[id] && Number.isInteger(n) && n > 0) s.items[id] = n;
+  if (Array.isArray(d.chests)) s.chests = d.chests.filter(k => typeof k === "string");
+  if (d.equip && typeof d.equip === "object") {
+    const used = {};   // 持っている数より多くは付けない
+    for (const [rid, e] of Object.entries(d.equip)) {
+      if (!e || typeof e !== "object") continue;
+      for (const slot of ["weapon", "armor", "accessory"]) {
+        const id = e[slot];
+        if (!ITEM[id] || ITEM[id].slot !== slot || (used[id] || 0) >= (s.items[id] || 0)) continue;
+        used[id] = (used[id] || 0) + 1;
+        (s.equip[rid] = s.equip[rid] || {})[slot] = id;
+      }
+    }
+  }
   if (d.levels && typeof d.levels === "object") {
     for (const [id, v] of Object.entries(d.levels)) {
       if (!v || !Number.isInteger(v.lv) || v.lv < 1 || !(v.exp >= 0)) continue;

@@ -70,7 +70,7 @@ function cancelOrder() {
   if (game.aim) { game.aim = null; juice.sfx({ type: "square", freq: 440, dur: 0.05, vol: 0.06 }); return; }
   if (game.selection.length) { game.selection = []; juice.sfx({ type: "square", freq: 330, dur: 0.04, vol: 0.06 }); }
 }
-// 「ステージ選択に戻りますか？」の窓（game.quitAsk の間は戦いが止まる）。はいで戻る（このステージの経験値は入らない）
+// 「マップステージに戻りますか？」の窓（game.quitAsk の間は戦いが止まる）。はいで戻る（このステージの経験値は入らない）
 function openQuit() {
   if (game.result) return;
   game.quitAsk = true; menuCursor = 1;
@@ -85,7 +85,7 @@ function drawQuitWindow(ctx) {
   ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
   const box = { x: CONFIG.WIDTH / 2 - 110, y: 96, w: 220, h: 84 };
   drawPanel(ctx, box, true, "9");
-  text(ctx, "ステージ選択に戻りますか？", CONFIG.WIDTH / 2, box.y + 22, { size: 10, bold: true, align: "center", color: "2", outline: 2 });
+  text(ctx, "マップステージに戻りますか？", CONFIG.WIDTH / 2, box.y + 22, { size: 10, bold: true, align: "center", color: "2", outline: 2 });
   text(ctx, "このステージの経験値は入りません", CONFIG.WIDTH / 2, box.y + 38, { size: 7, align: "center", color: "d" });
   ["はい", "いいえ"].forEach((label, j) => {
     const r = hud.quitRect(j);
@@ -217,11 +217,13 @@ const battleScene = {
     if (game.aim && !aimUnits().length) game.aim = null;
     if (game.marker) game.marker.t -= realDt;
     if (game.paused) return;
+    dt *= CONFIG.BATTLE_SPEED;   // 戦いの時間の進み（ユニット・矢・魔法・きっかけの秒数）。カメラと画面の操作は realDt のまま
     game.t += dt;
     for (const u of game.units) updateUnit(u, dt);
     updateShots(dt);
     updateTraps(dt);
     updateSpins(dt);
+    updateChests(dt);
     juice.update(dt);
     updateStage(dt);
   },

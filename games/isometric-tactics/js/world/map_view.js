@@ -84,6 +84,10 @@ function drawWorld(ctx, marks = new Map()) {
     const px = isoX(t.x, t.y), py = isoY(t.x, t.y, t.h);
     if (onScreen(px, py)) list.push({ d: t.x + t.y, deco: t, px, py });
   }
+  for (const c of game.chests || []) {
+    const px = isoX(c.x, c.y), py = isoY(c.x, c.y, tileAt(map, c.x, c.y).h);
+    if (onScreen(px, py)) list.push({ d: c.x + c.y - 0.01, chest: c, px, py });
+  }
   for (const u of game.units) {
     if (u.dead && u.deadT > CONFIG.DEATH_FADE_SEC) continue;
     const px = isoX(u.x, u.y), py = isoY(u.x, u.y) - unitHeightPx(u);
@@ -98,7 +102,8 @@ function drawWorld(ctx, marks = new Map()) {
         const { w, h } = spriteSize(it.deco.deco);
         drawSprite(ctx, it.deco.deco, it.px - w / 2, it.py - h + (it.deco.deco === "rock" ? 2 : 1));
       }
-    } else {
+    } else if (it.chest) drawChest(ctx, it.chest, it.px, it.py);
+    else {
       drawUnit(ctx, it.unit);
       drawOccluders(ctx, it.unit);
     }

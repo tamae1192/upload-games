@@ -2,7 +2,7 @@
 
 // ===== ユニット（味方・ゲスト・敵）の歩き方と攻撃の始め方。Godot では unit.tscn（Node2D） =====
 // 使うもの: CONFIG・ROSTER（stages/roster.js）・game（state.js）・findPath と canStep と stepCost と tileAt（world/map.js）
-//           ・levelData と levelMul（progression/level.js）・attack と inRange と isFoe と healTarget（units/combat.js、実行時だけ）・trapSlowMul（units/traps.js、実行時だけ）・think と approachTarget（units/ai.js、実行時だけ）
+//           ・levelData と levelMul（progression/level.js）・equipMul（items/items.js）・attack と inRange と isFoe と healTarget（units/combat.js、実行時だけ）・trapSlowMul（units/traps.js、実行時だけ）・think と approachTarget（units/ai.js、実行時だけ）
 
 // team: "ally"（プレイヤーが動かす）・"guest"（自動で動く味方）・"enemy"
 // 職業の値（CONFIG.KINDS）にキャラの倍率（ROSTER）を掛けて、このユニットの値にする
@@ -32,6 +32,10 @@ function spawnUnit(id, team, x, y, opts = {}) {
     sight: opts.sight || CONFIG.AGGRO_RANGE,   // この距離に相手が来たら動き出す（ステージの opts の sight で、持ち場を守る兵を狭くできる）
     thinkT: Math.random() * CONFIG.AI_THINK_SEC, aiTarget: null,
   };
+  if (!foe && !r.mob) {   // 名前のある味方とゲストは、付けている装備の倍率を掛ける（items/items.js）
+    const em = key => equipMul(id, key);
+    u.maxHp = Math.round(u.maxHp * em("hp")); u.atk *= em("atk"); u.speed *= em("speed"); u.cdMax *= em("cd"); u.range *= em("range"); u.radius *= em("radius");
+  }
   u.hp = u.maxHp;
   u.cd = Math.random() * u.cdMax;
   game.units.push(u);

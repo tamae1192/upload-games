@@ -2,7 +2,7 @@
 
 // ===== ステージを始める・進める（会話のきっかけ・増援・勝ち負け）。Godot では stage.gd（バトルのシーンのルート） =====
 // 使うもの: CONFIG・STAGES（stages/stages.js）・game と cam と scene（state.js）・buildMap と tileAt（world/map.js）
-//           ・terrain（world/map_view.js）・minimap（world/minimap.js）・lookAt（world/iso.js）・spawnUnit（units/unit.js）・juice・save（core/save.js）・awardExp（progression/level.js）
+//           ・terrain（world/map_view.js）・minimap（world/minimap.js）・lookAt（world/iso.js）・spawnUnit（units/unit.js）・juice・save（core/save.js）・awardExp（progression/level.js）・placeChests（items/chest.js）・giveItem（items/items.js）
 //           ・startTalk と startJoin（scenes/talk.js、実行時だけ）・showResult（scenes/result.js、実行時だけ）
 
 function resetStage(i) {
@@ -10,10 +10,11 @@ function resetStage(i) {
   Object.assign(game, {
     stageIndex: i, stage: st, map: buildMap(st.map), units: [], shots: [], blasts: [], traps: [], spins: [],
     selection: [], paused: false, quitAsk: false, t: 0, kills: 0, firedEvents: new Set(), talk: null, result: null, resultT: 0,
-    marker: null, aim: null, music: st.music, report: null, revived: false, reviveMsg: "",
+    marker: null, aim: null, music: st.music, report: null, revived: false, reviveMsg: "", gotItems: [],
   });
   for (const row of st.units) if (!(row[4] && row[4].late)) placeUnit(row);   // late の者は、きっかけ（join）で現れる
   for (const u of game.units) faceNearestFoe(u);   // 全員を置いてから、いちばん近い相手のほうを向く
+  placeChests(i);   // 宝箱（items/chest.js）
   terrain.build(game.map);
   minimap.build(game.map);
   juice.clear();
@@ -101,6 +102,11 @@ function eventReady(w) {
 
 function finishStage() {
   if (game.result === "clear") {
+    // 手に入れた物: 開けた宝箱の中身と、初めてクリアした面の報酬（reward）。結果の画面に出す
+    const first = save.cleared <= game.stageIndex, reward = game.stage.reward;
+    game.gotItems = game.loot.map(l => l.item);
+    for (const l of game.loot) { giveItem(l.item); if (!save.chests.includes(l.key)) save.chests.push(l.key); }
+    if (first && reward) { giveItem(reward); game.gotItems.push(reward); }
     save.cleared = Math.max(save.cleared, game.stageIndex + 1);
     game.report = awardExp();   // 経験値を配って保存する（結果の画面に出す）
     juice.sfx({ type: "square", freq: 523, dur: 0.15, vol: 0.1 });

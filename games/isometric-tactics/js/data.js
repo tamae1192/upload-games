@@ -3,6 +3,30 @@
 // ===== ゲームの中身（data/*.json を tools/sync_data.py で写したもの。ここは直さず data/ を直して写す）。Godot では autoload の GameData =====
 // 使うもの: なし
 const DATA = {
+  items: {
+    "iron_sword": { "name": "鉄の剣", "slot": "weapon", "kinds": ["fighter"], "icon": "item_sword", "atk": 1.15 },
+    "steel_sword": { "name": "鋼の剣", "slot": "weapon", "kinds": ["fighter"], "icon": "item_sword", "atk": 1.3 },
+    "knight_lance": { "name": "騎士の槍", "slot": "weapon", "kinds": ["knight"], "icon": "item_lance", "atk": 1.2 },
+    "heavy_lance": { "name": "重騎士の槍", "slot": "weapon", "kinds": ["knight"], "icon": "item_lance", "atk": 1.35, "speed": 0.95 },
+    "hunter_bow": { "name": "狩人の弓", "slot": "weapon", "kinds": ["archer"], "icon": "item_bow", "atk": 1.15 },
+    "long_bow": { "name": "長弓", "slot": "weapon", "kinds": ["archer"], "icon": "item_bow", "atk": 1.2, "range": 1.15 },
+    "oak_staff": { "name": "樫の杖", "slot": "weapon", "kinds": ["mage"], "icon": "item_staff", "atk": 1.15 },
+    "sage_staff": { "name": "賢者の杖", "slot": "weapon", "kinds": ["mage"], "icon": "item_staff", "atk": 1.3, "radius": 1.1 },
+    "keen_dagger": { "name": "鋭い短剣", "slot": "weapon", "kinds": ["thief"], "icon": "item_dagger", "atk": 1.2 },
+    "shadow_dagger": { "name": "影の短剣", "slot": "weapon", "kinds": ["thief"], "icon": "item_dagger", "atk": 1.35, "speed": 1.05 },
+    "holy_rod": { "name": "聖なる杖", "slot": "weapon", "kinds": ["healer"], "icon": "item_rod", "atk": 1.25 },
+    "leather": { "name": "革の鎧", "slot": "armor", "icon": "item_armor", "hp": 1.15 },
+    "chain_mail": { "name": "鎖かたびら", "slot": "armor", "kinds": ["fighter", "knight", "thief"], "icon": "item_armor", "hp": 1.3, "speed": 0.95 },
+    "steel_plate": { "name": "鋼の鎧", "slot": "armor", "kinds": ["fighter", "knight"], "icon": "item_plate", "hp": 1.5, "speed": 0.9 },
+    "mage_robe": { "name": "魔導のローブ", "slot": "armor", "kinds": ["mage", "healer"], "icon": "item_robe", "hp": 1.2, "cd": 0.92 },
+    "hunter_cloak": { "name": "狩人の外套", "slot": "armor", "kinds": ["archer", "thief"], "icon": "item_cloak", "hp": 1.2, "speed": 1.05 },
+    "gale_boots": { "name": "疾風の靴", "slot": "accessory", "icon": "item_boots", "speed": 1.15 },
+    "power_ring": { "name": "力の指輪", "slot": "accessory", "icon": "item_ring", "atk": 1.1 },
+    "guard_charm": { "name": "守りのお守り", "slot": "accessory", "icon": "item_charm", "hp": 1.2 },
+    "quick_band": { "name": "早業の腕輪", "slot": "accessory", "icon": "item_band", "cd": 0.88 },
+    "hawk_eye": { "name": "鷹の目", "slot": "accessory", "icon": "item_eye", "range": 1.1 },
+    "dragon_amulet": { "name": "竜の護符", "slot": "accessory", "icon": "item_amulet", "atk": 1.1, "hp": 1.1 }
+  },
   roster: {
     "rio": {
       "name": "リオ", "kind": "fighter", "art": "rio", "face": "face_short", "colors": { "T": "m", "H": "3", "C": "g" }, "hero": true, "hpMul": 2.4, "skill": "spin",
@@ -93,6 +117,7 @@ const DATA = {
   stages: [
     {
       "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "stage01", "join": "rio", "mapPos": [96, 238],
+      "reward": "leather", "chests": [[20, 37, "iron_sword"]],
       "map": {
         "w": 72, "h": 72, "seed": 3, "trees": 60, "rocks": 14,
         "hills": [{ "x": 54, "y": 22, "r": 14, "h": 2 }],
@@ -135,6 +160,7 @@ const DATA = {
     },
     {
       "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "stage02", "join": "gado", "mapPos": [118, 212],
+      "reward": "knight_lance", "chests": [[21, 40, "guard_charm"]],
       "map": {
         "w": 80, "h": 80, "seed": 5, "trees": 90, "rocks": 18,
         "hills": [{ "x": 58, "y": 24, "r": 12, "h": 2 }],
@@ -180,6 +206,7 @@ const DATA = {
     },
     {
       "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03", "mapPos": [135, 196],
+      "reward": "gale_boots", "chests": [[46, 73, "leather"]],
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -216,6 +243,7 @@ const DATA = {
     },
     {
       "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "stage04", "mapPos": [160, 176],
+      "reward": "chain_mail", "chests": [[27, 48, "power_ring"]],
       "map": {
         "w": 96, "h": 96, "seed": 13, "trees": 80, "rocks": 20,
         "hills": [{ "x": 70, "y": 70, "r": 14, "h": 2 }],
@@ -259,6 +287,7 @@ const DATA = {
     },
     {
       "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "stage05", "join": "mina", "mapPos": [76, 120],
+      "reward": "hunter_bow", "chests": [[31, 68, "hunter_cloak"]],
       "map": {
         "w": 112, "h": 112, "seed": 17, "trees": 110, "rocks": 30,
         "hills": [{ "x": 70, "y": 40, "r": 26, "h": 4 }, { "x": 24, "y": 40, "r": 14, "h": 2 }, { "x": 30, "y": 84, "r": 12, "h": 3 }],
@@ -308,6 +337,7 @@ const DATA = {
     },
     {
       "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06", "mapPos": [112, 98],
+      "reward": "quick_band", "chests": [[32, 64, "oak_staff"]],
       "map": {
         "w": 112, "h": 112, "seed": 19, "trees": 260, "rocks": 30,
         "hills": [{ "x": 80, "y": 36, "r": 16, "h": 3 }],
@@ -337,7 +367,7 @@ const DATA = {
         { "who": "mina", "text": "何よ！ ……斥候は森の奥。行くわよ" }
       ],
       "events": [
-        { "when": { "time": 30 }, "spawn": [["assassin", "enemy", 40, 8, { "aggro": true }], ["assassin", "enemy", 46, 8, { "aggro": true }]], "talk": [
+        { "when": { "kills": 3 }, "spawn": [["assassin", "enemy", 40, 8, { "aggro": true }], ["assassin", "enemy", 46, 8, { "aggro": true }]], "talk": [
           { "who": "hunter", "text": "北の茂みに、まだ潜んでやがる！", "name": "猟師" }
         ] }
       ],
@@ -351,6 +381,7 @@ const DATA = {
     },
     {
       "name": "霧の谷", "text": "谷に固まった鎧の兵を倒す", "music": "stage07", "join": "sera", "mapPos": [176, 128],
+      "reward": "mage_robe", "chests": [[56, 78, "hawk_eye"]],
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
@@ -401,6 +432,7 @@ const DATA = {
     },
     {
       "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "stage08", "mapPos": [232, 152],
+      "reward": "long_bow", "chests": [[29, 69, "guard_charm"]],
       "map": {
         "w": 120, "h": 120, "seed": 29, "trees": 120, "rocks": 50,
         "hills": [{ "x": 30, "y": 30, "r": 22, "h": 4 }, { "x": 98, "y": 92, "r": 18, "h": 4 }, { "x": 84, "y": 30, "r": 16, "h": 3 }],
@@ -449,6 +481,7 @@ const DATA = {
     },
     {
       "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu", "mapPos": [272, 198],
+      "reward": "keen_dagger", "chests": [[55, 90, "gale_boots"]],
       "map": {
         "w": 156, "h": 156, "seed": 37, "trees": 304, "rocks": 101,
         "hills": [{ "x": 120, "y": 39, "r": 26, "h": 3 }, { "x": 39, "y": 52, "r": 21, "h": 2 }],
@@ -503,6 +536,7 @@ const DATA = {
     },
     {
       "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10", "mapPos": [318, 192],
+      "reward": "steel_sword", "chests": [[64, 97, "hunter_cloak"]],
       "map": {
         "w": 128, "h": 128, "seed": 31, "trees": 150, "rocks": 40,
         "hills": [{ "x": 28, "y": 40, "r": 18, "h": 3 }, { "x": 108, "y": 100, "r": 16, "h": 2 }],
@@ -562,6 +596,7 @@ const DATA = {
     },
     {
       "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "stage11", "join": "noel", "mapPos": [262, 104],
+      "reward": "holy_rod", "chests": [[77, 71, "mage_robe"]],
       "map": {
         "w": 128, "h": 128, "seed": 41, "trees": 520, "rocks": 50,
         "hills": [{ "x": 64, "y": 64, "r": 14, "h": 2 }, { "x": 104, "y": 24, "r": 14, "h": 3 }],
@@ -604,7 +639,7 @@ const DATA = {
           { "who": "luu", "text": "え、タダで？ ほんとに？" },
           { "who": "noel", "text": "ええ。あなたのことも、ちゃんと治しますよ" }
         ] },
-        { "when": { "time": 25 }, "spawn": [["wolf", "enemy", 64, 6], ["wolf", "enemy", 60, 8], ["wolf", "enemy", 68, 8], ["wolf", "enemy", 6, 64], ["wolf", "enemy", 8, 68]], "talk": [
+        { "when": { "kills": 4 }, "spawn": [["wolf", "enemy", 64, 6], ["wolf", "enemy", 60, 8], ["wolf", "enemy", 68, 8], ["wolf", "enemy", 6, 64], ["wolf", "enemy", 8, 68]], "talk": [
           { "who": "luu", "text": "まだ来る！ 北と西からも！" }
         ] },
         { "when": { "kills": 10 }, "spawn": [["soldier", "enemy", 120, 64, { "aggro": true }], ["soldier", "enemy", 118, 60, { "aggro": true }], ["darkmage", "enemy", 122, 68, { "aggro": true }]], "talk": [
@@ -624,12 +659,13 @@ const DATA = {
       ]
     },
     {
-      "name": "森の礼拝堂", "text": "礼拝堂を囲む黒鉄兵を追い払う", "music": "stage12", "mapPos": [207, 52],
+      "name": "森の礼拝堂", "text": "礼拝堂への道に潜む黒鉄の兵を追い払う", "music": "stage12", "mapPos": [207, 52],
+      "reward": "power_ring", "chests": [[49, 72, "quick_band"]],
       "map": {
         "w": 128, "h": 128, "seed": 43, "trees": 300, "rocks": 40,
         "plateaus": [{ "x0": 56, "y0": 32, "x1": 72, "y1": 48, "h": 0, "mat": "floor" }],
         "roads": [{ "x0": 62, "y0": 48, "x1": 66, "y1": 118 }, { "x0": 8, "y0": 62, "x1": 62, "y1": 66 }],
-        "clear": [{ "x": 64, "y": 112, "r": 12 }, { "x": 64, "y": 40, "r": 16 }, { "x": 10, "y": 66, "r": 6 }]
+        "clear": [{ "x": 64, "y": 112, "r": 12 }, { "x": 64, "y": 40, "r": 16 }, { "x": 42, "y": 76, "r": 8 }, { "x": 88, "y": 76, "r": 10 }, { "x": 32, "y": 107, "r": 6 }]
       },
       "units": [
         ["rio", "ally", 64, 108],
@@ -648,24 +684,28 @@ const DATA = {
         ["apprentice", "ally", 62, 101],
         ["rogue", "ally", 66, 101],
         ["rogue", "ally", 70, 105],
-        ["soldier", "enemy", 50, 52],
-        ["soldier", "enemy", 78, 52],
-        ["soldier", "enemy", 64, 58],
-        ["recruit", "enemy", 48, 36],
-        ["recruit", "enemy", 80, 36],
-        ["darkmage", "enemy", 64, 22],
-        ["archer", "enemy", 42, 28],
-        ["archer", "enemy", 86, 28]
+        ["soldier", "enemy", 44, 72, { "tag": "woods", "sight": 10 }],
+        ["recruit", "enemy", 40, 78, { "tag": "woods", "sight": 10 }],
+        ["archer", "enemy", 34, 82, { "tag": "woods", "sight": 10 }],
+        ["soldier", "enemy", 46, 84, { "tag": "woods", "sight": 10 }],
+        ["soldier", "enemy", 84, 72, { "tag": "woods", "sight": 10 }],
+        ["recruit", "enemy", 88, 78, { "tag": "woods", "sight": 10 }],
+        ["archer", "enemy", 94, 80, { "tag": "woods", "sight": 10 }],
+        ["darkmage", "enemy", 88, 84, { "tag": "woods", "sight": 10 }]
       ],
       "intro": [
-        { "who": "nun", "text": "ノエル様！ 黒鉄の兵が礼拝堂を囲んでいます！", "name": "礼拝堂の修道女" },
+        { "who": "nun", "text": "ノエル様！ 礼拝堂への道の両側の森に、黒鉄の兵が潜んでいます！", "name": "礼拝堂の修道女" },
         { "who": "noel", "text": "けが人を運び出す時間を作ります。皆さん、お力を" },
         { "who": "luu", "text": "タダで？" },
         { "who": "noel", "text": "ええ、タダで" }
       ],
       "events": [
-        { "when": { "time": 35 }, "spawn": [["soldier", "enemy", 10, 62, { "aggro": true }], ["guard", "enemy", 10, 68, { "aggro": true }]], "talk": [
-          { "who": "nun", "text": "西の道からも兵が！", "name": "礼拝堂の修道女" },
+        { "when": { "at": [64, 90], "r": 8 }, "aggro": "woods", "talk": [
+          { "who": "nun", "text": "左右の森から兵が！", "name": "礼拝堂の修道女" },
+          { "who": "noel", "text": "道の真ん中で迎えましょう。礼拝堂には近づけさせません" }
+        ] },
+        { "when": { "kills": 3 }, "spawn": [["soldier", "enemy", 34, 104, { "aggro": true }], ["guard", "enemy", 30, 110, { "aggro": true }]], "talk": [
+          { "who": "nun", "text": "後ろの森からも兵が！", "name": "礼拝堂の修道女" },
           { "who": "noel", "text": "慌てずに。私たちの後ろへ" }
         ] }
       ],
@@ -679,6 +719,7 @@ const DATA = {
     },
     {
       "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "stage13", "join": "bald", "mapPos": [272, 62],
+      "reward": "steel_plate", "chests": [[54, 98, "sage_staff"]],
       "map": {
         "w": 160, "h": 160, "seed": 7, "trees": 180, "rocks": 50,
         "hills": [{ "x": 82, "y": 50, "r": 32, "h": 4 }, { "x": 126, "y": 102, "r": 24, "h": 3 }, { "x": 38, "y": 74, "r": 20, "h": 2 }, { "x": 118, "y": 22, "r": 20, "h": 2 }],
@@ -747,6 +788,7 @@ const DATA = {
     },
     {
       "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14", "mapPos": [342, 94],
+      "reward": "heavy_lance", "chests": [[62, 121, "chain_mail"]],
       "map": {
         "w": 160, "h": 160, "seed": 61, "trees": 180, "rocks": 50,
         "hills": [{ "x": 40, "y": 60, "r": 22, "h": 3 }, { "x": 126, "y": 112, "r": 22, "h": 3 }],
@@ -805,6 +847,7 @@ const DATA = {
     },
     {
       "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15", "mapPos": [322, 62],
+      "reward": "shadow_dagger", "chests": [[56, 115, "hawk_eye"]],
       "map": {
         "w": 176, "h": 176, "seed": 53, "trees": 220, "rocks": 60,
         "hills": [{ "x": 40, "y": 50, "r": 22, "h": 3 }, { "x": 140, "y": 130, "r": 24, "h": 3 }, { "x": 120, "y": 40, "r": 20, "h": 4 }],
@@ -875,6 +918,7 @@ const DATA = {
     },
     {
       "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16", "mapPos": [394, 100],
+      "reward": "dragon_amulet", "chests": [[70, 148, "guard_charm"]],
       "map": {
         "w": 229, "h": 229, "seed": 67, "trees": 338, "rocks": 101,
         "hills": [{ "x": 78, "y": 52, "r": 31, "h": 3 }, { "x": 174, "y": 169, "r": 29, "h": 2 }],
@@ -935,6 +979,7 @@ const DATA = {
     },
     {
       "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "stage17", "mapPos": [374, 54],
+      "reward": "steel_plate", "chests": [[69, 155, "power_ring"]],
       "map": {
         "w": 240, "h": 240, "seed": 71, "trees": 344, "rocks": 109,
         "hills": [{ "x": 150, "y": 75, "r": 35, "h": 5 }, { "x": 75, "y": 105, "r": 25, "h": 3 }],
@@ -993,6 +1038,7 @@ const DATA = {
     },
     {
       "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18", "mapPos": [346, 30],
+      "reward": "long_bow", "chests": [[91, 141, "sage_staff"]],
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1070,6 +1116,7 @@ const DATA = {
     },
     {
       "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "stage19", "mapPos": [418, 64],
+      "reward": "dragon_amulet", "chests": [[59, 153, "gale_boots"]],
       "map": {
         "w": 240, "h": 240, "seed": 83, "trees": 109, "rocks": 188,
         "hills": [{ "x": 50, "y": 75, "r": 25, "h": 2 }, { "x": 188, "y": 188, "r": 25, "h": 2 }],
@@ -1132,6 +1179,7 @@ const DATA = {
     },
     {
       "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20", "mapPos": [446, 34],
+      "reward": "steel_sword", "chests": [[62, 130, "quick_band"]],
       "map": {
         "w": 192, "h": 192, "seed": 77, "trees": 160, "rocks": 90,
         "hills": [{ "x": 40, "y": 100, "r": 24, "h": 3 }, { "x": 150, "y": 160, "r": 22, "h": 3 }],
@@ -1195,7 +1243,7 @@ const DATA = {
         { "who": "bald", "text": "皆、ここまでよく戦った。最後まで背中を預けるぞ！" }
       ],
       "events": [
-        { "when": { "time": 40 }, "spawn": [["assassin", "enemy", 10, 120], ["assassin", "enemy", 12, 126], ["wolf", "enemy", 8, 130], ["wolf", "enemy", 14, 132]], "talk": [
+        { "when": { "kills": 8 }, "spawn": [["assassin", "enemy", 10, 120], ["assassin", "enemy", 12, 126], ["wolf", "enemy", 8, 130], ["wolf", "enemy", 14, 132]], "talk": [
           { "who": "luu", "text": "西から刺客と狼！ 後ろに回られる！" }
         ] },
         { "when": { "near": "boss", "r": 30 }, "aggro": "boss", "music": "boss", "talk": [
@@ -1336,12 +1384,10 @@ const DATA = {
    "勝利！": "Victory!",
    "主人公が倒れた……": "The hero has fallen...",
    "狙え": "Attack!",
-   "ステージ選択": "Stage Select",
    "？？？": "???",
    "前のステージをクリアすると開く": "Clear the previous stage to unlock",
    "クリア済み": "Cleared",
    "次のステージへ": "Next stage",
-   "ステージ選択へ": "Stage select",
    "もう一度": "Retry",
    "治した {0}": "Healed {0}",
    "倒した {0}": "Defeated {0}",
@@ -1545,17 +1591,14 @@ const DATA = {
    "頼りになるな": "You're a big help.",
    "でしょ？ 分け前、増やしてくれてもいいよ": "Right? You're welcome to raise my share.",
    "山賊のねぐらのそばの山道を抜ける": "Get through the mountain path by the bandits' den",
-   "ノエル様！ 黒鉄の兵が礼拝堂を囲んでいます！": "Sister Noel! Black Iron soldiers have surrounded the chapel!",
    "けが人を運び出す時間を作ります。皆さん、お力を": "I'll buy time to carry out the wounded. Everyone, please lend me your strength.",
    "タダで？": "For free?",
    "ええ、タダで": "Yes, for free.",
-   "西の道からも兵が！": "Soldiers on the west road too!",
    "慌てずに。私たちの後ろへ": "Stay calm. Get behind us.",
    "ノエル様、どうかご無事で": "Sister Noel, please stay safe.",
    "皆さんも。……私は、この方たちの無茶を見守りに行きます": "You too. ...I'm going to watch over these reckless people.",
    "無茶って……まあ、否定はできないけど": "Reckless... well, I can't deny it.",
    "次は国境の丘だ": "Next, the border hills.",
-   "礼拝堂を囲む黒鉄兵を追い払う": "Drive off the Black Iron soldiers surrounding the chapel",
    "バルド様！ 関は黒鉄の手に落ちました": "Sir Bald! The gate has fallen to Black Iron.",
    "がっはっは！ なら取り返すまでよ。若いの、手を貸せ": "Gahahaha! Then we take it back. Youngster, lend me a hand.",
    "最初からそのつもりだよ": "That was the plan from the start.",
@@ -1633,17 +1676,64 @@ const DATA = {
    "盾の壁だな。正面からぶつかれば、こちらが持たん": "A wall of shields. If we hit them head-on, we won't last.",
    "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！": "U-um! If they're bunched up, my magic can burn them all at once! Shields can't stop it!",
    "谷に固まった鎧の兵を倒す": "Defeat the armored soldiers massed in the valley",
-   "◀ ステージ選択": "◀ Stages",
-   "ステージ選択に戻りますか？": "Return to stage select?",
    "このステージの経験値は入りません": "You won't get EXP from this stage",
    "はい": "Yes",
    "いいえ": "No",
    "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
    "クリック / [Enter] でスタート": "Click / [Enter] to start",
    "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず": "The armored soldiers won't leave their post. Hit them from afar before they notice us.",
-   "[←][→] で進む・戻る ・ [Enter] で出撃 ・ [Esc] でタイトルへ": "[←][→] walk the road · [Enter] sortie · [Esc] title",
    "⚔ 出撃": "⚔ Sortie",
    "📺 開く": "📺 Unlock",
-   "📺 広告で開く": "📺 Unlock with ad"
+   "📺 広告で開く": "📺 Unlock with ad",
+   "鉄の剣": "Iron Sword",
+   "鋼の剣": "Steel Sword",
+   "騎士の槍": "Knight's Lance",
+   "重騎士の槍": "Heavy Lance",
+   "狩人の弓": "Hunter's Bow",
+   "長弓": "Longbow",
+   "樫の杖": "Oak Staff",
+   "賢者の杖": "Sage's Staff",
+   "鋭い短剣": "Keen Dagger",
+   "影の短剣": "Shadow Dagger",
+   "聖なる杖": "Holy Rod",
+   "革の鎧": "Leather Armor",
+   "鎖かたびら": "Chain Mail",
+   "鋼の鎧": "Steel Plate",
+   "魔導のローブ": "Mage Robe",
+   "狩人の外套": "Hunter's Cloak",
+   "疾風の靴": "Gale Boots",
+   "力の指輪": "Power Ring",
+   "守りのお守り": "Guard Charm",
+   "早業の腕輪": "Quick Band",
+   "鷹の目": "Hawk Eye",
+   "竜の護符": "Dragon Amulet",
+   "武器": "Weapon",
+   "防具": "Armor",
+   "装飾": "Accessory",
+   "体力": "HP",
+   "速さ": "Speed",
+   "攻撃の間隔": "Attack interval",
+   "射程": "Range",
+   "魔法の広さ": "Spell area",
+   "装備": "Equipment",
+   "🛡 装備": "🛡 Equip",
+   "― なし": "― None",
+   "はずす": "Unequip",
+   "{0}が装備中": "Used by {0}",
+   "付けられる物がまだない": "Nothing to equip yet",
+   "→ で装備を選ぶ": "→ to choose gear",
+   "[↑][↓] 選ぶ ・ [→][Enter] 決める ・ [←][Esc] もどる": "[↑][↓] select · [→][Enter] confirm · [←][Esc] back",
+   "[←][→] 進む・戻る ・ [Enter] 出撃 ・ [Space] 装備 ・ [Esc] タイトル": "[←][→] walk · [Enter] sortie · [Space] equip · [Esc] title",
+   "手に入れた": "Obtained",
+   "{0}を見つけた！": "Found {0}!",
+   "マップステージ": "Map",
+   "マップステージへ": "To the map",
+   "◀ マップステージ": "◀ Map",
+   "マップステージに戻りますか？": "Return to the map?",
+   "ノエル様！ 礼拝堂への道の両側の森に、黒鉄の兵が潜んでいます！": "Sister Noel! Black Iron soldiers are hiding in the woods on both sides of the road to the chapel!",
+   "礼拝堂への道に潜む黒鉄の兵を追い払う": "Drive off the Black Iron soldiers lurking along the road to the chapel",
+   "左右の森から兵が！": "Soldiers from the woods on both sides!",
+   "道の真ん中で迎えましょう。礼拝堂には近づけさせません": "Let's meet them in the middle of the road. They won't get near the chapel.",
+   "後ろの森からも兵が！": "More soldiers from the woods behind us!"
   },
 };

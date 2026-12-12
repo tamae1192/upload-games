@@ -20,10 +20,10 @@ function resultButtons() {
   if (game.result === "clear") {
     const list = [];
     if (i + 1 < STAGES.length) list.push(["次のステージへ", () => startStage(i + 1)]);
-    list.push(["ステージ選択へ", goSelect]);
+    list.push(["マップステージへ", goSelect]);
     return list;
   }
-  const list = [["もう一度", () => startStage(i)], ["ステージ選択へ", goSelect]];
+  const list = [["もう一度", () => startStage(i)], ["マップステージへ", goSelect]];
   if (!game.revived) list.unshift([platform.busy ? "…" : "📺 広告を見て全員復活", reviveByAd]);   // 1 ステージに 1 回（docs/detail/ads.md）
   return list;
 }
@@ -134,6 +134,19 @@ function drawReport(ctx) {
   });
 }
 
+// 手に入れた物（宝箱の中身と、初めてのクリアの報酬）を左上に並べる（右上の角は全画面のボタン）
+function drawGotItems(ctx) {
+  const got = game.gotItems || [];
+  if (!got.length) return;
+  const x = 10;
+  text(ctx, "手に入れた", x, 12, { size: 7, bold: true, color: "2", outline: 2 });
+  got.slice(0, 3).forEach((id, j) => {
+    const y = 22 + j * 10;
+    drawSprite(ctx, ITEMS[id].icon, x, y - 8);
+    text(ctx, ITEMS[id].name, x + 11, y, { size: 7, bold: true, outline: 2 });
+  });
+}
+
 const resultScene = {
   update(dt, realDt) {
     updateCamera(realDt, () => true);
@@ -154,6 +167,7 @@ const resultScene = {
     if (hasReport()) {
       text(ctx, "ステージクリア", CONFIG.WIDTH / 2, 24, { size: 16, bold: true, align: "center", outline: 4, color: "2" });
       text(ctx, game.stage.name, CONFIG.WIDTH / 2, 36, { size: 8, align: "center", outline: 2 });
+      drawGotItems(ctx);
       drawReport(ctx);
     } else {
       text(ctx, clear ? "ステージクリア" : "ゲームオーバー", CONFIG.WIDTH / 2, 100, { size: 22, bold: true, align: "center", outline: 4, color: clear ? "2" : "3" });

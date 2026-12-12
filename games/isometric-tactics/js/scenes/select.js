@@ -6,7 +6,7 @@
 // 使うもの: CONFIG・STAGES・scene と menuCursor（state.js）・input・juice・stageUnlocked と stageReached と stageNeedsAd と adGroup と save と writeSave（core/save.js）
 //           ・platform（core/platform.js）・drawPanel と drawButton と drawFace（ui/widgets.js）・ROSTER・startStage（stages/stage.js）
 //           ・inRect と text と keyText と col と dist（core/util.js）・LANGS と lang と setLang（core/lang.js）・drawSprite と unitSheet と drawUnitFrame と assetUrl（sprites.js）
-//           ・POSE と WALK_CYCLE（units/unit_view.js）
+//           ・POSE と WALK_CYCLE（units/unit_view.js）・goEquip（scenes/equip.js）
 
 // 歩く人の位置: mapAt は道の上の位置（面の番号。3.4 は 4 面と 5 面のあいだの 4 割）。menuCursor が目指す面
 let mapAt = 0, mapWalkT = 0, mapFlip = false, mapBack = false;
@@ -70,6 +70,7 @@ function sortieRect() { const b = infoBox(); return { x: b.x + b.w - 66, y: b.y 
 
 // 左上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
 function langButtonRect() { return { x: 8, y: 8, w: 66, h: 16 }; }   // 左上（右上は城の面と全画面のボタン）
+function equipButtonRect() { return { x: 80, y: 8, w: 56, h: 16 }; }   // 「装備」のボタン（Language の右。scenes/equip.js を開く）
 function langRect(j) { return { x: CONFIG.WIDTH / 2 - 60, y: 112 + j * 24, w: 120, h: 19 }; }
 // 窓（言葉・広告）は menuCursor をボタンの選びに使うので、開く前の面を mapKeep に取っておき、閉じたら戻す
 let langOpen = false, mapKeep = 0;
@@ -196,7 +197,7 @@ function drawInfo(ctx) {
     drawButton(ctx, r, ad ? "📺 開く" : "⚔ 出撃", { size: 8, on });
     ctx.globalAlpha = 1;
   }
-  keyText(ctx, "[←][→] で進む・戻る ・ [Enter] で出撃 ・ [Esc] でタイトルへ", b.x + 6, b.y + b.h - 6, { size: 6, color: "d" });
+  keyText(ctx, "[←][→] 進む・戻る ・ [Enter] 出撃 ・ [Space] 装備 ・ [Esc] タイトル", b.x + 6, b.y + b.h - 6, { size: 6, color: "d" });
 }
 
 const selectScene = {
@@ -219,7 +220,8 @@ const selectScene = {
     if (input.justPressed("right") || input.justPressed("up")) walkTo(menuCursor + 1);
     if (input.justPressed("left") || input.justPressed("down")) walkTo(menuCursor - 1);
     if (input.justPressed("action")) { if (mapArrived()) pickStage(menuCursor); else mapAt = menuCursor; }   // 歩いている途中なら、すぐ着く
-    if (input.justPressed("menu") || input.justPressed("cancel")) scene = "title";
+    if (input.justPressed("menu")) { goEquip(); return; }
+    if (input.justPressed("cancel")) scene = "title";
     walkRoute(dt);
   },
   draw(ctx) {
@@ -231,6 +233,8 @@ const selectScene = {
     drawSprite(ctx, "icon_lang", lr.x + 4, lr.y + 4);
     ctx.fillStyle = col("1"); ctx.font = "bold 7px sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
     ctx.fillText("Language", lr.x + 15, lr.y + lr.h / 2 + 0.5); ctx.textBaseline = "alphabetic";
+    const er = equipButtonRect();
+    drawButton(ctx, er, "🛡 装備", { size: 7, on: !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, er) });
     if (langOpen) drawLangWindow(ctx);
     if (adWin) drawAdWindow(ctx);
   },
@@ -242,6 +246,7 @@ const selectScene = {
       return;
     }
     if (inRect(x, y, langButtonRect())) { openLang(); return; }
+    if (inRect(x, y, equipButtonRect())) { goEquip(); return; }
     if (inRect(x, y, sortieRect())) { if (mapArrived()) pickStage(menuCursor); return; }
     const i = nodeAt(x, y);
     if (i < 0) return;
