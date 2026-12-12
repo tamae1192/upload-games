@@ -121,6 +121,7 @@ const CONFIG = {
   ITEM_CELL: 32,                 // items.png の 1 コマ（ドット。tools/cut_items.py の CELL と同じ）。UNIT_ART_DOT 倍で描く
   CHEST_OPEN_R: 1.6,             // 味方（ゲストも）がこの距離（マス）まで来ると宝箱が開く
   CHEST_FLOAT_SEC: 1.6,          // 開けた宝箱から、中の物の絵と名前が浮かんで消えるまでの秒数
+  CHEST_REVEAL_R: 3,             // 隠れた宝箱（hidden）が、味方がこのマスの数まで近づくと見えるようになる
   CHEST_SCALE: 0.8,              // 戦場の宝箱の大きさ（items.png のコマに掛ける。1 で装備の絵と同じ倍率）
   ASSET_VERSION: 4,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
   // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え

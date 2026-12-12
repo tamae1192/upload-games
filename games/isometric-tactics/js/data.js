@@ -206,7 +206,7 @@ const DATA = {
     },
     {
       "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03", "mapPos": [135, 196],
-      "reward": "gale_boots", "chests": [[38, 88, "leather"]],
+      "reward": "gale_boots", "chests": [[38, 88, "leather"], [17, 57, "hawk_eye", { "hidden": true }]],
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -337,7 +337,7 @@ const DATA = {
     },
     {
       "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06", "mapPos": [112, 98],
-      "reward": "quick_band", "chests": [[18, 71, "oak_staff"]],
+      "reward": "quick_band", "chests": [[18, 71, "oak_staff"], [74, 90, "quick_band", { "hidden": true }]],
       "map": {
         "w": 112, "h": 112, "seed": 19, "trees": 260, "rocks": 30,
         "hills": [{ "x": 80, "y": 36, "r": 16, "h": 3 }],
@@ -481,7 +481,7 @@ const DATA = {
     },
     {
       "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu", "mapPos": [272, 198],
-      "reward": "keen_dagger", "chests": [[55, 139, "gale_boots"]],
+      "reward": "keen_dagger", "chests": [[55, 139, "gale_boots"], [7, 48, "long_bow"]],
       "map": {
         "w": 156, "h": 156, "seed": 37, "trees": 304, "rocks": 101,
         "hills": [{ "x": 120, "y": 39, "r": 26, "h": 3 }, { "x": 39, "y": 52, "r": 21, "h": 2 }],
@@ -507,7 +507,11 @@ const DATA = {
         ["archer", "enemy", 125, 44],
         ["darkmage", "enemy", 112, 34],
         ["assassin", "enemy", 143, 120],
-        ["darkmage", "enemy", 117, 47]
+        ["darkmage", "enemy", 117, 47],
+        ["soldier", "enemy", 9, 48, { "tag": "hoard", "sight": 7 }],
+        ["archer", "enemy", 5, 48, { "tag": "hoard", "sight": 7 }],
+        ["guard", "enemy", 7, 50, { "tag": "hoard", "sight": 7 }],
+        ["soldier", "enemy", 7, 46, { "tag": "hoard", "sight": 7 }]
       ],
       "intro": [
         { "who": "mina", "text": "この山道、山賊のねぐらのすぐそばね" },
@@ -660,7 +664,7 @@ const DATA = {
     },
     {
       "name": "森の礼拝堂", "text": "礼拝堂への道に潜む黒鉄の兵を追い払う", "music": "stage12", "mapPos": [207, 52],
-      "reward": "power_ring", "chests": [[82, 98, "quick_band"]],
+      "reward": "power_ring", "chests": [[82, 98, "quick_band"], [51, 101, "power_ring", { "hidden": true }]],
       "map": {
         "w": 128, "h": 128, "seed": 43, "trees": 300, "rocks": 40,
         "plateaus": [{ "x0": 56, "y0": 32, "x1": 72, "y1": 48, "h": 0, "mat": "floor" }],
@@ -788,7 +792,7 @@ const DATA = {
     },
     {
       "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14", "mapPos": [342, 94],
-      "reward": "heavy_lance", "chests": [[29, 78, "chain_mail"]],
+      "reward": "heavy_lance", "chests": [[29, 78, "chain_mail"], [7, 90, "steel_plate"]],
       "map": {
         "w": 160, "h": 160, "seed": 61, "trees": 180, "rocks": 50,
         "hills": [{ "x": 40, "y": 60, "r": 22, "h": 3 }, { "x": 126, "y": 112, "r": 22, "h": 3 }],
@@ -825,7 +829,11 @@ const DATA = {
         ["archer", "enemy", 92, 40],
         ["darkmage", "enemy", 85, 48],
         ["recruit", "enemy", 72, 104],
-        ["recruit", "enemy", 98, 104]
+        ["recruit", "enemy", 98, 104],
+        ["guard", "enemy", 9, 90, { "tag": "hoard", "sight": 7 }],
+        ["soldier", "enemy", 5, 90, { "tag": "hoard", "sight": 7 }],
+        ["archer", "enemy", 7, 92, { "tag": "hoard", "sight": 7 }],
+        ["recruit", "enemy", 7, 88, { "tag": "hoard", "sight": 7 }]
       ],
       "intro": [
         { "who": "patrol", "text": "バルド様！ 関は黒鉄の手に落ちました", "name": "見回りの騎士" },
@@ -847,7 +855,7 @@ const DATA = {
     },
     {
       "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15", "mapPos": [322, 62],
-      "reward": "shadow_dagger", "chests": [[98, 142, "hawk_eye"]],
+      "reward": "shadow_dagger", "chests": [[98, 142, "hawk_eye"], [66, 140, "gale_boots", { "hidden": true }]],
       "map": {
         "w": 176, "h": 176, "seed": 53, "trees": 220, "rocks": 60,
         "hills": [{ "x": 40, "y": 50, "r": 22, "h": 3 }, { "x": 140, "y": 130, "r": 24, "h": 3 }, { "x": 120, "y": 40, "r": 20, "h": 4 }],
@@ -918,7 +926,7 @@ const DATA = {
     },
     {
       "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16", "mapPos": [394, 100],
-      "reward": "dragon_amulet", "chests": [[45, 142, "guard_charm"]],
+      "reward": "dragon_amulet", "chests": [[45, 142, "guard_charm"], [7, 106, "heavy_lance"]],
       "map": {
         "w": 229, "h": 229, "seed": 67, "trees": 338, "rocks": 101,
         "hills": [{ "x": 78, "y": 52, "r": 31, "h": 3 }, { "x": 174, "y": 169, "r": 29, "h": 2 }],
@@ -956,7 +964,12 @@ const DATA = {
         ["darkmage", "enemy", 159, 39],
         ["soldier", "enemy", 153, 39],
         ["soldier", "enemy", 164, 39],
-        ["assassin", "enemy", 195, 130]
+        ["assassin", "enemy", 195, 130],
+        ["soldier", "enemy", 9, 106, { "tag": "hoard", "sight": 7 }],
+        ["crossbow", "enemy", 5, 106, { "tag": "hoard", "sight": 7 }],
+        ["guard", "enemy", 7, 108, { "tag": "hoard", "sight": 7 }],
+        ["soldier", "enemy", 7, 104, { "tag": "hoard", "sight": 7 }],
+        ["archer", "enemy", 9, 108, { "tag": "hoard", "sight": 7 }]
       ],
       "intro": [
         { "who": "luu", "text": "荷車がいっぱい。……あれ、全部食べ物だ" },
@@ -1038,7 +1051,7 @@ const DATA = {
     },
     {
       "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18", "mapPos": [346, 30],
-      "reward": "long_bow", "chests": [[44, 143, "sage_staff"], [121, 143, "shadow_dagger"]],
+      "reward": "long_bow", "chests": [[44, 143, "sage_staff"], [121, 143, "shadow_dagger"], [140, 216, "dragon_amulet"]],
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1089,7 +1102,12 @@ const DATA = {
         ["soldier", "enemy", 158, 74],
         ["assassin", "enemy", 216, 40],
         ["assassin", "enemy", 212, 46],
-        ["varg", "enemy", 162, 58, { "tag": "boss", "hold": true }]
+        ["varg", "enemy", 162, 58, { "tag": "boss", "hold": true }],
+        ["wolf", "enemy", 142, 216, { "tag": "hoard", "sight": 7 }],
+        ["soldier", "enemy", 138, 216, { "tag": "hoard", "sight": 7 }],
+        ["guard", "enemy", 140, 218, { "tag": "hoard", "sight": 7 }],
+        ["darkmage", "enemy", 140, 214, { "tag": "hoard", "sight": 7 }],
+        ["wolf", "enemy", 142, 218, { "tag": "hoard", "sight": 7 }]
       ],
       "intro": [
         { "who": "bald", "text": "あれが灰色の砦だ。壁の上には弩兵がおる" },
