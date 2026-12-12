@@ -1641,6 +1641,8 @@ const DATA = {
    "いいえ": "No",
    "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
    "クリック / [Enter] でスタート": "Click / [Enter] to start",
-   "クリック / [↑↓←→] と [Enter] で選ぶ ・ [Esc] でタイトルへ": "Click / [↑↓←→] + [Enter] to choose · [Esc] for title"
+   "クリック / [↑↓←→] と [Enter] で選ぶ（[←][→] で端からページを変える） ・ [Esc] でタイトルへ": "Click / [↑↓←→] + [Enter] to choose ([←][→] at the edge to turn the page) · [Esc] for title",
+   "◀ {0}〜{1} 面": "◀ Stages {0}–{1}",
+   "{0}〜{1} 面 ▶": "Stages {0}–{1} ▶"
   },
 };

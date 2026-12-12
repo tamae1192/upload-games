@@ -9,11 +9,24 @@ function goSelect() {
   menuCursor = Math.min(save.cleared, STAGES.length - 1);
   juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
 }
-// 2 列に並べる（左の列が 1〜5、右の列が 6〜10）
-const SELECT_ROWS = 10;   // 2 列 × 10 行（全 20 面）
+// 1 ページに 10 面（2 列 × 5 行。左の列が 1〜5、右の列が 6〜10）。ページは選んでいる面（menuCursor）で決まる
+const SELECT_ROWS = 5, SELECT_PAGE = SELECT_ROWS * 2;
+function selectPage() { return Math.floor(menuCursor / SELECT_PAGE); }
+function pageCount() { return Math.ceil(STAGES.length / SELECT_PAGE); }
+function pageStages() { const p0 = selectPage() * SELECT_PAGE; return STAGES.map((st, i) => i).slice(p0, p0 + SELECT_PAGE); }
 function stageRect(i) {
-  const c = Math.floor(i / SELECT_ROWS), r = i % SELECT_ROWS;
-  return { x: CONFIG.WIDTH / 2 - 222 + c * 226, y: 38 + r * 21, w: 218, h: 19 };
+  const k = i % SELECT_PAGE, c = Math.floor(k / SELECT_ROWS), r = k % SELECT_ROWS;
+  return { x: CONFIG.WIDTH / 2 - 222 + c * 226, y: 38 + r * 36, w: 218, h: 32 };
+}
+// ページを切り替えるボタン（0: 前・1: 次）。前・次のページが無ければ出さない
+function pageRect(j) { return { x: CONFIG.WIDTH / 2 + (j ? 40 : -116), y: 220, w: 76, h: 16 }; }
+function pageLabel(j) { const p = selectPage() + (j ? 1 : -1), a = p * SELECT_PAGE + 1, b = Math.min(STAGES.length, a + SELECT_PAGE - 1); return j ? L("{0}〜{1} 面 ▶", a, b) : L("◀ {0}〜{1} 面", a, b); }
+function hasPage(j) { const p = selectPage() + (j ? 1 : -1); return p >= 0 && p < pageCount(); }
+// ページを変える（同じ列・行の面を選んだままにする）
+function turnPage(j) {
+  if (!hasPage(j)) return;
+  menuCursor = Math.min(STAGES.length - 1, menuCursor + (j ? 1 : -1) * SELECT_PAGE);
+  juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
 }
 // 上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
 function langButtonRect() { return { x: CONFIG.WIDTH - 88, y: 8, w: 66, h: 16 }; }
@@ -97,10 +110,13 @@ const selectScene = {
       if (input.justPressed("menu") || input.justPressed("cancel")) closeLang();
       return;
     }
-    const n = STAGES.length;
-    if (input.justPressed("up")) menuCursor = (menuCursor + n - 1) % n;
-    if (input.justPressed("down")) menuCursor = (menuCursor + 1) % n;
-    if (input.justPressed("left") || input.justPressed("right")) menuCursor = (menuCursor + SELECT_ROWS) % n;
+    // ↑↓: ページの中で上下（端で回る）。←→: 列を移る。左の列で ← なら前のページ、右の列で → なら次のページ
+    const p0 = selectPage() * SELECT_PAGE, n = Math.min(SELECT_PAGE, STAGES.length - p0), k = menuCursor - p0;
+    if (input.justPressed("up")) menuCursor = p0 + (k + n - 1) % n;
+    if (input.justPressed("down")) menuCursor = p0 + (k + 1) % n;
+    const col2 = k >= SELECT_ROWS;
+    if (input.justPressed("left")) { if (col2) menuCursor -= SELECT_ROWS; else if (hasPage(0)) { turnPage(0); menuCursor += SELECT_ROWS; } }
+    if (input.justPressed("right")) { if (!col2 && k + SELECT_ROWS < n) menuCursor += SELECT_ROWS; else if (col2 && hasPage(1)) { turnPage(1); menuCursor = Math.min(STAGES.length - 1, menuCursor - SELECT_ROWS); } }
     if (input.justPressed("action")) pickStage(menuCursor);
     if (input.justPressed("menu") || input.justPressed("cancel")) scene = "title";
   },
@@ -108,24 +124,32 @@ const selectScene = {
     drawBattleBase(ctx, false);
     ctx.fillStyle = "rgba(10,10,20,0.6)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
     text(ctx, "ステージ選択", CONFIG.WIDTH / 2, 26, { size: 12, bold: true, align: "center", color: "2", outline: 3 });
-    STAGES.forEach((st, i) => {
-      const r = stageRect(i), open = stageUnlocked(i);
+    for (const i of pageStages()) {
+      const st = STAGES[i], r = stageRect(i), open = stageUnlocked(i);
       const hover = !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
       const ad = stageReached(i) && stageNeedsAd(i), g = ad ? adGroup(i) : null;
       if (hover) menuCursor = i;
       drawPanel(ctx, r, menuCursor === i, open ? "9" : "f");
-      // 1 行: 番号と名前・右に（仲間が加わるなら顔と名前・クリア済み・広告）。中身のひとことは選んでいる行だけ下に出す
-      const fx = 22;
-      if (st.join && open) drawFace(ctx, st.join, r.x + 4, r.y + 2, 15);
-      text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, r.x + fx, r.y + 13, { size: 8, bold: true, color: open ? "1" : "e" });
+      // 上の行: 番号と名前・右に（仲間が加わるなら顔と名前・クリア済み・広告）。下の行: 中身のひとこと（開いている面だけ）
+      const fx = 32;
+      if (st.join && open) drawFace(ctx, st.join, r.x + 4, r.y + 3, 26);
+      text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, r.x + fx, r.y + 13, { size: 9, bold: true, color: open ? "1" : "e", maxWidth: 112 });
       const right = ad ? (g.first === g.last ? L("📺 広告で {0} 面を開く", g.first + 1) : L("📺 広告で {0}〜{1} 面を開く", g.first + 1, g.last + 1))
         : i < save.cleared ? "クリア済み" : st.join && open ? (ROSTER[st.join].hero ? "" : "＋") + L(ROSTER[st.join].name) : "";
       if (right) text(ctx, right, r.x + r.w - 5, r.y + 12, { size: 6, align: "right", color: ad ? "3" : i < save.cleared ? "5" : "c" });
-    });
-    // 選んでいる面のひとこと（開いていれば中身、開いていなければ開き方）
+      if (open) text(ctx, st.text, r.x + fx, r.y + 25, { size: 6, color: "d", maxWidth: r.w - fx - 6 });
+    }
+    // ページの切り替え（前・次のボタンと、真ん中に「1 / 2」）
+    for (const j of [0, 1]) {
+      if (!hasPage(j)) continue;
+      const r = pageRect(j), on = !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
+      drawButton(ctx, r, pageLabel(j), { size: 7, on });
+    }
+    text(ctx, `${selectPage() + 1} / ${pageCount()}`, CONFIG.WIDTH / 2, 231, { size: 8, bold: true, align: "center", color: "2", outline: 2 });
+    // 選んでいる面が開いていなければ、開き方
     const cur = STAGES[menuCursor];
-    if (cur && !adWin && !langOpen) text(ctx, stageUnlocked(menuCursor) ? cur.text : stageReached(menuCursor) ? "広告を見ると開く" : "前のステージをクリアすると開く", CONFIG.WIDTH / 2, 251, { size: 7, align: "center", color: "2", outline: 2 });
-    keyText(ctx, "クリック / [↑↓←→] と [Enter] で選ぶ ・ [Esc] でタイトルへ", CONFIG.WIDTH / 2, 264, { size: 6, align: "center", color: "d", outline: 2 });
+    if (cur && !adWin && !langOpen && !stageUnlocked(menuCursor)) text(ctx, stageReached(menuCursor) ? "広告を見ると開く" : "前のステージをクリアすると開く", CONFIG.WIDTH / 2, 251, { size: 7, align: "center", color: "2", outline: 2 });
+    keyText(ctx, "クリック / [↑↓←→] と [Enter] で選ぶ（[←][→] で端からページを変える） ・ [Esc] でタイトルへ", CONFIG.WIDTH / 2, 264, { size: 6, align: "center", color: "d", outline: 2 });
     // 右上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
     const lr = langButtonRect();
     drawPanel(ctx, lr, input.mouse.inside && inRect(input.mouse.x, input.mouse.y, lr), "f");
@@ -143,6 +167,7 @@ const selectScene = {
       return;
     }
     if (inRect(x, y, langButtonRect())) { openLang(); return; }
-    STAGES.forEach((st, i) => { if (inRect(x, y, stageRect(i))) pickStage(i); });
+    for (const j of [0, 1]) if (hasPage(j) && inRect(x, y, pageRect(j))) { turnPage(j); return; }
+    for (const i of pageStages()) if (inRect(x, y, stageRect(i))) pickStage(i);
   },
 };

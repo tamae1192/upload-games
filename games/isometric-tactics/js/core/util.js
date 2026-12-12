@@ -34,10 +34,10 @@ function text(ctx, str, x, y, o = {}) {
   ctx.textBaseline = o.baseline || "alphabetic";
   if (o.outline) {
     ctx.lineWidth = o.outline; ctx.lineJoin = "round"; ctx.strokeStyle = col("0");
-    ctx.strokeText(str, x, y);
+    ctx.strokeText(str, x, y, o.maxWidth);
   }
   ctx.fillStyle = col(o.color || "1");
-  ctx.fillText(str, x, y);
+  ctx.fillText(str, x, y, o.maxWidth);   // maxWidth: 長い文は横に縮めて収める（無ければそのまま）
 }
 
 // 押すキーを枠で囲んで出す文字。str の中の [Esc] のような角かっこの所を、キーの形（明るい縁・上が明るい地・下に厚み）で描く
