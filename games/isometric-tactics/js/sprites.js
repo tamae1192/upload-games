@@ -975,4 +975,20 @@ function drawProp(ctx, img, kind, tx, ty, x, y) {
   ctx.restore();
 }
 
+// 宝箱と装備の絵（Gemini で描き、tools/cut_items.py で切った html5/assets/items.png。横 6 × 縦 4 コマ）。Godot では assets/items.png
+// 読めるまでは null（SPRITES の chest・item_* で描く）
+let itemImg = null, itemOk = false;
+function itemSheet() {
+  if (!itemImg) { itemImg = new Image(); itemImg.onload = () => { itemOk = true; }; itemImg.src = assetUrl("assets/items.png"); }
+  return itemOk ? itemImg : null;
+}
+// items.png のコマ frame を、真ん中を (cx, cy) にして描く。読めていなければ SPRITES の fallback を描く
+function drawItemArt(ctx, frame, fallback, cx, cy) {
+  const img = itemSheet(), C = CONFIG.ITEM_CELL, s = CONFIG.UNIT_ART_DOT;
+  if (!img) { const z = spriteSize(fallback); drawSprite(ctx, fallback, Math.round(cx - z.w / 2), Math.round(cy - z.h / 2)); return; }
+  ctx.drawImage(img, (frame % 6) * C, Math.floor(frame / 6) * C, C, C, cx - C * s / 2, cy - C * s / 2, C * s, C * s);
+}
+// 装備 id の絵を、真ん中を (cx, cy) にして描く
+function drawItem(ctx, id, cx, cy) { drawItemArt(ctx, ITEMS[id].art, ITEMS[id].icon, cx, cy); }
+
 function spriteSize(name) { return { w: SPRITES[name][0].length, h: SPRITES[name].length }; }

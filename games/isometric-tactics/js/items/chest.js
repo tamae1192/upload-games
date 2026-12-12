@@ -32,16 +32,16 @@ function updateChests(dt) {
 }
 // 宝箱を 1 つ描く（px, py は足もと）。閉じている間はときどき光り、開けたら中の物の絵と名前が浮かんで消える
 function drawChest(ctx, c, px, py) {
-  drawSprite(ctx, c.open ? "chest_open" : "chest", Math.round(px - 6), Math.round(py - 9));
+  drawItemArt(ctx, c.open ? 1 : 0, c.open ? "chest_open" : "chest", px, py - 6);
   if (!c.open) {
     const t = (performance.now() / 1000 + c.x * 0.37) % CONFIG.CHEST_SHINE_SEC;
-    if (t < 0.3) { ctx.globalAlpha = 1 - t / 0.3; ctx.fillStyle = "#fff"; ctx.fillRect(px + 3, py - 8, 1, 3); ctx.fillRect(px + 2, py - 7, 3, 1); ctx.globalAlpha = 1; }
+    if (t < 0.3) { ctx.globalAlpha = 1 - t / 0.3; ctx.fillStyle = "#fff"; ctx.fillRect(px + 4, py - 13, 1, 3); ctx.fillRect(px + 3, py - 12, 3, 1); ctx.globalAlpha = 1; }
     return;
   }
   if (c.openT > CONFIG.CHEST_FLOAT_SEC) return;
   const k = c.openT / CONFIG.CHEST_FLOAT_SEC, y = py - 14 - k * 14;
   ctx.globalAlpha = Math.min(1, (1 - k) * 2);
-  drawSprite(ctx, ITEMS[c.item].icon, Math.round(px - 4), Math.round(y - 8));
-  text(ctx, L("{0}を見つけた！", L(ITEMS[c.item].name)), px, y - 11, { size: 7, bold: true, align: "center", outline: 2, color: "2" });
+  drawItem(ctx, c.item, px, y - 4);
+  text(ctx, L("{0}を見つけた！", L(ITEMS[c.item].name)), px, y - 13, { size: 7, bold: true, align: "center", outline: 2, color: "2" });
   ctx.globalAlpha = 1;
 }

@@ -118,6 +118,7 @@ const CONFIG = {
   MAP_WALK_RUSH: 0.6,            // 目指す面が 2 つ以上先なら、1 つ先につきこの割合だけ速く歩く
   MAP_DOT_GAP: 6,                // 世界地図の道の点と点のあいだ（px）
   MAP_NODE_R: 6,                 // 世界地図の面の印（丸）の半径
+  ITEM_CELL: 32,                 // items.png の 1 コマ（ドット。tools/cut_items.py の CELL と同じ）。UNIT_ART_DOT 倍で描く
   CHEST_OPEN_R: 1.6,             // 味方（ゲストも）がこの距離（マス）まで来ると宝箱が開く
   CHEST_FLOAT_SEC: 1.6,          // 開けた宝箱から、中の物の絵と名前が浮かんで消えるまでの秒数
   CHEST_SHINE_SEC: 1.8,          // 閉じた宝箱がきらっと光る間隔（秒）

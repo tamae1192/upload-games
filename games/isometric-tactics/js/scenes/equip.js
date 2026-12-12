@@ -56,8 +56,8 @@ function previewEquip() {
 
 function drawItemLine(ctx, id, x, y, color = "1") {
   if (!id) { text(ctx, "― なし", x, y + 4, { size: 8, color: "e" }); return; }
-  drawSprite(ctx, ITEMS[id].icon, x, y - 4);
-  text(ctx, ITEMS[id].name, x + 12, y + 4, { size: 8, bold: true, color });
+  drawItem(ctx, id, x + 5, y + 1);
+  text(ctx, ITEMS[id].name, x + 14, y + 4, { size: 8, bold: true, color });
 }
 
 const equipScene = {

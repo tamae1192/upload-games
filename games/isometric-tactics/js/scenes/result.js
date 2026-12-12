@@ -141,9 +141,9 @@ function drawGotItems(ctx) {
   const x = 10;
   text(ctx, "手に入れた", x, 12, { size: 7, bold: true, color: "2", outline: 2 });
   got.slice(0, 3).forEach((id, j) => {
-    const y = 22 + j * 10;
-    drawSprite(ctx, ITEMS[id].icon, x, y - 8);
-    text(ctx, ITEMS[id].name, x + 11, y, { size: 7, bold: true, outline: 2 });
+    const y = 25 + j * 13;
+    drawItem(ctx, id, x + 6, y - 3);
+    text(ctx, ITEMS[id].name, x + 14, y, { size: 7, bold: true, outline: 2 });
   });
 }
 
