@@ -31,7 +31,7 @@ function resultButtons() {
 function reviveByAd() {
   if (platform.busy) return;
   platform.rewarded(ok => {
-    if (!ok) { game.reviveMsg = "広告を出せませんでした。少し待ってもう一度"; juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 }); return; }
+    if (!ok) { game.reviveMsg = "広告を出せませんでした。少し待ってもう一度"; juice.play("ui_ng"); return; }
     game.revived = true; game.reviveMsg = "";
     for (const u of game.units) {
       if (u.team === "enemy") continue;
@@ -42,9 +42,7 @@ function reviveByAd() {
     game.result = null; game.resultT = 0; game.music = game.stage.music;
     scene = "battle"; menuCursor = 0;
     juice.flash("2");
-    juice.sfx({ type: "square", freq: 523, dur: 0.1, vol: 0.1 });
-    juice.sfx({ type: "square", freq: 784, dur: 0.1, vol: 0.1, delay: 0.1 });
-    juice.sfx({ type: "square", freq: 1047, dur: 0.3, vol: 0.1, delay: 0.2 });
+    juice.play("revive");
   });
 }
 function hasReport() { return game.result === "clear" && game.report && game.report.length > 0; }
@@ -73,9 +71,7 @@ function updateReport(dt) {
     const now = reportNow(row);
     if (now.lv > row.shownLv) {   // レベルが上がった瞬間
       row.shownLv = now.lv; row.lvT = 0;
-      juice.sfx({ type: "square", freq: 784, dur: 0.08, vol: 0.07 });
-      juice.sfx({ type: "square", freq: 988, dur: 0.08, vol: 0.07, delay: 0.08 });
-      juice.sfx({ type: "square", freq: 1319, dur: 0.2, vol: 0.07, delay: 0.16 });
+      juice.play("level_up");
     }
     if (row.lvT >= 0) row.lvT += dt;
   }

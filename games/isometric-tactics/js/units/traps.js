@@ -20,7 +20,7 @@ function placeTraps(list) {
     juice.burst(isoX(x, y), isoY(x, y, tileAt(game.map, x, y).h), "l", 10, 30);
     any = true;
   }
-  if (any) juice.sfx({ type: "noise", freq: 2400, dur: 0.12, vol: 0.06 });
+  if (any) juice.play("caltrops");
   return any;
 }
 

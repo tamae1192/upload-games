@@ -13,9 +13,9 @@ function goEquip() {
   grantStarters();
   scene = "equip";
   Object.assign(eq, { col: 0, who: 0, slot: 0, pick: 0 });
-  juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
+  juice.play("ui_open");
 }
-function leaveEquip() { scene = "select"; juice.sfx({ type: "square", freq: 440, dur: 0.05, vol: 0.06 }); }
+function leaveEquip() { scene = "select"; juice.play("ui_back"); }
 const eqRid = () => partyIds()[eq.who];
 // 今の枠に付けられる持ち物（先頭の null は「はずす」）
 function pickList() {
@@ -35,7 +35,7 @@ function eqCanApply() { return eq.col === 2 && (pickList()[eq.pick] || null) !==
 function choosePick(k) {
   const id = pickList()[k];
   setEquip(eqRid(), SLOTS[eq.slot], id === undefined ? null : id);
-  juice.sfx({ type: "square", freq: id ? 880 : 440, freqEnd: id ? 1320 : 330, dur: 0.1, vol: 0.07 });
+  juice.play(id ? "ui_ok" : "equip_off");
   eq.col = 1;
 }
 function eqMove(d) {
@@ -47,7 +47,7 @@ function eqForward() {
   if (eq.col === 0) { eq.col = 1; eq.slot = 0; }
   else if (eq.col === 1) { eq.col = 2; const cur = equipOf(eqRid())[SLOTS[eq.slot]]; eq.pick = Math.max(0, pickList().indexOf(cur || null)); }
   else { choosePick(eq.pick); return; }
-  juice.sfx({ type: "square", freq: 660, dur: 0.04, vol: 0.05 });
+  juice.play("ui_cursor");
 }
 function eqBack() { if (eq.col === 0) leaveEquip(); else eq.col--; }
 
@@ -130,7 +130,7 @@ const equipScene = {
   tap(x, y) {
     if (inRect(x, y, eqBackRect())) { leaveEquip(); return; }
     const n = partyIds().length;
-    const click = () => juice.sfx({ type: "square", freq: 660, dur: 0.04, vol: 0.05 });
+    const click = () => juice.play("ui_cursor");
     if (eqCanApply() && inRect(x, y, eqApplyRect())) { choosePick(eq.pick); return; }
     for (let i = 0; i < n; i++) if (inRect(x, y, whoRect(i))) { eq.who = i; eq.col = 0; click(); return; }   // 仲間を選ぶだけ
     for (let j = 0; j < SLOTS.length; j++) if (inRect(x, y, slotRect(j))) { eq.slot = j; eq.col = 1; eqForward(); return; }   // 枠を押すと持ち物の列を開く

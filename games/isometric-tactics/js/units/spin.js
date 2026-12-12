@@ -33,7 +33,7 @@ function doSpins(list) {
     if (hits) { juice.hitstop(CONFIG.SPIN_HITSTOP); juice.flash("1"); }
     any = true;
   }
-  if (any) juice.sfx({ type: "noise", freq: 900, freqEnd: 2600, dur: 0.22, vol: 0.09 });
+  if (any) juice.play("spin");
   return any;
 }
 

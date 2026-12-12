@@ -42,15 +42,15 @@ function attack(u, target) {
     const head = headPos(target), foot = { x: isoX(target.x, target.y), y: isoY(target.x, target.y) - unitHeightPx(target) - 6 };
     juice.popup(head.x, head.y, "+" + amount, "c", 8);
     juice.burst(foot.x, foot.y, "c", 10, 30);
-    juice.sfx({ type: "triangle", freq: 660, freqEnd: 1320, dur: 0.2, vol: 0.06, key: "heal" });
+    juice.play("heal");
   } else if (k.attack === "melee") {
     u.cd = u.cdMax;
     strike(u, target, { x: u.x, y: u.y });
-    juice.sfx({ type: "noise", freq: 800, dur: 0.06, vol: 0.08, key: "swing" });
+    juice.play("swing");
   } else if (k.attack === "shot") {
     u.cd = u.cdMax;
     game.shots.push({ from: u, target, x: u.x, y: u.y, h: tileH(u) + 1.2, sx: u.x, sy: u.y });
-    juice.sfx({ type: "triangle", freq: 900, freqEnd: 500, dur: 0.07, vol: 0.08, key: "bow" });
+    juice.play("bow");
   } else {
     // 詠唱を始める。狙うのは今相手がいるマス（詠唱の間に逃げられると外れる）
     startCast(u, Math.round(target.x), Math.round(target.y));
@@ -64,7 +64,7 @@ function startCast(u, x, y) {
   u.attackAnim = 0.15;
   u.swingT = CONFIG.ANIM_STRIKE_SEC + CONFIG.ANIM_FOLLOW_SEC;
   u.cast = { t: k.cast, max: k.cast, x, y };
-  juice.sfx({ type: "triangle", freq: 300, freqEnd: 700, dur: 0.3, vol: 0.06, key: "cast" });
+  juice.play("cast");
 }
 
 // 向きの関係: 相手から見て、こちらが正面・側面・背面のどこにいるか
@@ -119,14 +119,14 @@ function damage(target, amount, by, side = "front") {
   const color = target.team === "enemy" ? "1" : "3";
   juice.popup(head.x, head.y, String(amount), side === "back" ? "2" : color, side === "back" ? 10 : 8);
   juice.burst(foot.x, foot.y, target.team === "enemy" ? "3" : "4", side === "back" ? 14 : 8);
-  juice.sfx({ type: "square", freq: 220, freqEnd: 90, dur: 0.08, vol: 0.08, key: "hit" });
+  juice.play("hit");
   if (side === "back") { juice.hitstop(); juice.shake(); }
   if (target.hp <= 0) {
     target.hp = 0; target.dead = true; target.step = null; target.path = []; target.cast = null;
     juice.burst(foot.x, foot.y, "1", 18, 80);
     juice.shake(target.boss ? 6 : 3);
     juice.hitstop(target.boss ? 0.2 : 0.06);
-    juice.sfx({ type: "noise", freq: 400, dur: 0.25, vol: 0.12 });
+    juice.play("die");
     if (target.team !== "enemy") juice.flash("4");
     onUnitDied(target, by);
   }
@@ -147,10 +147,7 @@ function releaseMagic(u, cast) {
     const a = i / 6 * Math.PI * 2;
     juice.burst(px + Math.cos(a) * u.radius * CONFIG.TILE_W / 2, py + Math.sin(a) * u.radius * CONFIG.TILE_H / 2, c1, 4, 40);
   }
-  juice.sfx({ type: "square", freq: 1200, freqEnd: 2400, dur: 0.08, vol: 0.05 });
-  juice.sfx({ type: "noise", freq: 200, dur: 0.45, vol: 0.18, delay: 0.03 });
-  juice.sfx({ type: "square", freq: 500, freqEnd: 60, dur: 0.4, vol: 0.08, delay: 0.03 });
-  juice.sfx({ type: "triangle", freq: 90, freqEnd: 40, dur: 0.5, vol: 0.2, delay: 0.03 });
+  juice.play("magic_blast");
 }
 
 function updateShots(dt) {

@@ -1,7 +1,7 @@
 "use strict";
 
 // ===== 手触りの演出（ヒットストップ・揺れ・粒・浮く文字・画面の光・音）。Godot では autoload の Juice =====
-// 使うもの: CONFIG・platform（音を鳴らしてよいか）・PALETTE・col と text（core/util.js）・SPRITES と drawSprite（sprites.js。popupIcon）
+// 使うもの: CONFIG・platform（音を鳴らしてよいか）・DATA.sounds（data.js）・PALETTE・col と text（core/util.js）・SPRITES と drawSprite（sprites.js。popupIcon）
 // 粒と浮く文字の位置はマップの上の画面座標（カメラの変換の中で描く）
 const juice = {
   hitstopLeft: 0, shakePower: 0, particles: [], popups: [], flashLeft: 0, flashColor: "4",
@@ -27,6 +27,12 @@ const juice = {
   unlockAudio() {
     if (!this.audio) this.audio = new (window.AudioContext || window.webkitAudioContext)();
     platform.sound();   // 広告の間・ゲームサイトのミュートの間は止めたまま
+  },
+  // data/sounds.json の名前で鳴らす（効果音の中身はここに書かず、data/ にまとめる）。1 つの名前に音をいくつか並べられる（delay でずらす）
+  play(name) {
+    const notes = DATA.sounds[name];
+    if (!notes) { console.warn("data/sounds.json に無い音: " + name); return; }
+    for (const n of notes) this.sfx(n);
   },
   // ファミコン風の音: type は square / triangle / sawtooth / noise
   // key を付けると、同じ key の音は SFX_MIN_GAP 秒に 1 回までにする（大勢が同時に当てたときのうるささを防ぐ）

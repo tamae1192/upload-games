@@ -20,7 +20,7 @@ function goSelect() {
     mapAt = game.stageIndex;
     menuCursor = save.cleared > game.stageIndex ? Math.min(game.stageIndex + 1, STAGES.length - 1) : game.stageIndex;
   } else { mapAt = menuCursor = next; }
-  juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
+  juice.play("ui_open");
 }
 
 // 地図の絵（はじめて使うときに読む。読めるまでは null）
@@ -51,13 +51,13 @@ function walkRoute(dt) {
     if (need <= left) { left -= need; mapAt = goal; } else { mapAt += dir * left / len; left = 0; }
   }
   mapWalkT += dt;
-  if (mapArrived()) juice.sfx({ type: "square", freq: 990, dur: 0.04, vol: 0.05 });
+  if (mapArrived()) juice.play("map_arrive");
 }
 // 歩いて行ける面か（前の面をクリアしてあれば、広告で開く面にも立てる）
 const canWalkTo = i => i >= 0 && i < STAGES.length && stageReached(i);
 function walkTo(i) {
-  if (!canWalkTo(i)) { juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 }); return; }
-  if (i !== menuCursor) juice.sfx({ type: "square", freq: 660, dur: 0.04, vol: 0.05 });
+  if (!canWalkTo(i)) { juice.play("ui_ng"); return; }
+  if (i !== menuCursor) juice.play("ui_cursor");
   menuCursor = i;
 }
 function nodeAt(x, y) {
@@ -75,11 +75,11 @@ function equipButtonRect() { const r = sortieRect(); return { x: r.x - 58, y: r.
 function langRect(j) { return { x: CONFIG.WIDTH / 2 - 60, y: 112 + j * 24, w: 120, h: 19 }; }
 // 窓（言葉・広告）は menuCursor をボタンの選びに使うので、開く前の面を mapKeep に取っておき、閉じたら戻す
 let langOpen = false, mapKeep = 0;
-function openLang() { mapKeep = menuCursor; langOpen = true; menuCursor = LANGS.findIndex(([id]) => id === lang()); juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
+function openLang() { mapKeep = menuCursor; langOpen = true; menuCursor = LANGS.findIndex(([id]) => id === lang()); juice.play("ui_open"); }
 function closeLang() { langOpen = false; menuCursor = mapKeep; }
 function chooseLang(j) {
   setLang(LANGS[j][0]); langOpen = false; menuCursor = mapKeep;
-  juice.sfx({ type: "square", freq: 880, freqEnd: 1320, dur: 0.1, vol: 0.07 });
+  juice.play("ui_ok");
 }
 function drawLangWindow(ctx) {
   ctx.fillStyle = "rgba(0,0,0,0.5)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
@@ -99,17 +99,16 @@ function drawLangWindow(ctx) {
 // 広告でステージを開く窓（docs/detail/ads.md）。adWin: 開くまとまり { first, last } か null。adMsg: 結果の一言
 let adWin = null, adMsg = "";
 function adRect(j) { return { x: CONFIG.WIDTH / 2 - 70 + j * 74, y: 166, w: 66, h: 19 }; }
-function openAdWin(i) { mapKeep = menuCursor; adWin = adGroup(i); adMsg = ""; menuCursor = 0; juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
+function openAdWin(i) { mapKeep = menuCursor; adWin = adGroup(i); adMsg = ""; menuCursor = 0; juice.play("ui_open"); }
 function closeAdWin() { if (platform.busy) return; menuCursor = mapKeep; adWin = null; }
 function chooseAd(j) {
   if (platform.busy) return;
   if (j === 1) { closeAdWin(); return; }
   platform.rewarded(ok => {
-    if (!ok) { adMsg = "広告を出せませんでした。少し待ってもう一度"; juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 }); return; }
+    if (!ok) { adMsg = "広告を出せませんでした。少し待ってもう一度"; juice.play("ui_ng"); return; }
     save.adOpened = Math.max(save.adOpened, adWin.last + 1 - CONFIG.FREE_STAGES);
     writeSave();
-    juice.sfx({ type: "square", freq: 880, freqEnd: 1320, dur: 0.12, vol: 0.08 });
-    juice.sfx({ type: "square", freq: 1320, dur: 0.2, vol: 0.08, delay: 0.12 });
+    juice.play("ad_ok");
     closeAdWin();
   });
 }
@@ -131,8 +130,8 @@ function drawAdWindow(ctx) {
 
 function pickStage(i) {
   if (stageReached(i) && stageNeedsAd(i)) { openAdWin(i); return; }   // 前をクリアしてあり、広告で開くステージ
-  if (!stageUnlocked(i)) { juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 }); return; }
-  juice.sfx({ type: "square", freq: 880, freqEnd: 1320, dur: 0.12, vol: 0.08 });
+  if (!stageUnlocked(i)) { juice.play("ui_ng"); return; }
+  juice.play("sortie");
   startStage(i);
 }
 

@@ -72,7 +72,7 @@ function updateStage(dt) {
         const u = placeUnit(row);
         juice.burst(isoX(u.x, u.y), isoY(u.x, u.y, tileAt(game.map, u.tx, u.ty).h), "2", 16);
       }
-      juice.sfx({ type: "triangle", freq: 523, freqEnd: 1047, dur: 0.25, vol: 0.08 });
+      juice.play("join");
     }
     const back = () => { scene = "battle"; };
     const after = ev.join ? () => startJoin(ev.join, back) : back;
@@ -109,13 +109,10 @@ function finishStage() {
     if (first && reward) { giveItem(reward); game.gotItems.push(reward); }
     save.cleared = Math.max(save.cleared, game.stageIndex + 1);
     game.report = awardExp();   // 経験値を配って保存する（結果の画面に出す）
-    juice.sfx({ type: "square", freq: 523, dur: 0.15, vol: 0.1 });
-    juice.sfx({ type: "square", freq: 659, dur: 0.15, vol: 0.1, delay: 0.15 });
-    juice.sfx({ type: "square", freq: 784, dur: 0.15, vol: 0.1, delay: 0.3 });
-    juice.sfx({ type: "square", freq: 1047, dur: 0.5, vol: 0.1, delay: 0.45 });
+    juice.play("clear");
     startTalk(game.stage.outro, () => showResult("clear"));
   } else {
-    juice.sfx({ type: "triangle", freq: 330, freqEnd: 110, dur: 0.8, vol: 0.12 });
+    juice.play("gameover");
     showResult("gameover");
   }
 }

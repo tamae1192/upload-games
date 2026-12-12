@@ -26,14 +26,14 @@ function advanceTalk() {
   const line = tk.lines[tk.i];
   if (tk.shown < [...line.text].length) { tk.shown = Infinity; return; }
   tk.i++; tk.shown = 0;
-  juice.sfx({ type: "square", freq: 700, dur: 0.03, vol: 0.05 });
+  juice.play("talk_next");
   if (tk.i >= tk.lines.length) { endTalk(); return; }
   focusSpeaker();
 }
 // 残りを飛ばして、会話のあとに進む
 function skipTalk() {
   if (!game.talk) return;
-  juice.sfx({ type: "square", freq: 880, freqEnd: 1320, dur: 0.06, vol: 0.05 });
+  juice.play("talk_skip");
   endTalk();
 }
 function endTalk() { const tk = game.talk; game.talk = null; tk.then(); }
@@ -86,7 +86,7 @@ const talkScene = {
     const before = Math.floor(tk.shown);
     tk.shown += CONFIG.TEXT_SPEED * realDt;
     if (Math.floor(tk.shown) > before && Math.floor(tk.shown) % 3 === 0 && tk.shown < [...tk.lines[tk.i].text].length) {
-      juice.sfx({ type: "square", freq: 520, dur: 0.015, vol: 0.025 });
+      juice.play("talk_type");
     }
     if (input.justPressed("action") || input.justPressed("menu") || input.justPressed("cancel")) advanceTalk();
   },

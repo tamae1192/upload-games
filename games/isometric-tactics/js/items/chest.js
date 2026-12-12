@@ -25,7 +25,7 @@ function updateChests(dt) {
       c.hidden = false;   // 見つけた。小さく煙を出して現れる
       const h = tileAt(game.map, c.x, c.y).h;
       juice.burst(isoX(c.x, c.y), isoY(c.x, c.y, h) - 4, "e", 10);
-      juice.sfx({ type: "triangle", freq: 990, dur: 0.12, vol: 0.06 });
+      juice.play("chest_reveal");
     }
     const by = game.units.find(u => !u.dead && u.team !== "enemy" && Math.hypot(u.x - c.x, u.y - c.y) <= CONFIG.CHEST_OPEN_R);
     if (!by) continue;
@@ -33,9 +33,7 @@ function updateChests(dt) {
     game.loot.push({ item: c.item, key: c.key });
     const h = tileAt(game.map, c.x, c.y).h, px = isoX(c.x, c.y), py = isoY(c.x, c.y, h);
     juice.burst(px, py - 6, "2", 16);
-    juice.sfx({ type: "square", freq: 660, dur: 0.08, vol: 0.08 });
-    juice.sfx({ type: "square", freq: 880, dur: 0.08, vol: 0.08, delay: 0.08 });
-    juice.sfx({ type: "square", freq: 1320, dur: 0.25, vol: 0.08, delay: 0.16 });
+    juice.play("chest_open");
   }
 }
 // 宝箱を 1 つ描く（px, py は足もと）。閉じている間は置いてあるだけ（光らせない）。開けたら中の物の絵と名前が浮かんで消える
