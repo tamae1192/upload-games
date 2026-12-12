@@ -12,6 +12,7 @@
 let mapAt = 0, mapWalkT = 0, mapFlip = false, mapBack = false;
 
 function goSelect() {
+  grantStarters();
   const fromStage = scene === "battle" || scene === "result" || scene === "talk";
   const next = Math.min(save.cleared, STAGES.length - 1);
   scene = "select";

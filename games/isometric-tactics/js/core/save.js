@@ -6,7 +6,7 @@
 // 各キーの意味は docs/detail/save.md
 
 const SAVE_KEY = "quarter-battle-save";
-const SAVE_VERSION = 7;
+const SAVE_VERSION = 8;
 function defaultSave() {
   return {
     version: SAVE_VERSION,
@@ -17,6 +17,7 @@ function defaultSave() {
     items: {},      // 持っている装備 { 物の id: 数 }（docs/detail/items.md）
     equip: {},      // 付けている装備 { ロスターの id: { weapon, armor, accessory: 物の id } }
     chests: [],     // 開けた宝箱（"面の番号-何個目"）。開けた宝箱はもう置かない
+    starters: [],   // 初期装備（ROSTER の startEquip）をもう渡した仲間の id（items/items.js の grantStarters）
   };
 }
 // 古い形・壊れた値から、今の形にする（知らない値は初めの値）
@@ -47,6 +48,8 @@ function migrateSave(d) {
   }
   if (d.items && typeof d.items === "object") for (const [id, n] of Object.entries(d.items)) if (ITEM[id] && Number.isInteger(n) && n > 0) s.items[id] = n;
   if (Array.isArray(d.chests)) s.chests = d.chests.filter(k => typeof k === "string");
+  // version 7 まで: 初期装備が無い。starters は空のまま（次にマップステージを開いたとき、今の仲間に渡す）
+  if (Array.isArray(d.starters)) s.starters = d.starters.filter(k => typeof k === "string");
   if (d.equip && typeof d.equip === "object") {
     const used = {};   // 持っている数より多くは付けない
     for (const [rid, e] of Object.entries(d.equip)) {

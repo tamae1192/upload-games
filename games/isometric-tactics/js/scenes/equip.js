@@ -5,10 +5,12 @@
 //           ・ITEMS と SLOTS と SLOT_NAME と itemText と canEquip と equipOf と setEquip と ownedCount と usedCount と holdersOf と partyIds と unitStats（items/items.js）
 //           ・drawPanel と drawButton と drawFace（ui/widgets.js）・drawSprite（sprites.js）・inRect と text と keyText と col（core/util.js）
 // 操作: ↑↓ でその列の中を選ぶ。→・Enter で右の列へ（持ち物の列の Enter は付ける）。←・Esc で左の列へ（仲間の列の Esc は地図へ）
+// マウス: 押して選ぶ（重ねただけでは選ばない）。持ち物は押すと選んで値を比べ、右下の「装備する」か、同じ物をもう一度押すと付ける
 
 // col: 0 仲間・1 枠・2 持ち物。who・slot・pick は各列で選んでいる番号
 const eq = { col: 0, who: 0, slot: 0, pick: 0 };
 function goEquip() {
+  grantStarters();
   scene = "equip";
   Object.assign(eq, { col: 0, who: 0, slot: 0, pick: 0 });
   juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
@@ -26,6 +28,9 @@ function whoRect(i) { return { x: 8, y: 32 + i * 29, w: 128, h: 27 }; }
 function slotRect(j) { return { x: 144, y: 72 + j * 28, w: 162, h: 25 }; }
 function pickRect(k) { return { x: 314, y: 32 + k * 21, w: 158, h: 19 }; }
 function eqBackRect() { return { x: 8, y: CONFIG.HEIGHT - 22, w: 64, h: 16 }; }
+function eqApplyRect() { return { x: 404, y: CONFIG.HEIGHT - 22, w: 72, h: 16 }; }
+// 持ち物の列で選んでいる物が、今付けている物と違うか（「装備する」を出す）
+function eqCanApply() { return eq.col === 2 && (pickList()[eq.pick] || null) !== (equipOf(eqRid())[SLOTS[eq.slot]] || null); }
 
 function choosePick(k) {
   const id = pickList()[k];
@@ -76,7 +81,6 @@ const equipScene = {
     // 左: 仲間
     partyIds().forEach((id, i) => {
       const r = whoRect(i), r0 = ROSTER[id];
-      if (eq.col === 0 && hov(r)) eq.who = i;   // 枠・持ち物を選んでいる間は、マウスを重ねても仲間は変えない
       drawPanel(ctx, r, eq.who === i, eq.col === 0 && eq.who === i ? "a" : "9");
       drawFace(ctx, id, r.x + 3, r.y + 2, 23);
       text(ctx, r0.name, r.x + 30, r.y + 12, { size: 8, bold: true });
@@ -89,7 +93,6 @@ const equipScene = {
     text(ctx, `Lv ${levelData(rid).lv}  ${L(CONFIG.KINDS[r0.kind].name)}`, 186, 58, { size: 7, color: "d" });
     SLOTS.forEach((s, j) => {
       const r = slotRect(j), on = eq.col >= 1 && eq.slot === j;
-      if (eq.col >= 1 && hov(r)) eq.slot = j;
       drawPanel(ctx, r, on, eq.col === 1 && on ? "a" : "9");
       text(ctx, SLOT_NAME[s], r.x + 5, r.y + 9, { size: 6, color: "d" });
       drawItemLine(ctx, cur[s], r.x + 6, r.y + 15);
@@ -104,12 +107,11 @@ const equipScene = {
     });
     // 右: 持ち物（枠を選んでいる間は、その枠に付けられる物）
     drawPanel(ctx, { x: 310, y: 28, w: 166, h: 216 }, false, "f");
-    if (eq.col === 0) text(ctx, "→ で装備を選ぶ", 393, 120, { size: 8, align: "center", color: "d" });
+    if (eq.col === 0) text(ctx, "枠を押すか → で装備を選ぶ", 393, 120, { size: 8, align: "center", color: "d" });
     else {
       const list = pickList(), top = pickTop();
       list.slice(top, top + EQ_ROWS).forEach((id, n) => {
         const k = top + n, r = pickRect(n), on = eq.col === 2 && eq.pick === k;
-        if (eq.col === 2 && hov(r)) eq.pick = k;
         drawPanel(ctx, r, on, on ? "a" : "9");
         if (!id) { text(ctx, "はずす", r.x + 6, r.y + 13, { size: 8, color: "d" }); return; }
         drawItemLine(ctx, id, r.x + 4, r.y + 6, cur[SLOTS[eq.slot]] === id ? "2" : "1");
@@ -122,16 +124,22 @@ const equipScene = {
     }
     const br = eqBackRect();
     drawButton(ctx, br, "もどる", { size: 7, on: hov(br) });
+    if (eqCanApply()) { const ar = eqApplyRect(); drawButton(ctx, ar, pickList()[eq.pick] ? "装備する" : "はずす", { size: 7, on: true }); }
     keyText(ctx, "[↑][↓] 選ぶ ・ [→][Enter] 決める ・ [←][Esc] もどる", 80, CONFIG.HEIGHT - 10, { size: 6, color: "d" });
   },
   tap(x, y) {
     if (inRect(x, y, eqBackRect())) { leaveEquip(); return; }
     const n = partyIds().length;
-    for (let i = 0; i < n; i++) if (inRect(x, y, whoRect(i))) { eq.who = i; eq.col = 1; eq.slot = 0; return; }
-    for (let j = 0; j < SLOTS.length; j++) if (inRect(x, y, slotRect(j))) { eq.slot = j; eq.col = 1; eqForward(); return; }
-    if (eq.col === 2) {
+    const click = () => juice.sfx({ type: "square", freq: 660, dur: 0.04, vol: 0.05 });
+    if (eqCanApply() && inRect(x, y, eqApplyRect())) { choosePick(eq.pick); return; }
+    for (let i = 0; i < n; i++) if (inRect(x, y, whoRect(i))) { eq.who = i; eq.col = 0; click(); return; }   // 仲間を選ぶだけ
+    for (let j = 0; j < SLOTS.length; j++) if (inRect(x, y, slotRect(j))) { eq.slot = j; eq.col = 1; eqForward(); return; }   // 枠を押すと持ち物の列を開く
+    if (eq.col === 2) {   // 持ち物は、押すと選ぶ（値を比べる）。選んでいる物をもう一度押すと付ける
       const top = pickTop(), len = pickList().length;
-      for (let k = top; k < Math.min(len, top + EQ_ROWS); k++) if (inRect(x, y, pickRect(k - top))) { choosePick(k); return; }
+      for (let k = top; k < Math.min(len, top + EQ_ROWS); k++) if (inRect(x, y, pickRect(k - top))) {
+        if (eq.pick === k) choosePick(k); else { eq.pick = k; click(); }
+        return;
+      }
     }
   },
 };

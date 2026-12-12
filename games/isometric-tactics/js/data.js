@@ -4,6 +4,13 @@
 // 使うもの: なし
 const DATA = {
   items: {
+    "bronze_sword": { "name": "旅の剣", "slot": "weapon", "kinds": ["fighter"], "icon": "item_sword", "atk": 1.08, "art": 2 },
+    "wood_lance": { "name": "木の槍", "slot": "weapon", "kinds": ["knight"], "icon": "item_lance", "atk": 1.08, "art": 4 },
+    "short_bow": { "name": "短弓", "slot": "weapon", "kinds": ["archer"], "icon": "item_bow", "atk": 1.08, "art": 6 },
+    "novice_staff": { "name": "見習いの杖", "slot": "weapon", "kinds": ["mage"], "icon": "item_staff", "atk": 1.08, "art": 8 },
+    "small_knife": { "name": "小刀", "slot": "weapon", "kinds": ["thief"], "icon": "item_dagger", "atk": 1.08, "art": 10 },
+    "wood_rod": { "name": "木の杖", "slot": "weapon", "kinds": ["healer"], "icon": "item_rod", "atk": 1.08, "art": 12 },
+    "cloth": { "name": "布の服", "slot": "armor", "icon": "item_armor", "hp": 1.05, "art": 13 },
     "iron_sword": { "name": "鉄の剣", "slot": "weapon", "kinds": ["fighter"], "icon": "item_sword", "atk": 1.15, "art": 2 },
     "steel_sword": { "name": "鋼の剣", "slot": "weapon", "kinds": ["fighter"], "icon": "item_sword", "atk": 1.3, "art": 3 },
     "knight_lance": { "name": "騎士の槍", "slot": "weapon", "kinds": ["knight"], "icon": "item_lance", "atk": 1.2, "art": 4 },
@@ -30,6 +37,7 @@ const DATA = {
   roster: {
     "rio": {
       "name": "リオ", "kind": "fighter", "art": "rio", "face": "face_short", "colors": { "T": "m", "H": "3", "C": "g" }, "hero": true, "hpMul": 2.4, "skill": "spin",
+      "startEquip": { "weapon": "bronze_sword", "armor": "cloth" },
       "role": "剣で斬る。回転剣でまわりをまとめて斬る。倒れたら負け",
       "joinLines": [
         "俺はリオ。流れの傭兵だ。剣で前に出て戦う。……懐はさびしいけどな",
@@ -40,6 +48,7 @@ const DATA = {
     },
     "gado": {
       "name": "ガド", "art": "gado", "kind": "knight", "face": "face_helm", "colors": { "T": "8", "H": "g", "W": "d", "C": "8", "L": "2" }, "hpMul": 2.2, "atkMul": 1.1,
+      "startEquip": { "weapon": "wood_lance", "armor": "cloth" },
       "role": "大盾で正面の攻撃を減らす。足は遅い",
       "joinLines": [
         "ガドだ。お前たちの背中は、この大盾が引き受けた。",
@@ -49,6 +58,7 @@ const DATA = {
     },
     "mina": {
       "name": "ミナ", "art": "mina", "kind": "archer", "face": "face_long", "colors": { "T": "5", "H": "g", "C": "5" }, "rangeMul": 1.1,
+      "startEquip": { "weapon": "short_bow", "armor": "cloth" },
       "role": "遠くから矢を撃つ。高い所だとさらに遠くへ",
       "joinLines": [
         "ミナよ。弓なら任せて。……足手まといには、ならないから。",
@@ -58,6 +68,7 @@ const DATA = {
     },
     "sera": {
       "name": "セラ", "art": "sera", "kind": "mage", "face": "face_long", "colors": { "T": "9", "H": "d", "C": "6", "G": "2", "L": "6" }, "rangeMul": 1.5,
+      "startEquip": { "weapon": "novice_staff", "armor": "cloth" },
       "role": "詠唱して範囲に魔法を落とす。固まった敵に強い",
       "joinLines": [
         "セラです。まだ見習いですけど……魔法なら、がんばります！",
@@ -67,6 +78,7 @@ const DATA = {
     },
     "luu": {
       "name": "ルゥ", "art": "luu", "kind": "thief", "face": "face_bandana", "colors": { "T": "4", "H": "n", "C": "f", "L": "2" }, "speedMul": 1.05,
+      "startEquip": { "weapon": "small_knife", "armor": "cloth" },
       "role": "足が速く、背後の一撃が重い。マキビシをまける",
       "joinLines": [
         "ルゥだよ。足の速さなら誰にも負けない。正面から殴り合うのは、痛いからヤダ。",
@@ -76,6 +88,7 @@ const DATA = {
     },
     "noel": {
       "name": "ノエル", "art": "noel", "kind": "healer", "face": "face_long", "colors": { "T": "1", "H": "2", "C": "1", "L": "4", "G": "b" },
+      "startEquip": { "weapon": "wood_rod", "armor": "cloth" },
       "role": "いちばん減っている仲間を自動で治す",
       "joinLines": [
         "ノエルと申します。癒やしの術を使います。どうか、無理だけはなさらないで。",
@@ -85,6 +98,7 @@ const DATA = {
     },
     "bald": {
       "name": "バルド", "art": "bald", "kind": "knight", "face": "face_helm", "colors": { "T": "e", "H": "d", "W": "2", "C": "e", "L": "4" }, "hpMul": 1.2, "atkMul": 1.3, "speedMul": 0.9,
+      "startEquip": { "weapon": "wood_lance", "armor": "cloth" },
       "role": "ゲスト。自分で考えて戦う",
       "joinLines": [
         "わしは見回りの騎士バルド！ しばらく同行してやろう。がっはっは！",
@@ -1738,7 +1752,7 @@ const DATA = {
    "はずす": "Unequip",
    "{0}が装備中": "Used by {0}",
    "付けられる物がまだない": "Nothing to equip yet",
-   "→ で装備を選ぶ": "→ to choose gear",
+   "枠を押すか → で装備を選ぶ": "Click a slot or press → to choose gear",
    "[↑][↓] 選ぶ ・ [→][Enter] 決める ・ [←][Esc] もどる": "[↑][↓] select · [→][Enter] confirm · [←][Esc] back",
    "[←][→] 進む・戻る ・ [Enter] 出撃 ・ [Space] 装備 ・ [Esc] タイトル": "[←][→] walk · [Enter] sortie · [Space] equip · [Esc] title",
    "手に入れた": "Obtained",
@@ -1752,6 +1766,14 @@ const DATA = {
    "左右の森から兵が！": "Soldiers from the woods on both sides!",
    "道の真ん中で迎えましょう。礼拝堂には近づけさせません": "Let's meet them in the middle of the road. They won't get near the chapel.",
    "後ろの森からも兵が！": "More soldiers from the woods behind us!",
-   "味方を選ぶ（ドラッグ・[1]〜[9] で軍団）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 視点": "Select (drag, [1]-[9] squads) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll"
+   "味方を選ぶ（ドラッグ・[1]〜[9] で軍団）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 視点": "Select (drag, [1]-[9] squads) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
+   "旅の剣": "Traveler's Sword",
+   "木の槍": "Wooden Lance",
+   "短弓": "Short Bow",
+   "見習いの杖": "Novice Staff",
+   "小刀": "Small Knife",
+   "木の杖": "Wooden Rod",
+   "布の服": "Cloth Tunic",
+   "装備する": "Equip"
   },
 };

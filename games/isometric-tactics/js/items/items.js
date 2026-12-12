@@ -17,7 +17,8 @@ function itemText(id) {
   return MOD_KEYS.filter(k => it[k]).map(k => `${L(MOD_NAME[k])} ${it[k] > 1 ? "+" : "-"}${Math.round(Math.abs(it[k] - 1) * 100)}%`).join("・");
 }
 function canEquip(rid, id) { const it = ITEMS[id], r = ROSTER[rid]; return !!it && !!r && (!it.kinds || it.kinds.includes(r.kind)); }
-function equipOf(rid) { return save.equip[rid] || {}; }
+// 付けている物。初期装備をまだ渡していない者（途中で加わったばかり）は ROSTER の startEquip を付けているとみなす
+function equipOf(rid) { return save.starters.includes(rid) ? save.equip[rid] || {} : (ROSTER[rid] && ROSTER[rid].startEquip) || {}; }
 // 付けている物の倍率を掛け合わせる（eq を渡せば、その付け方で。装備の画面の比べる値）
 function equipMul(rid, key, eq = equipOf(rid)) {
   let m = 1;
@@ -49,6 +50,17 @@ function partyIds() {
     if (j && ROSTER[j] && !ROSTER[j].mob && !list.includes(j)) list.push(j);
   }
   return list;
+}
+// 仲間になった者に初期装備（ROSTER の startEquip）を 1 回だけ渡して付ける（マップステージと装備の画面を開くとき）
+function grantStarters() {
+  let changed = false;
+  for (const rid of partyIds()) {
+    if (save.starters.includes(rid)) continue;
+    const st = (ROSTER[rid] && ROSTER[rid].startEquip) || {}, eq = save.equip[rid] = save.equip[rid] || {};
+    for (const slot of SLOTS) if (ITEMS[st[slot]]) { giveItem(st[slot]); if (!eq[slot]) eq[slot] = st[slot]; }
+    save.starters.push(rid); changed = true;
+  }
+  if (changed) writeSave();
 }
 // 装備を含めた値（装備の画面に出す）
 function unitStats(rid, eq = equipOf(rid)) {
