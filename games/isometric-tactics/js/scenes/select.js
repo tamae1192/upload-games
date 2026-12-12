@@ -135,7 +135,7 @@ function pickStage(i) {
 }
 
 // 地図を描く: 絵・道・面の印・歩く人
-function drawWorld(ctx) {
+function drawWorldMap(ctx) {
   const img = worldMapImage();
   if (img) ctx.drawImage(img, 0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
   else { ctx.fillStyle = col("8"); ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT); }
@@ -223,7 +223,7 @@ const selectScene = {
     walkRoute(dt);
   },
   draw(ctx) {
-    drawWorld(ctx);
+    drawWorldMap(ctx);
     if (!adWin && !langOpen) drawInfo(ctx);
     // 左上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
     const lr = langButtonRect();
