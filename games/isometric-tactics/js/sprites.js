@@ -965,7 +965,7 @@ function propSheet() {
 }
 // 木・岩を 1 つ描く。(x, y) は根もと。マス (tx, ty) から、使うコマ（CONFIG.PROP_VARIANTS）と左右の向きを決める
 function drawProp(ctx, img, kind, tx, ty, x, y) {
-  const F = CONFIG.PROP_FRAME, list = CONFIG.PROP_VARIANTS[kind], s = CONFIG.UNIT_ART_DOT;
+  const F = CONFIG.PROP_FRAME, list = CONFIG.PROP_VARIANTS[kind], s = CONFIG.PROP_ART_DOT;
   const frame = list[Math.floor(hash(tx * 73.1 + ty * 131.7) * list.length)];
   const sx = (frame % 4) * F.w, sy = Math.floor(frame / 4) * F.h;
   ctx.save();
@@ -984,7 +984,7 @@ function itemSheet() {
 }
 // items.png のコマ frame を、真ん中を (cx, cy) にして描く。読めていなければ SPRITES の fallback を描く
 function drawItemArt(ctx, frame, fallback, cx, cy, scale = 1) {
-  const img = itemSheet(), C = CONFIG.ITEM_CELL, s = CONFIG.UNIT_ART_DOT * scale;
+  const img = itemSheet(), C = CONFIG.ITEM_CELL, s = CONFIG.PROP_ART_DOT * scale;
   if (!img) { const z = spriteSize(fallback); drawSprite(ctx, fallback, Math.round(cx - z.w / 2), Math.round(cy - z.h / 2)); return; }
   ctx.drawImage(img, (frame % 6) * C, Math.floor(frame / 6) * C, C, C, cx - C * s / 2, cy - C * s / 2, C * s, C * s);
 }

@@ -118,21 +118,22 @@ const CONFIG = {
   MAP_WALK_RUSH: 0.6,            // 目指す面が 2 つ以上先なら、1 つ先につきこの割合だけ速く歩く
   MAP_DOT_GAP: 6,                // 世界地図の道の点と点のあいだ（px）
   MAP_NODE_R: 6,                 // 世界地図の面の印（丸）の半径
-  ITEM_CELL: 32,                 // items.png の 1 コマ（ドット。tools/cut_items.py の CELL と同じ）。UNIT_ART_DOT 倍で描く
+  ITEM_CELL: 32,                 // items.png の 1 コマ（ドット。tools/cut_items.py の CELL と同じ）。PROP_ART_DOT 倍で描く
   CHEST_OPEN_R: 1.6,             // 味方（ゲストも）がこの距離（マス）まで来ると宝箱が開く
   CHEST_FLOAT_SEC: 1.6,          // 開けた宝箱から、中の物の絵と名前が浮かんで消えるまでの秒数
   CHEST_REVEAL_R: 3,             // 隠れた宝箱（hidden）が、味方がこのマスの数まで近づくと見えるようになる
   CHEST_SCALE: 0.8,              // 戦場の宝箱の大きさ（items.png のコマに掛ける。1 で装備の絵と同じ倍率）
-  ASSET_VERSION: 4,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
+  ASSET_VERSION: 5,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
   // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え
   ANIM_WALK_SEC: 0.14,           // 歩きの 1 コマの長さ（立ち → 左足 → 立ち → 右足 と回す）
   ANIM_WINDUP_SEC: 0.3,          // 攻撃の何秒前から構えるか（射程に相手がいるとき）
   ANIM_STRIKE_SEC: 0.12,         // 攻撃のコマの長さ
   ANIM_FOLLOW_SEC: 0.2,          // 攻撃の余韻のコマの長さ
   ANIM_HURT_SEC: 0.25,           // ダメージのコマの長さ
-  UNIT_ART_DOT: 0.5,             // Gemini の絵の 1 ドットを何 px で描くか（絵は縦 36 ドットと粗め。0.5 で前のドット絵と同じ大きさ）
-  UNIT_FRAME: { w: 96, h: 80, foot: 4 },
-  PROP_FRAME: { w: 64, h: 72, foot: 3 },   // マップに置く物（木・岩）の 1 コマ（tools/cut_props.py の FW・FH・FOOT と同じ）。UNIT_ART_DOT 倍で描く
+  UNIT_ART_DOT: 0.36,            // マップ上のキャラの Gemini の絵の 1 ドットを何 px で描くか（絵は縦 50 ドット。0.36 で前のドット絵と同じ大きさ）
+  PROP_ART_DOT: 0.5,             // 木・岩・宝箱・装備の Gemini の絵の 1 ドットを何 px で描くか
+  UNIT_FRAME: { w: 132, h: 112, foot: 6 },   // マップ上のキャラの 1 コマ（tools/cut_units.py の FW・FH・FOOT と同じ）
+  PROP_FRAME: { w: 64, h: 72, foot: 3 },   // マップに置く物（木・岩）の 1 コマ（tools/cut_props.py の FW・FH・FOOT と同じ）。PROP_ART_DOT 倍で描く
   // 木・岩のマスに、html5/assets/props.png のどのコマを使うか（マスの位置から 1 つ選ぶ。同じ番号を並べると出やすくなる）
   PROP_VARIANTS: { tree: [0, 1, 2, 3, 4, 5, 6, 7, 0, 4, 12, 13, 14], rock: [8, 9, 10, 11, 15] },   // 1 コマの大きさと、足もとの下の端からの高さ（ドット。tools/cut_units.py の FW・FH・FOOT と同じ）
   DEATH_FADE_SEC: 0.7,
