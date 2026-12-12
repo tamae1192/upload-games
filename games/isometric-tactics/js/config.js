@@ -86,8 +86,8 @@ const CONFIG = {
   TRAP_RADIUS: 2.5,              // まいた所からの広さ（マス）
   TRAP_SEC: 20,                  // 地面に残る秒数
   TRAP_CD: 5,                    // 1 人がまいてから、次にまけるまでの秒数
-  TRAP_STOCK: 5,                 // 1 人が 1 ステージでまける数
-  TRAP_STEPPED_SEC: 2.5,         // 敵が踏んでから消えるまでの秒数
+  TRAP_STOCK: 3,                 // 1 人が 1 ステージでまける数
+  TRAP_STEPPED_SEC: 8,           // 敵が踏んでから消えるまでの秒数
   TRAP_DAMAGE: 3,                // 上にいる敵に、TRAP_TICK 秒ごとに与える傷
   TRAP_TICK: 0.5,
   TRAP_SLOW: 0.4,

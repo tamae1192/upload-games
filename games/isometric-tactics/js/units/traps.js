@@ -42,7 +42,7 @@ function updateTraps(dt) {
     for (const o of game.units) {
       if (o.dead || o.float || !isFoe(o, tr) || Math.hypot(o.x - tr.x, o.y - tr.y) > CONFIG.TRAP_RADIUS) continue;
       damage(o, CONFIG.TRAP_DAMAGE, tr.by && !tr.by.dead ? tr.by : null);
-      tr.t = Math.min(tr.t, CONFIG.TRAP_STEPPED_SEC);   // 踏まれたら、少しして消える
+      tr.t = Math.min(tr.t, CONFIG.TRAP_STEPPED_SEC);   // 踏まれたら、しばらく残ってから消える
     }
   }
   game.traps = game.traps.filter(tr => tr.t > 0);
