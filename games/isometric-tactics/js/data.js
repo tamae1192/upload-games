@@ -1697,7 +1697,6 @@ const DATA = {
    "このステージの経験値は入りません": "You won't get EXP from this stage",
    "はい": "Yes",
    "いいえ": "No",
-   "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
    "クリック / [Enter] でスタート": "Click / [Enter] to start",
    "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず": "The armored soldiers won't leave their post. Hit them from afar before they notice us.",
    "⚔ 出撃": "⚔ Sortie",
@@ -1752,6 +1751,7 @@ const DATA = {
    "礼拝堂への道に潜む黒鉄の兵を追い払う": "Drive off the Black Iron soldiers lurking along the road to the chapel",
    "左右の森から兵が！": "Soldiers from the woods on both sides!",
    "道の真ん中で迎えましょう。礼拝堂には近づけさせません": "Let's meet them in the middle of the road. They won't get near the chapel.",
-   "後ろの森からも兵が！": "More soldiers from the woods behind us!"
+   "後ろの森からも兵が！": "More soldiers from the woods behind us!",
+   "味方を選ぶ（ドラッグ・[1]〜[9] で軍団）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 視点": "Select (drag, [1]-[9] squads) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll"
   },
 };

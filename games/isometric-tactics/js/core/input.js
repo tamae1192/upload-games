@@ -13,6 +13,8 @@ const KEYMAP = {
   Space: "menu",                       // 一時停止・再開（戦闘）。ほかの場面では「もどる・閉じる」
   Escape: "cancel",                    // やめる（戦闘: 狙いをやめる → 選択を外す）。ほかの場面では「もどる・閉じる」
 };
+// 1〜9: 顔の列の n 番目のキャラと、その配下（同じ職業の名無しの仲間）を選ぶ（squad_1〜squad_9）
+for (let n = 1; n <= 9; n++) KEYMAP["Digit" + n] = KEYMAP["Numpad" + n] = "squad_" + n;
 const input = {
   held: new Set(), pressed: new Set(),
   taps: [],                  // このフレームにクリックした位置（論理ピクセル。離したときに積む）

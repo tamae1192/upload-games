@@ -133,6 +133,7 @@ const hud = {
       const mode = !u.dead && u.team === "ally" && MODE_LABEL[u.mode];
       if (mode) text(ctx, mode[0], r.x + S + 5 + ctx.measureText(L(CONFIG.KINDS[u.kind].name)).width + 3, r.y + 18, { size: 6, bold: true, outline: 2, color: mode[1] });
       if (u.hero) text(ctx, "★", r.x + S - 3, r.y + 7, { size: 7, outline: 2, color: "2", align: "center" });
+      if (!input.touch && u.team === "ally" && i < 9) text(ctx, String(i + 1), r.x + 1, r.y + S - 1, { size: 6, bold: true, outline: 2, color: "1" });   // 1〜9 のキーで選べる印
     });
     minimap.draw(ctx);
     // 技のボタン: 待ち時間の間は暗く、残りを帯で出す
@@ -156,7 +157,7 @@ const hud = {
     }
     this.drawUnitInfo(ctx);
     keyText(ctx, input.touch ? "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ 画面の端: 見る所を動かす"
-      : "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす",
+      : "味方を選ぶ（ドラッグ・[1]〜[9] で軍団）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 視点",
       6, this.helpY(), { size: 6, outline: 2, color: "d" });
     if (game.paused) {
       text(ctx, "一時停止中 ― 移動先を選べます", W / 2, 34, { size: 9, bold: true, align: "center", outline: 3, color: "2" });

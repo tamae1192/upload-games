@@ -12,6 +12,24 @@ function selectUnits(list) {
 }
 function selectUnit(u) { selectUnits([u]); }
 
+// 顔の列の i 番目のキャラの軍団: 本人と、同じ職業の名無しの仲間（同じ職業の名前のある者が何人かいれば、列の先の者に付く）
+function squadOf(i) {
+  const lead = hud.faceUnits()[i];
+  if (!lead || lead.team !== "ally") return [];
+  const head = hud.faceUnits().find(u => u.team === "ally" && u.kind === lead.kind);
+  const mobs = head === lead ? game.units.filter(u => u.mob && u.team === "ally" && !u.dead && u.kind === lead.kind) : [];
+  return (lead.dead ? [] : [lead]).concat(mobs);
+}
+// 1〜9 のキー。もう選んでいる軍団をもう一度押すと、そこへ見る所を動かす
+function selectSquad(i) {
+  const list = squadOf(i);
+  if (!list.length) return;
+  const same = list.length === game.selection.length && list.every(isSelected);
+  if (same) { const u = list[0]; lookAt(u.x, u.y, tileAt(game.map, u.tx, u.ty).h, true); return; }
+  game.aim = null;
+  selectUnits(list);
+}
+
 // 画面の四角（ドラッグ）の中に足もとがある味方を選ぶ。だれもいなければ選んでいたのを外す
 function selectInRect(d) {
   const x0 = Math.min(d.x0, d.x1), x1 = Math.max(d.x0, d.x1), y0 = Math.min(d.y0, d.y1), y1 = Math.max(d.y0, d.y1);
@@ -214,6 +232,7 @@ const battleScene = {
     if (input.justPressed("skill") && !game.result) useSkill();
     if (input.justPressed("magic") && !game.result) toggleAim("magic");
     if (input.justPressed("heal") && !game.result) toggleAim("heal");
+    for (let n = 1; n <= 9; n++) if (input.justPressed("squad_" + n) && !game.result) selectSquad(n - 1);
     if (game.aim && !aimUnits().length) game.aim = null;
     if (game.marker) game.marker.t -= realDt;
     if (game.paused) return;
