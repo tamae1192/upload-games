@@ -1327,13 +1327,11 @@ const DATA = {
    "自動": "Auto",
    "魔法を落とす場所を選ぶ（遠ければ届く所まで歩く）・もう一度ボタンでやめる": "Pick where to drop the magic (walks into range if far) / press again to cancel",
    "治す味方を選ぶ（寄っていって治す）・もう一度ボタンでやめる": "Pick an ally to heal (walks over to heal) / press again to cancel",
-   "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ Esc: 選択を外す ／ Space: 一時停止 ／ ホイール: 拡大 ／ WASD・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / Esc: deselect / Space: pause / Wheel: zoom / WASD, edge, minimap: scroll",
    "一時停止中 ― 移動先を選べます": "Paused — you can still give orders",
    "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ 画面の端: 見る所を動かす": "Select allies (drag for many) → tap ground to move, enemy to attack / Screen edges: scroll",
    "✕ 選択を外す": "✕ Deselect",
    "✕ 狙いをやめる": "✕ Cancel",
    "― 盤上の戦記 ―": "— Chronicles on the Board —",
-   "クリック / Enter でスタート": "Click / Enter to start",
    "治す": "Heal!",
    "勝利！": "Victory!",
    "主人公が倒れた……": "The hero has fallen...",
@@ -1342,7 +1340,6 @@ const DATA = {
    "？？？": "???",
    "前のステージをクリアすると開く": "Clear the previous stage to unlock",
    "クリア済み": "Cleared",
-   "クリック / 矢印キーと Enter で選ぶ ・ Esc でタイトルへ": "Click / arrows + Enter to choose · Esc for title",
    "次のステージへ": "Next stage",
    "ステージ選択へ": "Stage select",
    "もう一度": "Retry",
@@ -1643,6 +1640,9 @@ const DATA = {
    "ステージ選択に戻りますか？": "Return to stage select?",
    "このステージの経験値は入りません": "You won't get EXP from this stage",
    "はい": "Yes",
-   "いいえ": "No"
+   "いいえ": "No",
+   "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
+   "クリック / [Enter] でスタート": "Click / [Enter] to start",
+   "クリック / [↑↓←→] と [Enter] で選ぶ ・ [Esc] でタイトルへ": "Click / [↑↓←→] + [Enter] to choose · [Esc] for title"
   },
 };

@@ -155,8 +155,8 @@ const hud = {
       ctx.globalAlpha = 1;
     }
     this.drawUnitInfo(ctx);
-    text(ctx, input.touch ? "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ 画面の端: 見る所を動かす"
-      : "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ Esc: 選択を外す ／ Space: 一時停止 ／ ホイール: 拡大 ／ WASD・画面の端・地図: 見る所を動かす",
+    keyText(ctx, input.touch ? "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ 画面の端: 見る所を動かす"
+      : "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす",
       6, this.helpY(), { size: 6, outline: 2, color: "d" });
     if (game.paused) {
       text(ctx, "一時停止中 ― 移動先を選べます", W / 2, 34, { size: 9, bold: true, align: "center", outline: 3, color: "2" });

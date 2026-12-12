@@ -125,7 +125,7 @@ const selectScene = {
     // 選んでいる面のひとこと（開いていれば中身、開いていなければ開き方）
     const cur = STAGES[menuCursor];
     if (cur && !adWin && !langOpen) text(ctx, stageUnlocked(menuCursor) ? cur.text : stageReached(menuCursor) ? "広告を見ると開く" : "前のステージをクリアすると開く", CONFIG.WIDTH / 2, 251, { size: 7, align: "center", color: "2", outline: 2 });
-    text(ctx, "クリック / 矢印キーと Enter で選ぶ ・ Esc でタイトルへ", CONFIG.WIDTH / 2, 263, { size: 6, align: "center", color: "d", outline: 2 });
+    keyText(ctx, "クリック / [↑↓←→] と [Enter] で選ぶ ・ [Esc] でタイトルへ", CONFIG.WIDTH / 2, 264, { size: 6, align: "center", color: "d", outline: 2 });
     // 右上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
     const lr = langButtonRect();
     drawPanel(ctx, lr, input.mouse.inside && inRect(input.mouse.x, input.mouse.y, lr), "f");

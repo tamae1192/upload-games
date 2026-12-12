@@ -39,3 +39,31 @@ function text(ctx, str, x, y, o = {}) {
   ctx.fillStyle = col(o.color || "1");
   ctx.fillText(str, x, y);
 }
+
+// 押すキーを枠で囲んで出す文字。str の中の [Esc] のような角かっこの所を、キーの形（明るい縁・上が明るい地・下に厚み）で描く
+// ほかの所は text と同じ（o.size・o.color・o.outline・o.align は left か center）
+function keyText(ctx, str, x, y, o = {}) {
+  str = L(str);
+  const size = o.size || 8, parts = str.split(/\[([^\]]+)\]/);   // 偶数番目が普通の文字、奇数番目がキー
+  const pad = 2, gap = 1;
+  ctx.font = `${o.bold ? "bold " : ""}${size}px sans-serif`;
+  const plainW = s => ctx.measureText(s).width;
+  const keyW = s => { ctx.font = `bold ${size}px sans-serif`; const w = ctx.measureText(s).width + pad * 2; ctx.font = `${o.bold ? "bold " : ""}${size}px sans-serif`; return w; };
+  const widths = parts.map((p, i) => i % 2 ? keyW(p) + gap * 2 : plainW(p));
+  let cx = o.align === "center" ? x - widths.reduce((a, b) => a + b, 0) / 2 : x;
+  parts.forEach((p, i) => {
+    if (i % 2 === 0) { if (p) text(ctx, p, cx, y, { ...o, align: "left" }); }
+    else {
+      const w = widths[i] - gap * 2, h = size + 3, kx = Math.round(cx + gap), ky = Math.round(y - size - 0.5);
+      ctx.fillStyle = col("0"); roundRect(ctx, kx - 1, ky - 1, w + 2, h + 3, 2); ctx.fill();   // 黒い縁
+      ctx.fillStyle = "#1e2440"; roundRect(ctx, kx, ky + 1, w, h + 1, 2); ctx.fill();          // 下の厚み
+      const gr = ctx.createLinearGradient(0, ky, 0, ky + h);
+      gr.addColorStop(0, "#7d8fd0"); gr.addColorStop(1, "#3c4a86");
+      ctx.fillStyle = gr; roundRect(ctx, kx, ky, w, h, 2); ctx.fill();
+      ctx.strokeStyle = "#c9d4ff"; ctx.lineWidth = 0.6; roundRect(ctx, kx + 0.3, ky + 0.3, w - 0.6, h - 0.6, 2); ctx.stroke();
+      ctx.font = `bold ${size}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#ffffff"; ctx.fillText(p, kx + w / 2, y);
+    }
+    cx += widths[i];
+  });
+}

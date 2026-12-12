@@ -49,7 +49,7 @@ const titleScene = {
     ctx.drawImage(logo, Math.round((CONFIG.WIDTH - logo.width) / 2), 58);
     ctx.restore();
     if (Math.floor(performance.now() / 500) % 2 === 0) {
-      text(ctx, "クリック / Enter でスタート", CONFIG.WIDTH / 2, 200, { size: 9, align: "center", outline: 3 });
+      keyText(ctx, "クリック / [Enter] でスタート", CONFIG.WIDTH / 2, 200, { size: 9, align: "center", outline: 3 });
     }
   },
   tap() { goSelect(); },
