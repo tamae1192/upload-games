@@ -92,7 +92,7 @@ const DATA = {
   },
   stages: [
     {
-      "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "stage01", "join": "rio",
+      "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "stage01", "join": "rio", "mapPos": [96, 238],
       "map": {
         "w": 72, "h": 72, "seed": 3, "trees": 60, "rocks": 14,
         "hills": [{ "x": 54, "y": 22, "r": 14, "h": 2 }],
@@ -134,7 +134,7 @@ const DATA = {
       ]
     },
     {
-      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "stage02", "join": "gado",
+      "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "stage02", "join": "gado", "mapPos": [118, 212],
       "map": {
         "w": 80, "h": 80, "seed": 5, "trees": 90, "rocks": 18,
         "hills": [{ "x": 58, "y": 24, "r": 12, "h": 2 }],
@@ -179,7 +179,7 @@ const DATA = {
       ]
     },
     {
-      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03",
+      "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03", "mapPos": [135, 196],
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -215,7 +215,7 @@ const DATA = {
       ]
     },
     {
-      "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "stage04",
+      "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "stage04", "mapPos": [160, 176],
       "map": {
         "w": 96, "h": 96, "seed": 13, "trees": 80, "rocks": 20,
         "hills": [{ "x": 70, "y": 70, "r": 14, "h": 2 }],
@@ -258,7 +258,7 @@ const DATA = {
       ]
     },
     {
-      "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "stage05", "join": "mina",
+      "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "stage05", "join": "mina", "mapPos": [76, 120],
       "map": {
         "w": 112, "h": 112, "seed": 17, "trees": 110, "rocks": 30,
         "hills": [{ "x": 70, "y": 40, "r": 26, "h": 4 }, { "x": 24, "y": 40, "r": 14, "h": 2 }, { "x": 30, "y": 84, "r": 12, "h": 3 }],
@@ -307,7 +307,7 @@ const DATA = {
       ]
     },
     {
-      "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06",
+      "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06", "mapPos": [112, 98],
       "map": {
         "w": 112, "h": 112, "seed": 19, "trees": 260, "rocks": 30,
         "hills": [{ "x": 80, "y": 36, "r": 16, "h": 3 }],
@@ -350,7 +350,7 @@ const DATA = {
       ]
     },
     {
-      "name": "霧の谷", "text": "谷に固まった鎧の兵を倒す", "music": "stage07", "join": "sera",
+      "name": "霧の谷", "text": "谷に固まった鎧の兵を倒す", "music": "stage07", "join": "sera", "mapPos": [176, 128],
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
@@ -400,7 +400,7 @@ const DATA = {
       ]
     },
     {
-      "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "stage08",
+      "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "stage08", "mapPos": [232, 152],
       "map": {
         "w": 120, "h": 120, "seed": 29, "trees": 120, "rocks": 50,
         "hills": [{ "x": 30, "y": 30, "r": 22, "h": 4 }, { "x": 98, "y": 92, "r": 18, "h": 4 }, { "x": 84, "y": 30, "r": 16, "h": 3 }],
@@ -448,7 +448,7 @@ const DATA = {
       ]
     },
     {
-      "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu",
+      "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu", "mapPos": [272, 198],
       "map": {
         "w": 156, "h": 156, "seed": 37, "trees": 304, "rocks": 101,
         "hills": [{ "x": 120, "y": 39, "r": 26, "h": 3 }, { "x": 39, "y": 52, "r": 21, "h": 2 }],
@@ -502,7 +502,7 @@ const DATA = {
       ]
     },
     {
-      "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10",
+      "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10", "mapPos": [318, 192],
       "map": {
         "w": 128, "h": 128, "seed": 31, "trees": 150, "rocks": 40,
         "hills": [{ "x": 28, "y": 40, "r": 18, "h": 3 }, { "x": 108, "y": 100, "r": 16, "h": 2 }],
@@ -561,7 +561,7 @@ const DATA = {
       ]
     },
     {
-      "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "stage11", "join": "noel",
+      "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "stage11", "join": "noel", "mapPos": [262, 104],
       "map": {
         "w": 128, "h": 128, "seed": 41, "trees": 520, "rocks": 50,
         "hills": [{ "x": 64, "y": 64, "r": 14, "h": 2 }, { "x": 104, "y": 24, "r": 14, "h": 3 }],
@@ -624,7 +624,7 @@ const DATA = {
       ]
     },
     {
-      "name": "森の礼拝堂", "text": "礼拝堂を囲む黒鉄兵を追い払う", "music": "stage12",
+      "name": "森の礼拝堂", "text": "礼拝堂を囲む黒鉄兵を追い払う", "music": "stage12", "mapPos": [207, 52],
       "map": {
         "w": 128, "h": 128, "seed": 43, "trees": 300, "rocks": 40,
         "plateaus": [{ "x0": 56, "y0": 32, "x1": 72, "y1": 48, "h": 0, "mat": "floor" }],
@@ -678,7 +678,7 @@ const DATA = {
       ]
     },
     {
-      "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "stage13", "join": "bald",
+      "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "stage13", "join": "bald", "mapPos": [272, 62],
       "map": {
         "w": 160, "h": 160, "seed": 7, "trees": 180, "rocks": 50,
         "hills": [{ "x": 82, "y": 50, "r": 32, "h": 4 }, { "x": 126, "y": 102, "r": 24, "h": 3 }, { "x": 38, "y": 74, "r": 20, "h": 2 }, { "x": 118, "y": 22, "r": 20, "h": 2 }],
@@ -746,7 +746,7 @@ const DATA = {
       ]
     },
     {
-      "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14",
+      "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14", "mapPos": [342, 94],
       "map": {
         "w": 160, "h": 160, "seed": 61, "trees": 180, "rocks": 50,
         "hills": [{ "x": 40, "y": 60, "r": 22, "h": 3 }, { "x": 126, "y": 112, "r": 22, "h": 3 }],
@@ -804,7 +804,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15",
+      "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15", "mapPos": [322, 62],
       "map": {
         "w": 176, "h": 176, "seed": 53, "trees": 220, "rocks": 60,
         "hills": [{ "x": 40, "y": 50, "r": 22, "h": 3 }, { "x": 140, "y": 130, "r": 24, "h": 3 }, { "x": 120, "y": 40, "r": 20, "h": 4 }],
@@ -874,7 +874,7 @@ const DATA = {
       ]
     },
     {
-      "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16",
+      "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16", "mapPos": [394, 100],
       "map": {
         "w": 229, "h": 229, "seed": 67, "trees": 338, "rocks": 101,
         "hills": [{ "x": 78, "y": 52, "r": 31, "h": 3 }, { "x": 174, "y": 169, "r": 29, "h": 2 }],
@@ -934,7 +934,7 @@ const DATA = {
       ]
     },
     {
-      "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "stage17",
+      "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "stage17", "mapPos": [374, 54],
       "map": {
         "w": 240, "h": 240, "seed": 71, "trees": 344, "rocks": 109,
         "hills": [{ "x": 150, "y": 75, "r": 35, "h": 5 }, { "x": 75, "y": 105, "r": 25, "h": 3 }],
@@ -992,7 +992,7 @@ const DATA = {
       ]
     },
     {
-      "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18",
+      "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18", "mapPos": [346, 30],
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1069,7 +1069,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "stage19",
+      "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "stage19", "mapPos": [418, 64],
       "map": {
         "w": 240, "h": 240, "seed": 83, "trees": 109, "rocks": 188,
         "hills": [{ "x": 50, "y": 75, "r": 25, "h": 2 }, { "x": 188, "y": 188, "r": 25, "h": 2 }],
@@ -1131,7 +1131,7 @@ const DATA = {
       ]
     },
     {
-      "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20",
+      "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20", "mapPos": [446, 34],
       "map": {
         "w": 192, "h": 192, "seed": 77, "trees": 160, "rocks": 90,
         "hills": [{ "x": 40, "y": 100, "r": 24, "h": 3 }, { "x": 150, "y": 160, "r": 22, "h": 3 }],
@@ -1640,9 +1640,10 @@ const DATA = {
    "いいえ": "No",
    "味方を選ぶ（ドラッグでまとめて）→ マスで移動・敵で狙う ／ [Esc] 選択を外す ／ [Space] 一時停止 ／ ホイール: 拡大 ／ [WASD]・画面の端・地図: 見る所を動かす": "Select allies (drag for many) → click ground to move, enemy to attack / [Esc] deselect / [Space] pause / Wheel: zoom / [WASD], edge, minimap: scroll",
    "クリック / [Enter] でスタート": "Click / [Enter] to start",
-   "クリック / [↑↓←→] と [Enter] で選ぶ（[←][→] で端からページを変える） ・ [Esc] でタイトルへ": "Click / [↑↓←→] + [Enter] to choose ([←][→] at the edge to turn the page) · [Esc] for title",
-   "◀ {0}〜{1} 面": "◀ Stages {0}–{1}",
-   "{0}〜{1} 面 ▶": "Stages {0}–{1} ▶",
-   "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず": "The armored soldiers won't leave their post. Hit them from afar before they notice us."
+   "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず": "The armored soldiers won't leave their post. Hit them from afar before they notice us.",
+   "[←][→] で進む・戻る ・ [Enter] で出撃 ・ [Esc] でタイトルへ": "[←][→] walk the road · [Enter] sortie · [Esc] title",
+   "⚔ 出撃": "⚔ Sortie",
+   "📺 開く": "📺 Unlock",
+   "📺 広告で開く": "📺 Unlock with ad"
   },
 };

@@ -113,6 +113,9 @@ const CONFIG = {
   POPUP_SEC: 0.8, POPUP_RISE: 22, FLASH_SEC: 0.25, SFX_MIN_GAP: 0.05,
   HURT_BLINK_SEC: 0.15,          // 当たったときに白く光る長さ
   EXIT_BTN_GAP: 10,              // 戦闘中の「ステージ選択」のボタンと「停止」のボタンのあいだ
+  MAP_WALK_SPEED: 140,           // 世界地図でリオが道を歩く速さ（px/秒。画面は 480×270）
+  MAP_WALK_RUSH: 0.6,            // 目指す面が 2 つ以上先なら、1 つ先につきこの割合だけ速く歩く
+  MAP_NODE_R: 6,                 // 世界地図の面の印（丸）の半径
   ASSET_VERSION: 4,              // 絵（html5/assets/）を描き直したら 1 上げる。URL に付けて、ブラウザに残った古い絵を読まないようにする
   // Gemini の絵（html5/assets/units/<art>.png。ROSTER の art があるキャラだけ）のコマの切り替え
   ANIM_WALK_SEC: 0.14,           // 歩きの 1 コマの長さ（立ち → 左足 → 立ち → 右足 と回す）

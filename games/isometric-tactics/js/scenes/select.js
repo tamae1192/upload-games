@@ -1,41 +1,82 @@
 "use strict";
 
-// ===== 場面: ステージ選択。Godot では select.tscn =====
-// 使うもの: CONFIG・STAGES・scene と menuCursor（state.js）・input・juice・stageUnlocked と stageReached と stageNeedsAd と adGroup と save と writeSave（core/save.js）・platform（core/platform.js）
-//           ・drawBattleBase（scenes/battle.js）・drawPanel と drawFace（ui/widgets.js）・ROSTER・startStage（stages/stage.js）・inRect と text と col（core/util.js）・LANGS と lang と setLang（core/lang.js）・drawButton（ui/widgets.js）・drawSprite（sprites.js）
+// ===== 場面: 世界地図（ステージを選ぶ）。Godot では world_map.tscn =====
+// Gemini で描いた地図（assets/worldmap.jpg）の上に、ステージの場所（STAGES の mapPos。480×270 の座標）と道を描き、
+// リオが道を歩いて面から面へ移る。着いた面で Enter（か「出撃」）を押すと、その面が始まる
+// 使うもの: CONFIG・STAGES・scene と menuCursor（state.js）・input・juice・stageUnlocked と stageReached と stageNeedsAd と adGroup と save と writeSave（core/save.js）
+//           ・platform（core/platform.js）・drawPanel と drawButton と drawFace（ui/widgets.js）・ROSTER・startStage（stages/stage.js）
+//           ・inRect と text と keyText と col と dist（core/util.js）・LANGS と lang と setLang（core/lang.js）・drawSprite と unitSheet と drawUnitFrame と assetUrl（sprites.js）
+//           ・POSE と WALK_CYCLE（units/unit_view.js）
+
+// 歩く人の位置: mapAt は道の上の位置（面の番号。3.4 は 4 面と 5 面のあいだの 4 割）。menuCursor が目指す面
+let mapAt = 0, mapWalkT = 0, mapFlip = false, mapBack = false;
 
 function goSelect() {
+  const fromStage = scene === "battle" || scene === "result" || scene === "talk";
+  const next = Math.min(save.cleared, STAGES.length - 1);
   scene = "select";
-  menuCursor = Math.min(save.cleared, STAGES.length - 1);
+  if (fromStage) {   // 戦いから戻ったら、その面に立つ。クリアしていれば次の面へ歩いていく
+    mapAt = game.stageIndex;
+    menuCursor = save.cleared > game.stageIndex ? Math.min(game.stageIndex + 1, STAGES.length - 1) : game.stageIndex;
+  } else { mapAt = menuCursor = next; }
   juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
 }
-// 1 ページに 10 面（2 列 × 5 行。左の列が 1〜5、右の列が 6〜10）。ページは選んでいる面（menuCursor）で決まる
-const SELECT_ROWS = 5, SELECT_PAGE = SELECT_ROWS * 2;
-function selectPage() { return Math.floor(menuCursor / SELECT_PAGE); }
-function pageCount() { return Math.ceil(STAGES.length / SELECT_PAGE); }
-function pageStages() { const p0 = selectPage() * SELECT_PAGE; return STAGES.map((st, i) => i).slice(p0, p0 + SELECT_PAGE); }
-function stageRect(i) {
-  const k = i % SELECT_PAGE, c = Math.floor(k / SELECT_ROWS), r = k % SELECT_ROWS;
-  return { x: CONFIG.WIDTH / 2 - 222 + c * 226, y: 38 + r * 36, w: 218, h: 32 };
+
+// 地図の絵（はじめて使うときに読む。読めるまでは null）
+let worldImg = null, worldOk = false;
+function worldMapImage() {
+  if (!worldImg) { worldImg = new Image(); worldImg.onload = () => { worldOk = true; }; worldImg.src = assetUrl("assets/worldmap.jpg"); }
+  return worldOk ? worldImg : null;
 }
-// ページを切り替えるボタン（0: 前・1: 次）。前・次のページが無ければ出さない
-function pageRect(j) { return { x: CONFIG.WIDTH / 2 + (j ? 40 : -116), y: 220, w: 76, h: 16 }; }
-function pageLabel(j) { const p = selectPage() + (j ? 1 : -1), a = p * SELECT_PAGE + 1, b = Math.min(STAGES.length, a + SELECT_PAGE - 1); return j ? L("{0}〜{1} 面 ▶", a, b) : L("◀ {0}〜{1} 面", a, b); }
-function hasPage(j) { const p = selectPage() + (j ? 1 : -1); return p >= 0 && p < pageCount(); }
-// ページを変える（同じ列・行の面を選んだままにする）
-function turnPage(j) {
-  if (!hasPage(j)) return;
-  menuCursor = Math.min(STAGES.length - 1, menuCursor + (j ? 1 : -1) * SELECT_PAGE);
-  juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 });
+
+function nodePos(i) { const p = STAGES[i].mapPos; return { x: p[0], y: p[1] }; }
+// 道の上の位置 s（小数）の座標
+function routePoint(s) {
+  const i = Math.min(Math.floor(s), STAGES.length - 1), f = s - i, a = nodePos(i), b = nodePos(Math.min(i + 1, STAGES.length - 1));
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
 }
-// 上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
-function langButtonRect() { return { x: CONFIG.WIDTH - 88, y: 8, w: 66, h: 16 }; }
+const mapArrived = () => mapAt === menuCursor;
+// 道を歩いて menuCursor へ近づく（MAP_WALK_SPEED px/秒。面と面のあいだの長さに合わせて進む）
+function walkRoute(dt) {
+  if (mapArrived()) return;
+  const dir = Math.sign(menuCursor - mapAt);
+  let left = CONFIG.MAP_WALK_SPEED * (1 + Math.max(0, Math.abs(menuCursor - mapAt) - 1) * CONFIG.MAP_WALK_RUSH) * dt;   // 遠い面へは速く
+  while (left > 0 && !mapArrived()) {
+    const k = dir > 0 ? Math.floor(mapAt) : Math.ceil(mapAt) - 1;   // いま歩いている区間（k 面 → k+1 面）
+    const a = nodePos(k), b = nodePos(k + 1), len = Math.max(1, dist(a.x, a.y, b.x, b.y));
+    mapFlip = (b.x - a.x) * dir < 0; mapBack = (b.y - a.y) * dir < 0;
+    const goal = dir > 0 ? Math.min(k + 1, menuCursor) : Math.max(k, menuCursor);
+    const need = Math.abs(goal - mapAt) * len;
+    if (need <= left) { left -= need; mapAt = goal; } else { mapAt += dir * left / len; left = 0; }
+  }
+  mapWalkT += dt;
+  if (mapArrived()) juice.sfx({ type: "square", freq: 990, dur: 0.04, vol: 0.05 });
+}
+// 歩いて行ける面か（前の面をクリアしてあれば、広告で開く面にも立てる）
+const canWalkTo = i => i >= 0 && i < STAGES.length && stageReached(i);
+function walkTo(i) {
+  if (!canWalkTo(i)) { juice.sfx({ type: "square", freq: 160, dur: 0.12, vol: 0.06 }); return; }
+  if (i !== menuCursor) juice.sfx({ type: "square", freq: 660, dur: 0.04, vol: 0.05 });
+  menuCursor = i;
+}
+function nodeAt(x, y) {
+  for (let i = 0; i < STAGES.length; i++) { const p = nodePos(i); if (dist(x, y, p.x, p.y) <= CONFIG.MAP_NODE_R + 3) return i; }
+  return -1;
+}
+
+// 面の説明の窓: 右下（地図の森。面の印が無い所）に出す
+function infoBox() { const w = 250, h = 54; return { x: CONFIG.WIDTH - w - 6, y: CONFIG.HEIGHT - h - 6, w, h }; }
+function sortieRect() { const b = infoBox(); return { x: b.x + b.w - 66, y: b.y + 20, w: 60, h: 17 }; }
+
+// 左上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
+function langButtonRect() { return { x: 8, y: 8, w: 66, h: 16 }; }   // 左上（右上は城の面と全画面のボタン）
 function langRect(j) { return { x: CONFIG.WIDTH / 2 - 60, y: 112 + j * 24, w: 120, h: 19 }; }
-let langOpen = false;
-function openLang() { langOpen = true; menuCursor = LANGS.findIndex(([id]) => id === lang()); juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
-function closeLang() { langOpen = false; menuCursor = 0; }
+// 窓（言葉・広告）は menuCursor をボタンの選びに使うので、開く前の面を mapKeep に取っておき、閉じたら戻す
+let langOpen = false, mapKeep = 0;
+function openLang() { mapKeep = menuCursor; langOpen = true; menuCursor = LANGS.findIndex(([id]) => id === lang()); juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
+function closeLang() { langOpen = false; menuCursor = mapKeep; }
 function chooseLang(j) {
-  setLang(LANGS[j][0]); langOpen = false; menuCursor = 0;
+  setLang(LANGS[j][0]); langOpen = false; menuCursor = mapKeep;
   juice.sfx({ type: "square", freq: 880, freqEnd: 1320, dur: 0.1, vol: 0.07 });
 }
 function drawLangWindow(ctx) {
@@ -56,8 +97,8 @@ function drawLangWindow(ctx) {
 // 広告でステージを開く窓（docs/detail/ads.md）。adWin: 開くまとまり { first, last } か null。adMsg: 結果の一言
 let adWin = null, adMsg = "";
 function adRect(j) { return { x: CONFIG.WIDTH / 2 - 70 + j * 74, y: 166, w: 66, h: 19 }; }
-function openAdWin(i) { adWin = adGroup(i); adMsg = ""; menuCursor = 0; juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
-function closeAdWin() { if (platform.busy) return; menuCursor = adWin.first; adWin = null; }
+function openAdWin(i) { mapKeep = menuCursor; adWin = adGroup(i); adMsg = ""; menuCursor = 0; juice.sfx({ type: "square", freq: 660, dur: 0.05, vol: 0.06 }); }
+function closeAdWin() { if (platform.busy) return; menuCursor = mapKeep; adWin = null; }
 function chooseAd(j) {
   if (platform.busy) return;
   if (j === 1) { closeAdWin(); return; }
@@ -93,9 +134,74 @@ function pickStage(i) {
   startStage(i);
 }
 
+// 地図を描く: 絵・道・面の印・歩く人
+function drawWorld(ctx) {
+  const img = worldMapImage();
+  if (img) ctx.drawImage(img, 0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
+  else { ctx.fillStyle = col("8"); ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT); }
+  // 道: 行ける所までは明るい線、その先は薄い点線
+  ctx.lineCap = "round";
+  for (let i = 0; i + 1 < STAGES.length; i++) {
+    const a = nodePos(i), b = nodePos(i + 1), open = canWalkTo(i + 1);
+    ctx.setLineDash(open ? [] : [2, 3]);
+    ctx.strokeStyle = "rgba(20,16,24,0.8)"; ctx.lineWidth = open ? 4 : 3;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    ctx.strokeStyle = open ? col("2") : "rgba(220,220,230,0.55)"; ctx.lineWidth = open ? 2 : 1;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  // 面の印: クリア済みは金・次に遊ぶ面は白く光る・広告で開く面は橙・まだ行けない面は灰
+  const R = CONFIG.MAP_NODE_R, m = input.mouse, hover = !adWin && !langOpen && m.inside ? nodeAt(m.x, m.y) : -1;
+  STAGES.forEach((st, i) => {
+    const p = nodePos(i), cleared = i < save.cleared, reach = canWalkTo(i), ad = reach && stageNeedsAd(i);
+    const fill = cleared ? col("2") : ad ? col("3") : reach ? col("1") : "#6b6f80";
+    if (reach && !cleared && !ad) {   // 次に遊ぶ面は輪が広がる
+      const t = (performance.now() / 900) % 1;
+      ctx.globalAlpha = 1 - t; ctx.strokeStyle = col("1"); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(p.x, p.y, R + 2 + t * 6, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = col("0"); ctx.beginPath(); ctx.arc(p.x, p.y, R + 1.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(p.x, p.y, R, 0, Math.PI * 2); ctx.fill();
+    if (i === menuCursor || i === hover) { ctx.strokeStyle = col(i === menuCursor ? "2" : "1"); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, R + 3, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = col(reach ? "0" : "f"); ctx.font = "bold 7px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(i + 1), p.x, p.y + 0.5); ctx.textBaseline = "alphabetic";
+  });
+  // マウスを重ねた面の名前（選んでいる面は下の窓に出るので出さない）
+  if (hover >= 0 && hover !== menuCursor) {
+    const p = nodePos(hover), name = canWalkTo(hover) ? `${hover + 1}. ${L(STAGES[hover].name)}` : `${hover + 1}. ${L("？？？")}`;
+    text(ctx, name, p.x, p.y - R - 5, { size: 7, bold: true, align: "center", outline: 2 });
+  }
+  // 歩く人（リオ）。Gemini の絵があれば歩くコマ、無ければドット絵
+  const w = routePoint(mapAt), sheet = unitSheet("rio");
+  ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.beginPath(); ctx.ellipse(w.x, w.y - 1, 6, 2.5, 0, 0, Math.PI * 2); ctx.fill();
+  if (sheet) {
+    const frame = (mapBack ? 8 : 0) + (mapArrived() ? POSE.stand : WALK_CYCLE[Math.floor(mapWalkT / CONFIG.ANIM_WALK_SEC) % 4]);
+    ctx.save(); ctx.translate(w.x, w.y - 1); ctx.scale(CONFIG.UNIT_ART_DOT, CONFIG.UNIT_ART_DOT);
+    drawUnitFrame(ctx, sheet, frame, 0, 2, mapFlip); ctx.restore();
+  } else drawSprite(ctx, "fighter", w.x - 6, w.y - 18);
+}
+
+// 選んだ面の説明の窓（番号と名前・中身・加わる仲間・出撃のボタン・操作の案内）
+function drawInfo(ctx) {
+  const i = menuCursor, st = STAGES[i], b = infoBox(), open = stageUnlocked(i), ad = stageReached(i) && stageNeedsAd(i);
+  drawPanel(ctx, b, true, "9");
+  let x = b.x + 6;
+  if (st.join && open) { drawFace(ctx, st.join, b.x + 5, b.y + 5, 30); x = b.x + 40; }
+  text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, x, b.y + 14, { size: 9, bold: true, color: "2", maxWidth: b.w - (x - b.x) - 72 });
+  const right = ad ? (L("📺 広告で開く")) : i < save.cleared ? "クリア済み" : st.join && open ? (ROSTER[st.join].hero ? "" : "＋") + L(ROSTER[st.join].name) : "";
+  if (right) text(ctx, right, b.x + b.w - 6, b.y + 13, { size: 6, align: "right", color: ad ? "3" : i < save.cleared ? "5" : "c" });
+  text(ctx, open ? st.text : ad ? "広告を見ると開く" : "前のステージをクリアすると開く", x, b.y + 28, { size: 7, color: "1", maxWidth: b.w - (x - b.x) - 72 });
+  if (open || ad) {
+    const r = sortieRect(), on = mapArrived() && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
+    ctx.globalAlpha = mapArrived() ? 1 : 0.5;
+    drawButton(ctx, r, ad ? "📺 開く" : "⚔ 出撃", { size: 8, on });
+    ctx.globalAlpha = 1;
+  }
+  keyText(ctx, "[←][→] で進む・戻る ・ [Enter] で出撃 ・ [Esc] でタイトルへ", b.x + 6, b.y + b.h - 6, { size: 6, color: "d" });
+}
+
 const selectScene = {
   update(dt) {
-    cam.x += 10 * dt; cam.y += 4 * dt;
     if (adWin) {   // 広告の窓が開いている間は、窓だけを動かす
       if (input.justPressed("left") || input.justPressed("right")) menuCursor = 1 - menuCursor;
       if (input.justPressed("action")) chooseAd(menuCursor);
@@ -110,47 +216,17 @@ const selectScene = {
       if (input.justPressed("menu") || input.justPressed("cancel")) closeLang();
       return;
     }
-    // ↑↓: ページの中で上下（端で回る）。←→: 列を移る。左の列で ← なら前のページ、右の列で → なら次のページ
-    const p0 = selectPage() * SELECT_PAGE, n = Math.min(SELECT_PAGE, STAGES.length - p0), k = menuCursor - p0;
-    if (input.justPressed("up")) menuCursor = p0 + (k + n - 1) % n;
-    if (input.justPressed("down")) menuCursor = p0 + (k + 1) % n;
-    const col2 = k >= SELECT_ROWS;
-    if (input.justPressed("left")) { if (col2) menuCursor -= SELECT_ROWS; else if (hasPage(0)) { turnPage(0); menuCursor += SELECT_ROWS; } }
-    if (input.justPressed("right")) { if (!col2 && k + SELECT_ROWS < n) menuCursor += SELECT_ROWS; else if (col2 && hasPage(1)) { turnPage(1); menuCursor = Math.min(STAGES.length - 1, menuCursor - SELECT_ROWS); } }
-    if (input.justPressed("action")) pickStage(menuCursor);
+    // → ↑: 次の面へ ・ ← ↓: 前の面へ（道は左下の村から右上の城へ続く）
+    if (input.justPressed("right") || input.justPressed("up")) walkTo(menuCursor + 1);
+    if (input.justPressed("left") || input.justPressed("down")) walkTo(menuCursor - 1);
+    if (input.justPressed("action")) { if (mapArrived()) pickStage(menuCursor); else mapAt = menuCursor; }   // 歩いている途中なら、すぐ着く
     if (input.justPressed("menu") || input.justPressed("cancel")) scene = "title";
+    walkRoute(dt);
   },
   draw(ctx) {
-    drawBattleBase(ctx, false);
-    ctx.fillStyle = "rgba(10,10,20,0.6)"; ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
-    text(ctx, "ステージ選択", CONFIG.WIDTH / 2, 26, { size: 12, bold: true, align: "center", color: "2", outline: 3 });
-    for (const i of pageStages()) {
-      const st = STAGES[i], r = stageRect(i), open = stageUnlocked(i);
-      const hover = !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
-      const ad = stageReached(i) && stageNeedsAd(i), g = ad ? adGroup(i) : null;
-      if (hover) menuCursor = i;
-      drawPanel(ctx, r, menuCursor === i, open ? "9" : "f");
-      // 上の行: 番号と名前・右に（仲間が加わるなら顔と名前・クリア済み・広告）。下の行: 中身のひとこと（開いている面だけ）
-      const fx = 32;
-      if (st.join && open) drawFace(ctx, st.join, r.x + 4, r.y + 3, 26);
-      text(ctx, `${i + 1}. ${L(open || ad ? st.name : "？？？")}`, r.x + fx, r.y + 13, { size: 9, bold: true, color: open ? "1" : "e", maxWidth: 112 });
-      const right = ad ? (g.first === g.last ? L("📺 広告で {0} 面を開く", g.first + 1) : L("📺 広告で {0}〜{1} 面を開く", g.first + 1, g.last + 1))
-        : i < save.cleared ? "クリア済み" : st.join && open ? (ROSTER[st.join].hero ? "" : "＋") + L(ROSTER[st.join].name) : "";
-      if (right) text(ctx, right, r.x + r.w - 5, r.y + 12, { size: 6, align: "right", color: ad ? "3" : i < save.cleared ? "5" : "c" });
-      if (open) text(ctx, st.text, r.x + fx, r.y + 25, { size: 6, color: "d", maxWidth: r.w - fx - 6 });
-    }
-    // ページの切り替え（前・次のボタンと、真ん中に「1 / 2」）
-    for (const j of [0, 1]) {
-      if (!hasPage(j)) continue;
-      const r = pageRect(j), on = !adWin && !langOpen && input.mouse.inside && inRect(input.mouse.x, input.mouse.y, r);
-      drawButton(ctx, r, pageLabel(j), { size: 7, on });
-    }
-    text(ctx, `${selectPage() + 1} / ${pageCount()}`, CONFIG.WIDTH / 2, 231, { size: 8, bold: true, align: "center", color: "2", outline: 2 });
-    // 選んでいる面が開いていなければ、開き方
-    const cur = STAGES[menuCursor];
-    if (cur && !adWin && !langOpen && !stageUnlocked(menuCursor)) text(ctx, stageReached(menuCursor) ? "広告を見ると開く" : "前のステージをクリアすると開く", CONFIG.WIDTH / 2, 251, { size: 7, align: "center", color: "2", outline: 2 });
-    keyText(ctx, "クリック / [↑↓←→] と [Enter] で選ぶ（[←][→] で端からページを変える） ・ [Esc] でタイトルへ", CONFIG.WIDTH / 2, 264, { size: 6, align: "center", color: "d", outline: 2 });
-    // 右上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
+    drawWorld(ctx);
+    if (!adWin && !langOpen) drawInfo(ctx);
+    // 左上の Language（どちらの言葉でも英語で出す。日本語が読めない人も見つけられるように）
     const lr = langButtonRect();
     drawPanel(ctx, lr, input.mouse.inside && inRect(input.mouse.x, input.mouse.y, lr), "f");
     drawSprite(ctx, "icon_lang", lr.x + 4, lr.y + 4);
@@ -167,7 +243,10 @@ const selectScene = {
       return;
     }
     if (inRect(x, y, langButtonRect())) { openLang(); return; }
-    for (const j of [0, 1]) if (hasPage(j) && inRect(x, y, pageRect(j))) { turnPage(j); return; }
-    for (const i of pageStages()) if (inRect(x, y, stageRect(i))) pickStage(i);
+    if (inRect(x, y, sortieRect())) { if (mapArrived()) pickStage(menuCursor); return; }
+    const i = nodeAt(x, y);
+    if (i < 0) return;
+    if (i === menuCursor && mapArrived()) pickStage(i);   // 立っている面をもう一度押すと出撃
+    else walkTo(i);
   },
 };
