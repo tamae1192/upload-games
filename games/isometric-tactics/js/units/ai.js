@@ -23,7 +23,7 @@ function think(u) {
     return;
   }
   if (!u.aggro) {
-    if (nearestFoe(u, CONFIG.AGGRO_RANGE)) u.aggro = true;
+    if (nearestFoe(u, u.sight)) u.aggro = true;
     else return;
   }
   // ゲストは、近くに敵がいなければ主人公について行く

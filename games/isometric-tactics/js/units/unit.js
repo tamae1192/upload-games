@@ -29,6 +29,7 @@ function spawnUnit(id, team, x, y, opts = {}) {
     swingT: 0, hurtPoseT: 0, walkT: 0, windup: false, spinT: 0,   // 絵のコマ（units/unit_view.js の unitPose）
     auto: team !== "ally", aggro: team !== "enemy" || !!opts.aggro || !!opts.hunt || !!r.hunt, hold: !!opts.hold,
     hunt: !!opts.hunt || !!r.hunt,   // 索敵の外からでも、最初から向かってくる
+    sight: opts.sight || CONFIG.AGGRO_RANGE,   // この距離に相手が来たら動き出す（ステージの opts の sight で、持ち場を守る兵を狭くできる）
     thinkT: Math.random() * CONFIG.AI_THINK_SEC, aiTarget: null,
   };
   u.hp = u.maxHp;

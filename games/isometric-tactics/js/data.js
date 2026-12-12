@@ -33,7 +33,7 @@ const DATA = {
       ]
     },
     "sera": {
-      "name": "セラ", "art": "sera", "kind": "mage", "face": "face_long", "colors": { "T": "9", "H": "d", "C": "6", "G": "2", "L": "6" },
+      "name": "セラ", "art": "sera", "kind": "mage", "face": "face_long", "colors": { "T": "9", "H": "d", "C": "6", "G": "2", "L": "6" }, "rangeMul": 1.5,
       "role": "詠唱して範囲に魔法を落とす。固まった敵に強い",
       "joinLines": [
         "セラです。まだ見習いですけど……魔法なら、がんばります！",
@@ -72,7 +72,7 @@ const DATA = {
     "youth": { "name": "村の若者", "art": "youth", "kind": "fighter", "mob": true, "face": "face_short", "colors": { "T": "g" }, "hpMul": 0.6, "atkMul": 0.6, "role": "1 面で村を守る若者。剣で斬るが、まだ弱い" },
     "guardsman": { "name": "関所の衛兵", "art": "guardsman", "kind": "knight", "mob": true, "face": "face_helm", "colors": { "T": "g" }, "hpMul": 0.8, "atkMul": 0.8, "role": "ガドの部下。盾で正面を受ける" },
     "hunter": { "name": "猟師", "art": "hunter", "kind": "archer", "mob": true, "face": "face_bandana", "colors": { "T": "g" }, "hpMul": 0.9, "atkMul": 0.8, "role": "ミナの村の猟師。遠くから矢を撃つ" },
-    "apprentice": { "name": "見習い魔導士", "art": "apprentice", "kind": "mage", "mob": true, "face": "face_hood", "colors": { "T": "g" }, "hpMul": 0.8, "atkMul": 0.7, "role": "セラの弟弟子。範囲に魔法を落とす" },
+    "apprentice": { "name": "見習い魔導士", "art": "apprentice", "kind": "mage", "mob": true, "face": "face_hood", "colors": { "T": "g" }, "hpMul": 0.8, "atkMul": 0.7, "rangeMul": 1.5, "role": "セラの弟弟子。範囲に魔法を落とす" },
     "rogue": { "name": "盗賊仲間", "art": "rogue", "kind": "thief", "mob": true, "face": "face_bandana", "colors": { "T": "g" }, "hpMul": 0.8, "atkMul": 0.8, "role": "ルゥの昔の仲間。背後の一撃が重い" },
     "nun": { "name": "礼拝堂の修道女", "art": "nun", "kind": "healer", "mob": true, "face": "face_hood", "colors": { "T": "g" }, "hpMul": 0.8, "atkMul": 0.7, "role": "ノエルの礼拝堂の修道女。仲間を治す" },
     "patrol": { "name": "見回りの騎士", "art": "patrol", "kind": "knight", "mob": true, "face": "face_helm", "colors": { "T": "g" }, "hpMul": 0.9, "atkMul": 0.9, "role": "バルドの部下。盾で正面を受ける" },
@@ -354,27 +354,27 @@ const DATA = {
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
-        "roads": [{ "x0": 14, "y0": 96, "x1": 18, "y1": 99 }],
-        "clear": [{ "x": 16, "y": 96, "r": 10 }, { "x": 56, "y": 56, "r": 10 }, { "x": 76, "y": 30, "r": 10 }]
+        "roads": [{ "x0": 28, "y0": 82, "x1": 32, "y1": 85 }],
+        "clear": [{ "x": 30, "y": 82, "r": 10 }, { "x": 56, "y": 56, "r": 10 }, { "x": 76, "y": 30, "r": 10 }]
       },
       "units": [
-        ["rio", "ally", 16, 96],
-        ["gado", "ally", 20, 92],
-        ["mina", "ally", 12, 100],
-        ["sera", "ally", 8, 90, { "late": true }],
-        ["guardsman", "ally", 20, 101],
-        ["guardsman", "ally", 18, 103],
-        ["hunter", "ally", 14, 103],
-        ["hunter", "ally", 10, 99],
-        ["guard", "enemy", 53, 53],
-        ["guard", "enemy", 57, 53],
-        ["guard", "enemy", 53, 57],
-        ["guard", "enemy", 57, 57],
-        ["guard", "enemy", 61, 55],
-        ["guard", "enemy", 55, 61],
-        ["guard", "enemy", 74, 28],
-        ["guard", "enemy", 78, 32],
-        ["guard", "enemy", 80, 26]
+        ["rio", "ally", 30, 82],
+        ["gado", "ally", 34, 78],
+        ["mina", "ally", 26, 86],
+        ["sera", "ally", 22, 76, { "late": true }],
+        ["guardsman", "ally", 34, 87],
+        ["guardsman", "ally", 32, 89],
+        ["hunter", "ally", 28, 89],
+        ["hunter", "ally", 24, 85],
+        ["guard", "enemy", 53, 53, { "sight": 12 }],
+        ["guard", "enemy", 57, 53, { "sight": 12 }],
+        ["guard", "enemy", 53, 57, { "sight": 12 }],
+        ["guard", "enemy", 57, 57, { "sight": 12 }],
+        ["guard", "enemy", 61, 55, { "sight": 12 }],
+        ["guard", "enemy", 55, 61, { "sight": 12 }],
+        ["guard", "enemy", 74, 28, { "sight": 12 }],
+        ["guard", "enemy", 78, 32, { "sight": 12 }],
+        ["guard", "enemy", 80, 26, { "sight": 12 }]
       ],
       "intro": [
         { "who": "mina", "text": "谷の真ん中に鎧の兵が固まってる。……私の矢、盾に止められるわ" },
@@ -382,10 +382,10 @@ const DATA = {
         { "who": "rio", "text": "まとめて吹き飛ばせる何かがあればな……" }
       ],
       "events": [
-        { "when": { "at": [32, 82], "r": 6, "time": 10 }, "join": "sera", "talk": [
+        { "when": { "at": [40, 70], "r": 6, "time": 10 }, "join": "sera", "talk": [
           { "who": "sera", "text": "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！" },
           { "who": "sera", "text": "師匠が、黒鉄の人たちに連れていかれて……。取り返したくて、ずっと練習してたんです" },
-          { "who": "mina", "text": "鎧の兵は足が遅いわ。近づかれる前に、何発か落とせるはず" },
+          { "who": "mina", "text": "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず" },
           { "who": "sera", "text": "はい！ ……あの、もし外したら、ごめんなさい！" },
           { "who": "rio", "text": "外したら、俺が斬る。思いっきりやってくれ" }
         ] }
@@ -1632,7 +1632,6 @@ const DATA = {
    "谷の真ん中に鎧の兵が固まってる。……私の矢、盾に止められるわ": "Armored soldiers are bunched up in the middle of the valley. ...My arrows will just bounce off their shields.",
    "盾の壁だな。正面からぶつかれば、こちらが持たん": "A wall of shields. If we hit them head-on, we won't last.",
    "あ、あの！ 固まっている所なら、私の魔法でまとめて焼けます！ 盾でも防げません！": "U-um! If they're bunched up, my magic can burn them all at once! Shields can't stop it!",
-   "鎧の兵は足が遅いわ。近づかれる前に、何発か落とせるはず": "Armored soldiers are slow. You should be able to drop a few before they reach us.",
    "谷に固まった鎧の兵を倒す": "Defeat the armored soldiers massed in the valley",
    "◀ ステージ選択": "◀ Stages",
    "ステージ選択に戻りますか？": "Return to stage select?",
@@ -1643,6 +1642,7 @@ const DATA = {
    "クリック / [Enter] でスタート": "Click / [Enter] to start",
    "クリック / [↑↓←→] と [Enter] で選ぶ（[←][→] で端からページを変える） ・ [Esc] でタイトルへ": "Click / [↑↓←→] + [Enter] to choose ([←][→] at the edge to turn the page) · [Esc] for title",
    "◀ {0}〜{1} 面": "◀ Stages {0}–{1}",
-   "{0}〜{1} 面 ▶": "Stages {0}–{1} ▶"
+   "{0}〜{1} 面 ▶": "Stages {0}–{1} ▶",
+   "鎧の兵は持ち場から動かないわ。気づかれる前に、遠くから落とせるはず": "The armored soldiers won't leave their post. Hit them from afar before they notice us."
   },
 };
