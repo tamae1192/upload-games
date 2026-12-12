@@ -90,7 +90,7 @@ function strike(u, target, from, mul = 1, sure = false) {
   const shield = side === "front" && kt.guard && ka.attack !== "magic";
   const guard = !shield ? 1 : ka.attack === "shot" ? (kt.guardShot || kt.guard) : kt.guard;
   const bonus = side === "back" ? (ka.backMul || CONFIG.BACK_BONUS) : side === "side" ? CONFIG.SIDE_BONUS : guard;
-  if (shield) juice.popup(head.x + 8, head.y + 6, "盾", "d", 6);
+  if (shield) juice.popupIcon(head.x + 8, head.y + 6, "pop_shield");
   // 剣士（turnOnHit）は、側面・背面から近くで斬られたら振り向く。背後を取ったシーフも、2 回目からは正面になる
   if (kt.turnOnHit && side !== "front" && ka.attack === "melee") faceToward(target, from.x, from.y);
   const amount = u.atk * mul * bonus * Math.max(0.3, 1 + dh * CONFIG.HEIGHT_POWER) * (1 + (Math.random() * 2 - 1) * CONFIG.DAMAGE_RAND);
@@ -118,7 +118,6 @@ function damage(target, amount, by, side = "front") {
   const head = headPos(target), foot = { x: isoX(target.x, target.y), y: isoY(target.x, target.y) - unitHeightPx(target) - 8 };
   const color = target.team === "enemy" ? "1" : "3";
   juice.popup(head.x, head.y, String(amount), side === "back" ? "2" : color, side === "back" ? 10 : 8);
-  if (side === "back") juice.popup(head.x, head.y - 9, "背後!", "2", 7);
   juice.burst(foot.x, foot.y, target.team === "enemy" ? "3" : "4", side === "back" ? 14 : 8);
   juice.sfx({ type: "square", freq: 220, freqEnd: 90, dur: 0.08, vol: 0.08, key: "hit" });
   if (side === "back") { juice.hitstop(); juice.shake(); }

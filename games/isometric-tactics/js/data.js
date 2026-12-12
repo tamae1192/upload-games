@@ -1355,8 +1355,6 @@ const DATA = {
    " ・ ゲスト（自動）": " · Guest (auto)",
    "スキップ ▶▶": "Skip ▶▶",
    "ミス": "Miss",
-   "盾": "Block",
-   "背後!": "Back!",
    "剣士": "Fighter",
    "ナイト": "Knight",
    "シーフ": "Thief",

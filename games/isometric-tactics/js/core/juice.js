@@ -1,7 +1,7 @@
 "use strict";
 
 // ===== 手触りの演出（ヒットストップ・揺れ・粒・浮く文字・画面の光・音）。Godot では autoload の Juice =====
-// 使うもの: CONFIG・platform（音を鳴らしてよいか）・PALETTE・col と text（core/util.js）
+// 使うもの: CONFIG・platform（音を鳴らしてよいか）・PALETTE・col と text（core/util.js）・SPRITES と drawSprite（sprites.js。popupIcon）
 // 粒と浮く文字の位置はマップの上の画面座標（カメラの変換の中で描く）
 const juice = {
   hitstopLeft: 0, shakePower: 0, particles: [], popups: [], flashLeft: 0, flashColor: "4",
@@ -15,6 +15,10 @@ const juice = {
     }
   },
   // 浮き上がって消える文字（ダメージの数字など）
+  // 文字の代わりに小さなドット絵（SPRITES の名前）を浮かべる
+  popupIcon(x, y, sprite) {
+    this.popups.push({ x, y, sprite, life: CONFIG.POPUP_SEC });
+  },
   popup(x, y, str, color = "1", size = 8) {
     this.popups.push({ x, y, str, color, size, life: CONFIG.POPUP_SEC });
   },
@@ -67,7 +71,8 @@ const juice = {
     for (const p of this.particles) { ctx.fillStyle = p.color; ctx.fillRect(p.x - 0.5, p.y - 0.5, 1.5, 1.5); }
     for (const p of this.popups) {
       ctx.globalAlpha = Math.min(1, p.life / CONFIG.POPUP_SEC * 2);
-      text(ctx, p.str, p.x, p.y, { size: p.size, bold: true, color: p.color, align: "center", outline: 2 });
+      if (p.sprite) { const s = SPRITES[p.sprite]; drawSprite(ctx, p.sprite, Math.round(p.x - s[0].length / 2), Math.round(p.y - s.length)); }
+      else text(ctx, p.str, p.x, p.y, { size: p.size, bold: true, color: p.color, align: "center", outline: 2 });
     }
     ctx.globalAlpha = 1;
   },
