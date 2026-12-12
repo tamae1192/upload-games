@@ -139,17 +139,16 @@ function drawWorld(ctx) {
   const img = worldMapImage();
   if (img) ctx.drawImage(img, 0, 0, CONFIG.WIDTH, CONFIG.HEIGHT);
   else { ctx.fillStyle = col("8"); ctx.fillRect(0, 0, CONFIG.WIDTH, CONFIG.HEIGHT); }
-  // 道: 行ける所までは明るい線、その先は薄い点線
-  ctx.lineCap = "round";
+  // 道: 面と面を点線で結ぶ。行ける所までは金の点、その先は薄い灰の点。点は黒い縁で地図に埋もれないようにする
   for (let i = 0; i + 1 < STAGES.length; i++) {
     const a = nodePos(i), b = nodePos(i + 1), open = canWalkTo(i + 1);
-    ctx.setLineDash(open ? [] : [2, 3]);
-    ctx.strokeStyle = "rgba(20,16,24,0.8)"; ctx.lineWidth = open ? 4 : 3;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    ctx.strokeStyle = open ? col("2") : "rgba(220,220,230,0.55)"; ctx.lineWidth = open ? 2 : 1;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    const len = dist(a.x, a.y, b.x, b.y), gap = CONFIG.MAP_DOT_GAP, n = Math.max(1, Math.floor((len - CONFIG.MAP_NODE_R * 2) / gap));
+    for (let k = 1; k < n; k++) {   // 両端の印の下は打たない
+      const f = (CONFIG.MAP_NODE_R + k * (len - CONFIG.MAP_NODE_R * 2) / n) / len, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+      ctx.fillStyle = "rgba(20,16,24,0.85)"; ctx.beginPath(); ctx.arc(x, y, open ? 2 : 1.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = open ? col("2") : "rgba(220,220,230,0.6)"; ctx.beginPath(); ctx.arc(x, y, open ? 1.2 : 0.9, 0, Math.PI * 2); ctx.fill();
+    }
   }
-  ctx.setLineDash([]);
   // 面の印: クリア済みは金・次に遊ぶ面は白く光る・広告で開く面は橙・まだ行けない面は灰
   const R = CONFIG.MAP_NODE_R, m = input.mouse, hover = !adWin && !langOpen && m.inside ? nodeAt(m.x, m.y) : -1;
   STAGES.forEach((st, i) => {
