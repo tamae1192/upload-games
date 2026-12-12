@@ -30,14 +30,10 @@ function updateChests(dt) {
     juice.sfx({ type: "square", freq: 1320, dur: 0.25, vol: 0.08, delay: 0.16 });
   }
 }
-// 宝箱を 1 つ描く（px, py は足もと）。閉じている間はときどき光り、開けたら中の物の絵と名前が浮かんで消える
+// 宝箱を 1 つ描く（px, py は足もと）。閉じている間は置いてあるだけ（光らせない）。開けたら中の物の絵と名前が浮かんで消える
 function drawChest(ctx, c, px, py) {
-  drawItemArt(ctx, c.open ? 1 : 0, c.open ? "chest_open" : "chest", px, py - 6);
-  if (!c.open) {
-    const t = (performance.now() / 1000 + c.x * 0.37) % CONFIG.CHEST_SHINE_SEC;
-    if (t < 0.3) { ctx.globalAlpha = 1 - t / 0.3; ctx.fillStyle = "#fff"; ctx.fillRect(px + 4, py - 13, 1, 3); ctx.fillRect(px + 3, py - 12, 3, 1); ctx.globalAlpha = 1; }
-    return;
-  }
+  drawItemArt(ctx, c.open ? 1 : 0, c.open ? "chest_open" : "chest", px, py - 5, CONFIG.CHEST_SCALE);
+  if (!c.open) return;
   if (c.openT > CONFIG.CHEST_FLOAT_SEC) return;
   const k = c.openT / CONFIG.CHEST_FLOAT_SEC, y = py - 14 - k * 14;
   ctx.globalAlpha = Math.min(1, (1 - k) * 2);

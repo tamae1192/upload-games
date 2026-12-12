@@ -983,8 +983,8 @@ function itemSheet() {
   return itemOk ? itemImg : null;
 }
 // items.png のコマ frame を、真ん中を (cx, cy) にして描く。読めていなければ SPRITES の fallback を描く
-function drawItemArt(ctx, frame, fallback, cx, cy) {
-  const img = itemSheet(), C = CONFIG.ITEM_CELL, s = CONFIG.UNIT_ART_DOT;
+function drawItemArt(ctx, frame, fallback, cx, cy, scale = 1) {
+  const img = itemSheet(), C = CONFIG.ITEM_CELL, s = CONFIG.UNIT_ART_DOT * scale;
   if (!img) { const z = spriteSize(fallback); drawSprite(ctx, fallback, Math.round(cx - z.w / 2), Math.round(cy - z.h / 2)); return; }
   ctx.drawImage(img, (frame % 6) * C, Math.floor(frame / 6) * C, C, C, cx - C * s / 2, cy - C * s / 2, C * s, C * s);
 }

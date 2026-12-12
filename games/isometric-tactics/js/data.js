@@ -117,7 +117,7 @@ const DATA = {
   stages: [
     {
       "name": "村はずれの森道", "text": "村を荒らす黒鉄の新兵を追い払う", "music": "stage01", "join": "rio", "mapPos": [96, 238],
-      "reward": "leather", "chests": [[20, 37, "iron_sword"]],
+      "reward": "leather", "chests": [[26, 25, "iron_sword"]],
       "map": {
         "w": 72, "h": 72, "seed": 3, "trees": 60, "rocks": 14,
         "hills": [{ "x": 54, "y": 22, "r": 14, "h": 2 }],
@@ -160,7 +160,7 @@ const DATA = {
     },
     {
       "name": "森の抜け道", "text": "森を抜ける道の黒鉄兵を追い払う", "music": "stage02", "join": "gado", "mapPos": [118, 212],
-      "reward": "knight_lance", "chests": [[21, 40, "guard_charm"]],
+      "reward": "knight_lance", "chests": [[9, 40, "guard_charm"]],
       "map": {
         "w": 80, "h": 80, "seed": 5, "trees": 90, "rocks": 18,
         "hills": [{ "x": 58, "y": 24, "r": 12, "h": 2 }],
@@ -206,7 +206,7 @@ const DATA = {
     },
     {
       "name": "川沿いの関所", "text": "関所を占拠した黒鉄兵を倒す", "music": "stage03", "mapPos": [135, 196],
-      "reward": "gale_boots", "chests": [[46, 73, "leather"]],
+      "reward": "gale_boots", "chests": [[38, 88, "leather"]],
       "map": {
         "w": 96, "h": 96, "seed": 11, "trees": 90, "rocks": 24,
         "hills": [{ "x": 70, "y": 24, "r": 16, "h": 2 }, { "x": 24, "y": 30, "r": 14, "h": 3 }],
@@ -243,7 +243,7 @@ const DATA = {
     },
     {
       "name": "関所の渡し場", "text": "渡し場に居座る黒鉄兵を追い払う", "music": "stage04", "mapPos": [160, 176],
-      "reward": "chain_mail", "chests": [[27, 48, "power_ring"]],
+      "reward": "chain_mail", "chests": [[13, 39, "power_ring"]],
       "map": {
         "w": 96, "h": 96, "seed": 13, "trees": 80, "rocks": 20,
         "hills": [{ "x": 70, "y": 70, "r": 14, "h": 2 }],
@@ -287,7 +287,7 @@ const DATA = {
     },
     {
       "name": "見張りの丘", "text": "丘の上の弓兵を倒す", "music": "stage05", "join": "mina", "mapPos": [76, 120],
-      "reward": "hunter_bow", "chests": [[31, 68, "hunter_cloak"]],
+      "reward": "hunter_bow", "chests": [[30, 48, "hunter_cloak"]],
       "map": {
         "w": 112, "h": 112, "seed": 17, "trees": 110, "rocks": 30,
         "hills": [{ "x": 70, "y": 40, "r": 26, "h": 4 }, { "x": 24, "y": 40, "r": 14, "h": 2 }, { "x": 30, "y": 84, "r": 12, "h": 3 }],
@@ -337,7 +337,7 @@ const DATA = {
     },
     {
       "name": "猟師の森", "text": "森にひそむ黒鉄の斥候を狩る", "music": "stage06", "mapPos": [112, 98],
-      "reward": "quick_band", "chests": [[32, 64, "oak_staff"]],
+      "reward": "quick_band", "chests": [[18, 71, "oak_staff"]],
       "map": {
         "w": 112, "h": 112, "seed": 19, "trees": 260, "rocks": 30,
         "hills": [{ "x": 80, "y": 36, "r": 16, "h": 3 }],
@@ -381,7 +381,7 @@ const DATA = {
     },
     {
       "name": "霧の谷", "text": "谷に固まった鎧の兵を倒す", "music": "stage07", "join": "sera", "mapPos": [176, 128],
-      "reward": "mage_robe", "chests": [[56, 78, "hawk_eye"]],
+      "reward": "mage_robe", "chests": [[61, 78, "hawk_eye"]],
       "map": {
         "w": 112, "h": 112, "seed": 23, "trees": 120, "rocks": 50,
         "hills": [{ "x": 20, "y": 30, "r": 26, "h": 5 }, { "x": 92, "y": 80, "r": 26, "h": 5 }, { "x": 76, "y": 22, "r": 18, "h": 3 }],
@@ -432,7 +432,7 @@ const DATA = {
     },
     {
       "name": "谷の出口", "text": "谷の出口をふさぐ魔導士の部隊を倒す", "music": "stage08", "mapPos": [232, 152],
-      "reward": "long_bow", "chests": [[29, 69, "guard_charm"]],
+      "reward": "long_bow", "chests": [[31, 45, "guard_charm"]],
       "map": {
         "w": 120, "h": 120, "seed": 29, "trees": 120, "rocks": 50,
         "hills": [{ "x": 30, "y": 30, "r": 22, "h": 4 }, { "x": 98, "y": 92, "r": 18, "h": 4 }, { "x": 84, "y": 30, "r": 16, "h": 3 }],
@@ -481,7 +481,7 @@ const DATA = {
     },
     {
       "name": "山賊のねぐら", "text": "山賊のねぐらのそばの山道を抜ける", "music": "stage09", "join": "luu", "mapPos": [272, 198],
-      "reward": "keen_dagger", "chests": [[55, 90, "gale_boots"]],
+      "reward": "keen_dagger", "chests": [[55, 139, "gale_boots"]],
       "map": {
         "w": 156, "h": 156, "seed": 37, "trees": 304, "rocks": 101,
         "hills": [{ "x": 120, "y": 39, "r": 26, "h": 3 }, { "x": 39, "y": 52, "r": 21, "h": 2 }],
@@ -536,7 +536,7 @@ const DATA = {
     },
     {
       "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10", "mapPos": [318, 192],
-      "reward": "steel_sword", "chests": [[64, 97, "hunter_cloak"], [20, 57, "sage_staff"]],
+      "reward": "steel_sword", "chests": [[60, 53, "hunter_cloak"], [20, 57, "sage_staff"]],
       "map": {
         "w": 128, "h": 128, "seed": 31, "trees": 150, "rocks": 40,
         "hills": [{ "x": 28, "y": 40, "r": 18, "h": 3 }, { "x": 108, "y": 100, "r": 16, "h": 2 }],
@@ -596,7 +596,7 @@ const DATA = {
     },
     {
       "name": "狼の森", "text": "森の狼の群れをしのぐ", "music": "stage11", "join": "noel", "mapPos": [262, 104],
-      "reward": "holy_rod", "chests": [[77, 71, "mage_robe"]],
+      "reward": "holy_rod", "chests": [[80, 78, "mage_robe"]],
       "map": {
         "w": 128, "h": 128, "seed": 41, "trees": 520, "rocks": 50,
         "hills": [{ "x": 64, "y": 64, "r": 14, "h": 2 }, { "x": 104, "y": 24, "r": 14, "h": 3 }],
@@ -660,7 +660,7 @@ const DATA = {
     },
     {
       "name": "森の礼拝堂", "text": "礼拝堂への道に潜む黒鉄の兵を追い払う", "music": "stage12", "mapPos": [207, 52],
-      "reward": "power_ring", "chests": [[49, 72, "quick_band"]],
+      "reward": "power_ring", "chests": [[82, 98, "quick_band"]],
       "map": {
         "w": 128, "h": 128, "seed": 43, "trees": 300, "rocks": 40,
         "plateaus": [{ "x0": 56, "y0": 32, "x1": 72, "y1": 48, "h": 0, "mat": "floor" }],
@@ -719,7 +719,7 @@ const DATA = {
     },
     {
       "name": "国境の丘", "text": "丘に陣取る黒鉄の部隊を追い払う", "music": "stage13", "join": "bald", "mapPos": [272, 62],
-      "reward": "steel_plate", "chests": [[54, 98, "sage_staff"]],
+      "reward": "steel_plate", "chests": [[83, 143, "sage_staff"]],
       "map": {
         "w": 160, "h": 160, "seed": 7, "trees": 180, "rocks": 50,
         "hills": [{ "x": 82, "y": 50, "r": 32, "h": 4 }, { "x": 126, "y": 102, "r": 24, "h": 3 }, { "x": 38, "y": 74, "r": 20, "h": 2 }, { "x": 118, "y": 22, "r": 20, "h": 2 }],
@@ -788,7 +788,7 @@ const DATA = {
     },
     {
       "name": "国境の関", "text": "国境の関を取り返す", "music": "stage14", "mapPos": [342, 94],
-      "reward": "heavy_lance", "chests": [[62, 121, "chain_mail"]],
+      "reward": "heavy_lance", "chests": [[29, 78, "chain_mail"]],
       "map": {
         "w": 160, "h": 160, "seed": 61, "trees": 180, "rocks": 50,
         "hills": [{ "x": 40, "y": 60, "r": 22, "h": 3 }, { "x": 126, "y": 112, "r": 22, "h": 3 }],
@@ -847,7 +847,7 @@ const DATA = {
     },
     {
       "name": "黒鉄の野営地", "text": "野営地の黒鉄軍をすべて倒す", "music": "stage15", "mapPos": [322, 62],
-      "reward": "shadow_dagger", "chests": [[56, 115, "hawk_eye"]],
+      "reward": "shadow_dagger", "chests": [[98, 142, "hawk_eye"]],
       "map": {
         "w": 176, "h": 176, "seed": 53, "trees": 220, "rocks": 60,
         "hills": [{ "x": 40, "y": 50, "r": 22, "h": 3 }, { "x": 140, "y": 130, "r": 24, "h": 3 }, { "x": 120, "y": 40, "r": 20, "h": 4 }],
@@ -918,7 +918,7 @@ const DATA = {
     },
     {
       "name": "補給の荷車道", "text": "砦へ向かう黒鉄の荷車を止める", "music": "stage16", "mapPos": [394, 100],
-      "reward": "dragon_amulet", "chests": [[70, 148, "guard_charm"]],
+      "reward": "dragon_amulet", "chests": [[45, 142, "guard_charm"]],
       "map": {
         "w": 229, "h": 229, "seed": 67, "trees": 338, "rocks": 101,
         "hills": [{ "x": 78, "y": 52, "r": 31, "h": 3 }, { "x": 174, "y": 169, "r": 29, "h": 2 }],
@@ -979,7 +979,7 @@ const DATA = {
     },
     {
       "name": "砦の見張り台", "text": "砦の前の見張りの丘を落とす", "music": "stage17", "mapPos": [374, 54],
-      "reward": "steel_plate", "chests": [[69, 155, "power_ring"]],
+      "reward": "steel_plate", "chests": [[27, 174, "power_ring"]],
       "map": {
         "w": 240, "h": 240, "seed": 71, "trees": 344, "rocks": 109,
         "hills": [{ "x": 150, "y": 75, "r": 35, "h": 5 }, { "x": 75, "y": 105, "r": 25, "h": 3 }],
@@ -1038,7 +1038,7 @@ const DATA = {
     },
     {
       "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18", "mapPos": [346, 30],
-      "reward": "long_bow", "chests": [[91, 141, "sage_staff"], [121, 143, "shadow_dagger"]],
+      "reward": "long_bow", "chests": [[44, 143, "sage_staff"], [121, 143, "shadow_dagger"]],
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1116,7 +1116,7 @@ const DATA = {
     },
     {
       "name": "黒鉄の城下", "text": "城下町の黒鉄兵を退けて城門へ進む", "music": "stage19", "mapPos": [418, 64],
-      "reward": "dragon_amulet", "chests": [[59, 153, "gale_boots"]],
+      "reward": "dragon_amulet", "chests": [[64, 116, "gale_boots"]],
       "map": {
         "w": 240, "h": 240, "seed": 83, "trees": 109, "rocks": 188,
         "hills": [{ "x": 50, "y": 75, "r": 25, "h": 2 }, { "x": 188, "y": 188, "r": 25, "h": 2 }],
@@ -1179,7 +1179,7 @@ const DATA = {
     },
     {
       "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20", "mapPos": [446, 34],
-      "reward": "steel_sword", "chests": [[62, 130, "quick_band"], [62, 85, "dragon_amulet"]],
+      "reward": "steel_sword", "chests": [[86, 165, "quick_band"], [62, 85, "dragon_amulet"]],
       "map": {
         "w": 192, "h": 192, "seed": 77, "trees": 160, "rocks": 90,
         "hills": [{ "x": 40, "y": 100, "r": 24, "h": 3 }, { "x": 150, "y": 160, "r": 22, "h": 3 }],
