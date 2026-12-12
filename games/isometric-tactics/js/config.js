@@ -85,8 +85,8 @@ const CONFIG = {
   // マキビシ（シーフの技）
   TRAP_RADIUS: 2.5,              // まいた所からの広さ（マス）
   TRAP_SEC: 20,                  // 地面に残る秒数
-  TRAP_CD: 3,                    // 1 人がまいてから、次にまけるまでの秒数
-  TRAP_STOCK: 3,                 // 1 人が 1 ステージでまける数
+  TRAP_CD: 5,                    // 1 人がまいてから、次にまけるまでの秒数
+  TRAP_STOCK: 5,                 // 1 人が 1 ステージでまける数
   TRAP_STEPPED_SEC: 2.5,         // 敵が踏んでから消えるまでの秒数
   TRAP_DAMAGE: 3,                // 上にいる敵に、TRAP_TICK 秒ごとに与える傷
   TRAP_TICK: 0.5,
@@ -94,7 +94,7 @@ const CONFIG = {
   // 回転剣（リオの技。units/spin.js）
   SPIN_RADIUS: 8,                // 斬れる広さ（マス）
   SPIN_MUL: 1.3,                 // 1 人あたりのダメージの倍率（攻撃力に掛ける。必ず当たる）
-  SPIN_CD: 8,                    // 次に回れるまでの秒数
+  SPIN_CD: 30,                   // 次に回れるまでの秒数
   SPIN_SEC: 0.4, SPIN_TURNS: 1,  // 回る長さ（秒）と回る数
   SPIN_RING_SEC: 0.6,            // 斬った跡（地面の衝撃の輪・剣の軌跡）の長さ
   SPIN_TRAIL: 2.4,               // 剣の軌跡の長さ（ラジアン。一回りは 6.28）
