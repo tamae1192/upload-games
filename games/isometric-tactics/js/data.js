@@ -536,7 +536,7 @@ const DATA = {
     },
     {
       "name": "山賊の砦跡", "text": "砦跡の奥の山賊の頭を倒す", "music": "stage10", "mapPos": [318, 192],
-      "reward": "steel_sword", "chests": [[64, 97, "hunter_cloak"]],
+      "reward": "steel_sword", "chests": [[64, 97, "hunter_cloak"], [20, 57, "sage_staff"]],
       "map": {
         "w": 128, "h": 128, "seed": 31, "trees": 150, "rocks": 40,
         "hills": [{ "x": 28, "y": 40, "r": 18, "h": 3 }, { "x": 108, "y": 100, "r": 16, "h": 2 }],
@@ -1038,7 +1038,7 @@ const DATA = {
     },
     {
       "name": "灰色の砦", "text": "砦の奥の黒騎士を倒す", "music": "stage18", "mapPos": [346, 30],
-      "reward": "long_bow", "chests": [[91, 141, "sage_staff"]],
+      "reward": "long_bow", "chests": [[91, 141, "sage_staff"], [121, 143, "shadow_dagger"]],
       "map": {
         "w": 224, "h": 224, "seed": 21, "trees": 300, "rocks": 80,
         "hills": [{ "x": 74, "y": 122, "r": 28, "h": 3 }, { "x": 50, "y": 62, "r": 24, "h": 2 }, { "x": 102, "y": 186, "r": 20, "h": 2 }, { "x": 202, "y": 162, "r": 24, "h": 3 }],
@@ -1179,7 +1179,7 @@ const DATA = {
     },
     {
       "name": "黒鉄城", "text": "城の奥の黒鉄王を倒す", "music": "stage20", "mapPos": [446, 34],
-      "reward": "steel_sword", "chests": [[62, 130, "quick_band"]],
+      "reward": "steel_sword", "chests": [[62, 130, "quick_band"], [62, 85, "dragon_amulet"]],
       "map": {
         "w": 192, "h": 192, "seed": 77, "trees": 160, "rocks": 90,
         "hills": [{ "x": 40, "y": 100, "r": 24, "h": 3 }, { "x": 150, "y": 160, "r": 22, "h": 3 }],
