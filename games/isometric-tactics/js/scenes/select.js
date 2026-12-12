@@ -71,7 +71,7 @@ function sortieRect() { const b = infoBox(); return { x: b.x + b.w - 66, y: b.y 
 
 // 左上の「Language」ボタンと、押すと開く言葉を選ぶ窓（どちらの言葉でも「Language」と出す）
 function langButtonRect() { return { x: 8, y: 8, w: 66, h: 16 }; }   // 左上（右上は城の面と全画面のボタン）
-function equipButtonRect() { return { x: 80, y: 8, w: 56, h: 16 }; }   // 「装備」のボタン（Language の右。scenes/equip.js を開く）
+function equipButtonRect() { const r = sortieRect(); return { x: r.x - 58, y: r.y, w: 52, h: r.h }; }   // 「装備」のボタン（右下の窓の「出撃」の左。scenes/equip.js を開く）
 function langRect(j) { return { x: CONFIG.WIDTH / 2 - 60, y: 112 + j * 24, w: 120, h: 19 }; }
 // 窓（言葉・広告）は menuCursor をボタンの選びに使うので、開く前の面を mapKeep に取っておき、閉じたら戻す
 let langOpen = false, mapKeep = 0;

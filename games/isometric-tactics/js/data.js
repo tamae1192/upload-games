@@ -709,10 +709,13 @@ const DATA = {
         ["soldier", "enemy", 84, 72, { "tag": "woods", "sight": 10 }],
         ["recruit", "enemy", 88, 78, { "tag": "woods", "sight": 10 }],
         ["archer", "enemy", 94, 80, { "tag": "woods", "sight": 10 }],
-        ["darkmage", "enemy", 88, 84, { "tag": "woods", "sight": 10 }]
+        ["darkmage", "enemy", 88, 84, { "tag": "woods", "sight": 10 }],
+        ["recruit", "enemy", 56, 5, { "tag": "raid", "aggro": true }],
+        ["recruit", "enemy", 72, 5, { "tag": "raid", "aggro": true }],
+        ["recruit", "enemy", 20, 8, { "tag": "raid", "aggro": true }]
       ],
       "intro": [
-        { "who": "nun", "text": "ノエル様！ 礼拝堂への道の両側の森に、黒鉄の兵が潜んでいます！", "name": "礼拝堂の修道女" },
+        { "who": "nun", "text": "ノエル様！ 北から黒鉄の兵が礼拝堂へ向かってきます！ 道の両側の森にも潜んでいます！", "name": "礼拝堂の修道女" },
         { "who": "noel", "text": "けが人を運び出す時間を作ります。皆さん、お力を" },
         { "who": "luu", "text": "タダで？" },
         { "who": "noel", "text": "ええ、タダで" }
@@ -1761,7 +1764,6 @@ const DATA = {
    "マップステージへ": "To the map",
    "◀ マップステージ": "◀ Map",
    "マップステージに戻りますか？": "Return to the map?",
-   "ノエル様！ 礼拝堂への道の両側の森に、黒鉄の兵が潜んでいます！": "Sister Noel! Black Iron soldiers are hiding in the woods on both sides of the road to the chapel!",
    "礼拝堂への道に潜む黒鉄の兵を追い払う": "Drive off the Black Iron soldiers lurking along the road to the chapel",
    "左右の森から兵が！": "Soldiers from the woods on both sides!",
    "道の真ん中で迎えましょう。礼拝堂には近づけさせません": "Let's meet them in the middle of the road. They won't get near the chapel.",
@@ -1774,6 +1776,7 @@ const DATA = {
    "小刀": "Small Knife",
    "木の杖": "Wooden Rod",
    "布の服": "Cloth Tunic",
-   "装備する": "Equip"
+   "装備する": "Equip",
+   "ノエル様！ 北から黒鉄の兵が礼拝堂へ向かってきます！ 道の両側の森にも潜んでいます！": "Sister Noel! Black Iron soldiers are coming at the chapel from the north! More are hiding in the woods along the road!"
   },
 };
